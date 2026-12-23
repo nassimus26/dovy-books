@@ -1,0 +1,13 @@
+fun main() {
+    let ok = Int(3.0)
+    print(ok)
+    let r = 3.7
+    print(r.round())
+    print(Int(r.floor()))
+    let level = u8(255)
+    print(level.checkedAdd(1))
+    print(level.saturatingAdd(10))
+    print(level.wrappingAdd(10))
+    print(Int(r))
+}
+// This program stops with a failure on purpose: see the expected output.

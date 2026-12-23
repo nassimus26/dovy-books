@@ -1,0 +1,18 @@
+import http.{Request}
+
+test "a contact can be created and read back" {
+    let router = ContactApi().router()
+    let body = "{\"name\":\"Ada\",\"email\":\"ada@example.com\"}".bytes()
+    let created = router.handle(Request("POST", "/contacts", body = body))
+    assert created.status == 201
+    let found = router.handle(Request("GET", "/contacts/1"))
+    assert found.status == 200
+    assertThat(found.bodyText()?).contains("\"name\":\"Ada\"")
+}
+
+test "a bad email is refused before the handler runs" {
+    let router = ContactApi().router()
+    let r = router.handle(Request("POST", "/contacts", body = "{\"name\":\"Bob\",\"email\":\"bob\"}".bytes()))
+    assert r.status == 400
+    assert r.bodyText()? == "\$.email: must be an email address"
+}

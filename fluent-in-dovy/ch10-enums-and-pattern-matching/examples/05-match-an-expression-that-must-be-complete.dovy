@@ -1,0 +1,22 @@
+fun httpClass(status: Int): String = match status {
+    200 | 201 | 204 -> "success"
+    300..<400 -> "redirect"
+    404 -> "not found"
+    code if code >= 500 -> "server error $code"
+    else -> "client error"
+}
+
+fun shipping(weightKg: f64, express: Bool): f64 = match {
+    express and weightKg > 20.0 -> 45.0
+    express -> 25.0
+    weightKg > 20.0 -> 15.0
+    else -> 5.0
+}
+
+fun main() {
+    for s in [200, 302, 404, 418, 503] {
+        print("$s: ${httpClass(s)}")
+    }
+    print(shipping(25.0, true))
+    print(shipping(2.5, false))
+}

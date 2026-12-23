@@ -1,0 +1,24 @@
+value Point(x: Int, y: Int)
+
+fun locate(p: Point): String = match p {
+    Point(0, 0) -> "origin"
+    Point(0, y) -> "on the y axis at $y"
+    Point(x, 0) -> "on the x axis at $x"
+    Point(x, y) -> "at $x, $y"
+}
+
+fun summary(xs: List<Int>): String = match xs {
+    [] -> "empty"
+    [only] -> "just $only"
+    [first, second] -> "$first and $second"
+    [first, ...rest] -> "$first and ${rest.count} more"
+}
+
+fun main() {
+    print(locate(Point(0, 3)))
+    print(locate(Point(2, 5)))
+    print(summary([]))
+    print(summary([4]))
+    print(summary([4, 5]))
+    print(summary([4, 5, 6, 7]))
+}

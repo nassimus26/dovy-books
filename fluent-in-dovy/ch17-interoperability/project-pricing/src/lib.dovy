@@ -1,0 +1,7 @@
+// Price in cents after a volume discount, callable from C.
+@Export("pricing_total")
+pub fun total(unitCents: i64, quantity: i64): i64 {
+    let gross = unitCents * quantity
+    let discount = if quantity >= 10 then gross / 10 else 0
+    return gross - discount
+}

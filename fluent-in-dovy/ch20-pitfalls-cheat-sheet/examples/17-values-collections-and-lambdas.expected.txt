@@ -1,0 +1,7 @@
+error: `sort` changes `xs`, which is not a `var`
+ --> sort.dovy:3:21
+  |
+3 |     let sorted = xs.sort()
+  |                     ^^^^
+  |
+help: declare it with `var xs`

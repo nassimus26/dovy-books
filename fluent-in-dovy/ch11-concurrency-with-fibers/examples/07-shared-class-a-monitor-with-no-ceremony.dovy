@@ -1,0 +1,26 @@
+shared class Inventory {
+    var stock: Map<String, Int> = [:]
+
+    pub fun add(sku: String, n: Int) {
+        stock[sku] = (stock[sku] ?? 0) + n
+    }
+
+    pub fun take(sku: String, n: Int): Bool {
+        let have = stock[sku] ?? 0
+        if have < n {
+            return false
+        }
+        stock[sku] = have - n
+        return true
+    }
+
+    pub fun count(sku: String): Int = stock[sku] ?? 0
+}
+
+fun main() {
+    let inv = Inventory()
+    inv.add("mug", 100)
+    let results = (1..250).toList().parMap(limit = 50) { inv.take("mug", 1) }
+    let sold = results.filter { it }.count
+    print("sold $sold, refused ${results.count - sold}, left ${inv.count("mug")}")
+}

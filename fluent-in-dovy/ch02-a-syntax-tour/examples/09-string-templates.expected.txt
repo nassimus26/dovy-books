@@ -1,0 +1,6 @@
+4 x tea = 14
+Total: 14.00 $
+     TEA|
+C:\temp\new
+Dear tea,
+  thanks for your order.

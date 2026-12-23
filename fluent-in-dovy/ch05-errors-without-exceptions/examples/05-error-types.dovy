@@ -1,0 +1,30 @@
+value Timeout(after: Duration) : Error {
+    get message = "timed out after $after"
+    override get isTransient = true
+}
+
+value Denied(user: String) : Error {
+    get message = "access denied for $user"
+}
+
+fun call(n: Int): Result<String> {
+    if n == 1 {
+        return Err(Timeout(5s))
+    }
+    if n == 2 {
+        return Err(Denied("bob"))
+    }
+    return Ok("done")
+}
+
+fun main() {
+    for n in 1..3 {
+        match call(n) {
+            Ok(v) -> print(v)
+            Err(e) -> {
+                let retry = if e.isTransient then "retry" else "give up"
+                print("${e.message}: $retry, timeout? ${e is Timeout}")
+            }
+        }
+    }
+}

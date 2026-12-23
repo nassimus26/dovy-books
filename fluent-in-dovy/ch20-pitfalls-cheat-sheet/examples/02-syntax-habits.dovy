@@ -1,0 +1,10 @@
+fun main() {
+    var n = 0
+    let code = 2
+    match code {
+        1 -> n = 1
+        else -> n = 5
+    }
+    print(n)
+}
+// This program does not compile on purpose: see the expected message.

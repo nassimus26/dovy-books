@@ -1,0 +1,3 @@
+[orders] placing order 42
+[orders] WARN stock low
+[the number 1, the number 2]

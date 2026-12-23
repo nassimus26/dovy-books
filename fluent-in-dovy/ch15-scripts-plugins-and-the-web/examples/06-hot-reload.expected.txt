@@ -1,0 +1,4 @@
+Ok(5)
+rules/fee.dovy:1: error: unknown name `totl`
+still Ok(5)
+reloaded 1: Ok(9) Ok(24)

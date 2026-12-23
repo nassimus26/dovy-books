@@ -1,0 +1,10 @@
+fun main() {
+    var names: List<String> = []
+    names.add("Ada")
+    names.add("Grace")
+    names.insert(0, "Alan")
+    print("$names count=${names.count} first=${names.first} last=${names.last}")
+    let snapshot = names
+    names.removeAt(0)
+    print("$snapshot / $names")
+}

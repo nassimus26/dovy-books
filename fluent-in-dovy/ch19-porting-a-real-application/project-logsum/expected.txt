@@ -1,0 +1,17 @@
+$ dovy run -- access.log
+10 requests, 1 malformed
+  401: 1
+  404: 1
+  500: 1
+  /orders      avg   237.0 ms over 5
+  /orders/7    avg    15.5 ms over 2
+  /login       avg    15.0 ms over 1
+
+$ dovy run -- nope.log
+error: nope.log: no such file or directory
+  at answer     <std>/fs/fs.dovy:114
+  at readLines  <std>/fs/fs.dovy:466
+  at main       src/main.dovy:72
+
+$ dovy test
+test result: ok. 4 passed, 0 failed; 0.22 s

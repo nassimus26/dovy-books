@@ -1,0 +1,39 @@
+fun serviceWith(items: List<Item>): (InventoryService, MemoryStock) {
+    let repo = MemoryStock()
+    for item in items {
+        repo.save(item)
+    }
+    return (InventoryService(repo), repo)
+}
+
+test "a reservation lowers the stock" {
+    let (service, repo) = serviceWith([Item("K-1", "kettle", 5)])
+    assert service.reserve("K-1", 3) == Ok(Reservation("K-1", 3))
+    assert repo.find("K-1")?.available == 2
+}
+
+test "refusals say why" {
+    let (service, _) = serviceWith([Item("T-2", "teapot", 2)])
+    assert service.reserve("T-2", 10) == Err(StockError.OutOfStock("T-2", 2, 10))
+    assert service.reserve("Z-9", 1) == Err(StockError.UnknownSku("Z-9"))
+    for q in [0, -4] {
+        assert service.reserve("T-2", q) == Err(StockError.BadQuantity(q)), "q = $q"
+    }
+}
+
+test "a refused reservation changes nothing" {
+    let (service, repo) = serviceWith([Item("T-2", "teapot", 2)])
+    assertThat(service.reserve("T-2", 3)).isErr()
+    assert repo.find("T-2")?.available == 2
+}
+
+test "low stock is sorted, scarcest first" {
+    let (service, _) = serviceWith([Item("A", "a", 9), Item("B", "b", 1), Item("C", "c", 4)])
+    assertThat(service.lowStock(5).map { it.sku }).containsExactly("B", "C")
+}
+
+test "the last units can be reserved" {
+    let (service, repo) = serviceWith([Item("K-1", "kettle", 3)])
+    assert service.reserve("K-1", 3) == Ok(Reservation("K-1", 3))
+    assert repo.find("K-1")?.available == 0
+}

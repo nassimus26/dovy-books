@@ -1,0 +1,10 @@
+fun discount(total: Int, loyal: Bool): Int = match {
+    total >= 1000 and loyal -> total * 15 / 100
+    total >= 1000 -> total * 10 / 100
+    loyal -> total * 5 / 100
+    else -> 0
+}
+
+print(discount(1200, true))
+print(discount(1200, false))
+print(discount(300, true))

@@ -1,25 +1,29 @@
 # Dovy: Code Without Compromise — the code of the books
 
-The code examples and exercise solutions of the book series
-*Dovy: Code Without Compromise* by Nassim MOUALEK, as files you can open and run
-with the [Dovy](https://dovy.cc) tools.
+The code examples and exercise solutions of the book series *Dovy: Code Without Compromise* by Nassim MOUALEK, as files you can open and run with the [Dovy](https://dovy.cc) tools.
 
-| Folder | Book |
-|---|---|
-| [dovy-from-zero](dovy-from-zero/) | *Dovy from Zero*: learn to program, with Dovy as your first language |
+Each folder holds the code of one book, with a README that says how to run it and a CHECKED.md that says how every program was checked.
 
-Each folder has its own README, which explains its layout and how to run a
-file or a project, and a `CHECKED.md`, which says how each program was checked.
+| Folder | Book | What it holds |
+|---|---|---|
+| [dovy-from-zero](dovy-from-zero/) | *Dovy from Zero* | Dovy as a first programming language: the programs of every chapter, the projects, and the solution of every exercise. |
+| [fluent-in-dovy](fluent-in-dovy/) | *Fluent in Dovy* | Dovy for developers coming from Java, Python, C# and JavaScript: the programs of every chapter, the projects, and the listings they are ported from. |
+
+## Getting the code
 
 ```sh
 git clone https://github.com/nassimus26/dovy-books.git
-cd dovy-books/dovy-from-zero
+cd dovy-books
 ```
+
+Then open the README of the book's folder.
 
 ## Licence
 
-These files are part of the books. You may read them, run them, share them
-unchanged and free of charge with attribution, and use the code in your own
-programs. A publication based on them, or any commercial use of them, needs
-the author's written permission. They are licensed under CC BY-NC-ND 4.0 with
-two additional permissions; the full text is in [LICENSE.md](LICENSE.md).
+The code in this repository is part of the book series *Dovy: Code Without
+Compromise* by Nassim MOUALEK, licensed under CC BY-NC-ND 4.0 with two
+additional permissions: you may use, change and reuse the code in your own
+programs, and machine-learning models may learn Dovy from it. Publications
+based on these files and commercial use of them need written permission, on
+the same terms as the Dovy documentation. The full text is in
+[LICENSE.md](LICENSE.md).

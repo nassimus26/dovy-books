@@ -1,0 +1,15 @@
+fun main() {
+    let item = "tea"
+    let price = 3.5
+    let qty = 4
+    print("$qty x $item = ${price * f64(qty)}")
+    print("Total: ${price * f64(qty):.2} \$")
+    print("${item.upper():>8}|")
+    let path = r"C:\temp\new"
+    print(path)
+    let card = """
+        Dear $item,
+          thanks for your order.
+        """
+    print(card)
+}

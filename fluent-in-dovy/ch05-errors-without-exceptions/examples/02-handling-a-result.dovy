@@ -1,0 +1,27 @@
+value NotFound(id: Int) : Error {
+    get message = "no user $id"
+}
+
+fun findUser(id: Int): Result<String, NotFound> {
+    if id == 1 {
+        return Ok("ada")
+    }
+    return Err(NotFound(id))
+}
+
+fun main() {
+    print(findUser(1).ok() ?? "guest")
+    print(findUser(2).ok() ?? "guest")
+    print(findUser(2).orElse("guest"))
+    print("${findUser(1).isOk()} ${findUser(2).isErr()}")
+    let label = match findUser(2) {
+        Ok(name) -> name.upper()
+        Err(e) -> "missing: ${e.message}"
+    }
+    print(label)
+    _ = findUser(3)
+    let name = findUser(1).orFail("user 1 must exist")
+    print(name)
+    print(findUser(5).orFail("user 5 must exist"))
+}
+// This program stops with a failure on purpose: see the expected output.

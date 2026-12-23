@@ -1,0 +1,5 @@
+Push -> Closed
+Lock(code=42) -> Locked(code=42)
+Unlock(code=7) -> Locked(code=42)
+Unlock(code=42) -> Closed
+Pull -> Open

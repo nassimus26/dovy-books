@@ -1,0 +1,8 @@
+fun twice(n: Int): Int = n * 2
+
+fun main() {
+    let x = twice
+        (21)
+    print(x)
+}
+// This program does not compile on purpose: see the expected message.

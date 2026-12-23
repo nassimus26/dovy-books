@@ -1,0 +1,38 @@
+fun makeCounter(): () -> Int {
+    var count = 0
+    return { ->
+        count += 1
+        count
+    }
+}
+
+fun firstNegative(xs: List<Int>): Int? {
+    for x in xs {
+        if x < 0 {
+            return x
+        }
+    }
+    return null
+}
+
+fun report(prices: List<Int>, taxPercent: Int) {
+    fun withTax(p: Int): Int = p + p * taxPercent / 100
+    print(prices.map(withTax))
+}
+
+fun main() {
+    let next = makeCounter()
+    next()
+    next()
+    print(next())
+    var sum = 0
+    [1, 2, 3].forEach { sum += it }
+    print(sum)
+    print(firstNegative([4, -2, 7, -9]))
+    report([100, 250], 20)
+    var handlers: List<() -> String> = []
+    for name in ["a", "b", "c"] {
+        handlers.add({ -> "handler $name" })
+    }
+    print(handlers.map { h -> h() })
+}

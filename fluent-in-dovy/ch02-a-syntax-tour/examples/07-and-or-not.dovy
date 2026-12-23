@@ -1,0 +1,19 @@
+class Session(pub user: String)
+
+fun main() {
+    let age = 34
+    let member = true
+    let banned = false
+    if member and not banned and age in 18..120 {
+        print("welcome")
+    }
+    let fruits = ["apple", "pear"]
+    print("${"kiwi" not in fruits} ${"pp" in "apple"}")
+    let a = Session("ada")
+    let b = Session("ada")
+    let c = a
+    print("${a === b} ${a === c}")
+    var hits = 0
+    hits += 1
+    print(hits)
+}

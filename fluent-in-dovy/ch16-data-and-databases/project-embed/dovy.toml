@@ -1,0 +1,8 @@
+[package]
+name = "embed"
+version = "0.1.0"
+edition = "2027"
+
+[dependencies]
+dovydb = { path = "../dovy/db/core" }
+dovydb_sql = { path = "../dovy/db/sql" }

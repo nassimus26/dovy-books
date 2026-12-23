@@ -1,0 +1,7 @@
+$ dovy run
+Reservation(sku=K-1, quantity=3)
+refused: only 2 of T-2 left, 10 wanted
+[kettle=2, teapot=2]
+error: unknown SKU Z-9
+  at InventoryService.reserve  src/stock/service.dovy:6
+  at main                      src/main.dovy:16

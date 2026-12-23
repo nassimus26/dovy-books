@@ -1,0 +1,9 @@
+value Order(id: Int, total: Int)
+
+fun main() {
+    let orders = [Order(1, 120), Order(2, 80), Order(3, 700)]
+    var limit = 100
+    let big = orders.filter { it.total > limit }
+    limit = 500
+    print(big.count)
+}

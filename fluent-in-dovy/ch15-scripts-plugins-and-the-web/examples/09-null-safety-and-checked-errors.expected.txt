@@ -1,0 +1,8 @@
+error: this `Result` is not used, so a failure would go unnoticed
+ --> unused.dovy:9:5
+  |
+9 |     charge(-5)
+  |     ^^^^^^^^^^
+  |
+help: handle it with `match`, `?` or `.ok()?`, or ignore it on purpose with `_ = ...`
+error: could not compile `unused`: 1 error

@@ -1,0 +1,35 @@
+value BadDigit(c: Char) : Error {
+    get message = "not a digit: $c"
+}
+
+value TooLong(count: Int) : Error {
+    get message = "too many digits: $count"
+}
+
+fun digit(c: Char): Result<Int, BadDigit> {
+    if not c.isDigit {
+        return Err(BadDigit(c))
+    }
+    return Ok(Int(c) - Int('0'))
+}
+
+fun parse(text: String): Result<Int> {
+    let chars = text.chars().toList()
+    if chars.count > 9 {
+        return Err(TooLong(chars.count))
+    }
+    var total = 0
+    for c in chars {
+        total = total * 10 + digit(c)?
+    }
+    return Ok(total)
+}
+
+fun main(): Result<Unit> {
+    print(parse("2026"))
+    print(parse("12345678901"))
+    let n = parse("12x4")?
+    print("never printed: $n")
+    return Ok(())
+}
+// This program ends with an error on purpose: see the expected output.

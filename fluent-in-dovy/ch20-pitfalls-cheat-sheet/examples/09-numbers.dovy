@@ -1,0 +1,5 @@
+fun main() {
+    let big: i32 = 2_000_000_000
+    print(big + big)
+}
+// This program stops with a failure on purpose: see the expected output.

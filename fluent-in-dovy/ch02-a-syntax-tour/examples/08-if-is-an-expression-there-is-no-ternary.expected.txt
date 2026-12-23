@@ -1,0 +1,6 @@
+7 is small and odd
+240 is big and even
+round 1
+round 2
+round 3
+countdown done: 0

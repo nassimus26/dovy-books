@@ -1,0 +1,11 @@
+fun greet(name: String?): String {
+    if name == null {
+        return "Hello, stranger"
+    }
+    return "Hello, $name (${name.charCount()} letters)"
+}
+
+fun main() {
+    print(greet(null))
+    print(greet("Grace"))
+}

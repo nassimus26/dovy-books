@@ -1,0 +1,7 @@
+error: `MAX` is `pub`, so it spells out its type
+ --> pubtype.dovy:1:11
+  |
+1 | pub const MAX = 3
+  |           ^^^
+  |
+help: write it: `pub const MAX: Type = ...`

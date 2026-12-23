@@ -1,0 +1,7 @@
+error: `round2` is private to the file that declares it
+ --> src/main.dovy:3:11
+  |
+3 |     print(round2(1.234))
+  |           ^^^^^^
+  |
+help: mark it `internal` to use it in the whole package, or `pub` to export it

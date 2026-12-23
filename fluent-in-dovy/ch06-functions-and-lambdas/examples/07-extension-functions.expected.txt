@@ -1,0 +1,10 @@
+HELLO!
+20
+null
+true
+round 0
+round 1
+round 2
+<ada>
+computed 6
+6

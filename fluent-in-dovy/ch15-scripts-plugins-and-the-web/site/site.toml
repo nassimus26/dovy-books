@@ -1,0 +1,6 @@
+[site]
+name = "contact"
+
+[database]
+url = "mysql://site@localhost:3306/site"
+password_env = "SITE_DB_PASSWORD"

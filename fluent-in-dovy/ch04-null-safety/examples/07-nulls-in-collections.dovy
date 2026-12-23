@@ -1,0 +1,10 @@
+fun main() {
+    let xs = [3, 1, 2]
+    let empty: List<Int> = []
+    print(xs.first)
+    print(empty.first)
+    print(xs.min())
+    print(empty.min() ?? -1)
+    print(xs[5])
+}
+// This program stops with a failure on purpose: see the expected output.

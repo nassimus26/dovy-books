@@ -1,0 +1,40 @@
+trait Priced {
+    fun cents(): Int
+}
+
+enum Plan : Priced {
+    Free
+    Monthly(seats: Int)
+    Yearly(seats: Int, discountPercent: Int)
+
+    fun cents(): Int = match self {
+        Free -> 0
+        Monthly(s) -> s * 900
+        Yearly(s, d) -> s * 900 * 12 * (100 - d) / 100
+    }
+
+    pub static fun trial(): Plan = Monthly(1)
+}
+
+enum Loaded<T> {
+    Loading
+    Ready(item: T)
+    Failed(reason: String)
+}
+
+fun label(x: Loaded<String>): String = match x {
+    Loading -> "..."
+    Ready(s) -> s
+    Failed(why) -> "error: $why"
+}
+
+fun total(items: List<any Priced>): Int = items.sumOf { it.cents() }
+
+fun main() {
+    print(Plan.trial())
+    print(Plan.Yearly(3, 20).cents())
+    print(total([Plan.Free, Plan.Monthly(2), Plan.trial()]))
+    print(label(Loaded.Ready("Ada")))
+    print(label(Loaded.Failed("timeout")))
+}
+// This program ends with an error on purpose: see the expected output.

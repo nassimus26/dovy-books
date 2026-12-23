@@ -1,0 +1,17 @@
+import dovydb.*
+import dovydb_sql.*
+
+fun main(): Result<Unit> {
+    let db = Database.open("data")?
+    let s = Session(db)
+    s.execute("create table people (id int, name text, city text)")?
+    s.execute("create index people_city on people (city)")?
+    s.execute("insert into people values (\$1, \$2, \$3)", [Datum.I(1), Datum.S("Ada"), Datum.S("London")])?
+    s.execute("insert into people values (\$1, \$2, \$3)", [Datum.I(2), Datum.S("Grace"), Datum.S("New York")])?
+    let rs = s.execute("select name from people where city = 'London'")?
+    for row in rs.rows {
+        print(row)
+    }
+    db.close()
+    return Ok(())
+}

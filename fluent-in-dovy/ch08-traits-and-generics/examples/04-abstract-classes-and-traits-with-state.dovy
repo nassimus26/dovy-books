@@ -1,0 +1,13 @@
+trait Entity(pub id: Int, var version: Int = 0) {
+    fun label(): String = "entity $id, version $version"
+}
+
+class Customer(id: Int, pub name: String) : Entity(id)
+
+value Tag(id: Int, pub text: String) : Entity(id)
+
+fun main() {
+    let c = Customer(7, "Ada")
+    print(c.label())
+    print(Tag(3, "new").label())
+}

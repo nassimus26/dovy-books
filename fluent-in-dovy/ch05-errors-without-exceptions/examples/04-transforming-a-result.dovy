@@ -1,0 +1,10 @@
+value NotFound(id: Int) : Error {
+    get message = "no user $id"
+}
+
+fun findUser(id: Int): Result<String, NotFound> = if id == 1 then Ok("ada") else Err(NotFound(id))
+
+fun main() {
+    print(findUser(1).orElse { e -> "guest ${e.id}" })
+    print(findUser(2).orElse { e -> "guest ${e.id}" })
+}

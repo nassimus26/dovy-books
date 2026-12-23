@@ -1,0 +1,15 @@
+error: an `async` block can use only what is safe to share between fibers, and `cart` is a `Cart`
+ --> b.dovy:6:13
+  |
+6 |     let t = async {
+  |             ^^^^^^^
+  |
+help: make the class a `shared class`, or give the task a value with what it needs
+error: an `async` block cannot capture the `var` `total`: two fibers would change it at once
+ --> b.dovy:6:13
+  |
+6 |     let t = async {
+  |             ^^^^^^^
+  |
+help: copy it into a `let` first: `let totalNow = total`
+error: could not compile `b`: 2 errors

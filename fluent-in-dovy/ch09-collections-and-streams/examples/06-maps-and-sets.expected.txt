@@ -1,0 +1,3 @@
+[cake costs 9, soup costs 7]
+[cake: 9, soup: 7]
+[tea, soup, cake]

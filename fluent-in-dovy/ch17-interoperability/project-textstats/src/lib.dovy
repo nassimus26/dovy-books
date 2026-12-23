@@ -1,0 +1,8 @@
+@Export
+pub fun words(text: String): List<String> = text.split(" ").filter { not it.isEmpty }
+
+@Export
+pub fun longest(text: String, minimum: Int = 1): String? {
+    let w = words(text).filter { it.byteCount >= minimum }
+    return w.maxBy { it.byteCount }
+}

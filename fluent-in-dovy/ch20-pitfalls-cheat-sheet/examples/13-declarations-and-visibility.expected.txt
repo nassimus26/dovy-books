@@ -1,0 +1,7 @@
+error: a top-level `let` is computed at run time, so it is written `lazy let started`
+ --> toplevel.dovy:2:5
+  |
+2 | let started = 0
+  |     ^^^^^^^
+  |
+help: use `const started = ...` for a value known at compile time, or `lazy let started = ...`

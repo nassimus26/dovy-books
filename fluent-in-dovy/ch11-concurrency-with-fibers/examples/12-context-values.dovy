@@ -1,0 +1,32 @@
+import sync.{Counter}
+
+lazy let requests = Counter()
+lazy let requestId = ContextKey<String>()
+
+fun log(msg: String) {
+    print("[${requestId.get() ?? "-"}] $msg")
+}
+
+fun lookupUser(id: Int): String {
+    log("looking up user $id")
+    return "user$id"
+}
+
+fun handle(id: Int): String {
+    requests.increment()
+    return requestId.with("req-$id") {
+        let name = lookupUser(id)
+        let greeting = async {
+            log("building greeting")
+            "hello, $name"
+        }
+        await greeting
+    }
+}
+
+fun main() {
+    print(handle(1))
+    print(handle(2))
+    log("outside any request")
+    print("requests: ${requests.sum()}")
+}

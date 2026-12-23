@@ -1,0 +1,26 @@
+open class Account(pub owner: String, pub var balance: Int) {
+    open fun fee(): Int = 0
+
+    pub fun withdraw(amount: Int) {
+        balance -= amount + fee()
+    }
+}
+
+class BasicAccount(owner: String, balance: Int) : Account(owner, balance) {
+    override fun fee(): Int = 1
+}
+
+class StudentAccount(owner: String, balance: Int) : Account(owner, balance) {
+    override fun fee(): Int = super.fee()
+}
+
+fun main() {
+    let accounts: List<Account> = [BasicAccount("Ada", 100), StudentAccount("Bob", 100)]
+    for a in accounts {
+        a.withdraw(10)
+        print("${a.owner}: ${a.balance}")
+    }
+    let first = accounts[0]
+    print(first is BasicAccount)
+    print(first)
+}

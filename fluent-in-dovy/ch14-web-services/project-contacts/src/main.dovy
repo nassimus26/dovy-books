@@ -1,0 +1,10 @@
+import http.{Server, HttpError}
+import os
+
+fun main(): Result<Unit, HttpError> {
+    let port = (os.env("PORT") ?? "8092").toInt() ?? 8092
+    print("contacts on port $port")
+    Server(host = "127.0.0.1", port = port).serveUntilShutdown(ContactApi().router())?
+    print("bye")
+    return Ok(())
+}

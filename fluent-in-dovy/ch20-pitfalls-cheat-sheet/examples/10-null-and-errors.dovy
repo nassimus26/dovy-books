@@ -1,0 +1,5 @@
+fun main() {
+    let n = "42".toInt()
+    print(n + 1)
+}
+// This program does not compile on purpose: see the expected message.

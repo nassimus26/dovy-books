@@ -1,0 +1,7 @@
+import domain.{Customer, isValidEmail}
+
+fun main() {
+    let c = Customer(1, "Ada", "ada@example.com")
+    print("${c.name}: ${isValidEmail(c.email)}")
+    print(isValidEmail("@nope"))
+}

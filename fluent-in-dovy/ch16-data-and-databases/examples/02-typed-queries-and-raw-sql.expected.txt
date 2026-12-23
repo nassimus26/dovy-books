@@ -1,0 +1,3 @@
+select id, customer, amount, won from deals where (((deals.amount >= ?) and not (deals.won))) order by deals.customer
+[Acme 12000, Initech 30000]
+0

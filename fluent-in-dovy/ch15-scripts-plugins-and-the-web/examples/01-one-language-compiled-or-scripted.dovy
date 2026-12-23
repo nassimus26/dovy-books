@@ -1,0 +1,11 @@
+import script.{ScriptHost, ScriptValue}
+import fs
+
+fun main(): Result<Unit> {
+    let host = ScriptHost()
+    let source = fs.readText("discount.dovy")?
+    let rules = host.compile("discount.dovy", source).ok() ?? fail("does not check")
+    print(rules.run())
+    print(rules.call("discount", [ScriptValue.int(2000), ScriptValue.bool(true)]))
+    return Ok(())
+}

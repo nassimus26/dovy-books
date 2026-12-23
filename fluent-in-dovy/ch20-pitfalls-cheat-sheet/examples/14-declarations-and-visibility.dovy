@@ -1,0 +1,6 @@
+pub const MAX = 3
+
+fun main() {
+    print(MAX)
+}
+// This program does not compile on purpose: see the expected message.

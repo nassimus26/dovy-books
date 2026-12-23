@@ -1,0 +1,10 @@
+fun ask(mirror: String, delay: Duration): String {
+    sleep(delay)
+    return "answer from $mirror"
+}
+
+fun main() {
+    print(race({ ask("paris", 40ms) }, { ask("frankfurt", 10ms) }))
+    print(timeout(100ms) { ask("tokyo", 20ms) } ?? "tokyo too slow")
+    print(timeout(100ms) { ask("sydney", 2s) } ?? "sydney too slow")
+}

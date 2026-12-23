@@ -1,0 +1,6 @@
+fun kind(cmd: String): String = match cmd {
+    "GET" | "HEAD" -> "read"
+    "POST" -> "write"
+}
+fun main() { print(kind("GET")) }
+// This program does not compile on purpose: see the expected message.

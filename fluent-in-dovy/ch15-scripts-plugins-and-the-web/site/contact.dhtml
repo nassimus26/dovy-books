@@ -1,0 +1,52 @@
+{% import db %}
+{%
+let titles = ["en": "Contact us", "fr": "Contactez-nous"]
+let title = titles[page.query("lang") ?? "en"] ?? "Contact us"
+let topics = ["sales", "support", "other"]
+var problem = ""
+
+if page.method() == "POST" {
+    let name = (page.form("name") ?? "").trim()
+    let email = (page.form("email") ?? "").trim()
+    let body = (page.form("message") ?? "").trim()
+    let topic = page.form("topic") ?? "other"
+    if not page.checkCsrf() {
+        problem = "The form expired. Please send it again."
+    } else if name.isBlank or body.isBlank or not email.contains("@") or not topics.contains(topic) {
+        problem = "Write your name, a valid email, a topic and a message."
+    } else {
+        db.execute("insert into messages (name, email, topic, body) values (?, ?, ?, ?)",
+            [name.take(80), email.take(120), topic, body.take(2000)])
+        page.flash("note", "Thank you, ${name.take(80)}. We will answer soon.")
+        page.redirect("contact.php")
+        return
+    }
+}
+
+let topic = page.query("topic") ?? "all"
+let recent = if topic == "all" {
+    db.query("select name, topic, body from messages order by id desc limit 20", [])
+} else {
+    db.query("select name, topic, body from messages where topic = ? order by id desc limit 20", [topic])
+}
+let note = page.takeFlash("note")
+%}
+{% include "_header.dhtml" %}
+<h1>{{ title }}</h1>
+{% if note != null %}<p class="note">{{ note }}</p>{% end %}
+{% if problem != "" %}<p class="error">{{ problem }}</p>{% end %}
+<form method="post" action="contact.php">
+  {{{ page.csrfField() }}}
+  <input name="name" placeholder="Your name">
+  <input name="email" placeholder="Your email">
+  <select name="topic">{% for t in topics %}<option>{{ t }}</option>{% end %}</select>
+  <textarea name="message"></textarea>
+  <button>Send</button>
+</form>
+<ul>
+{% for m in recent %}
+  <li><b>{{ m["name"] }}</b> ({{ m["topic"] }}): {{ m["body"] }}</li>
+{% end %}
+</ul>
+</body>
+</html>

@@ -1,0 +1,13 @@
+class Cart(pub var items: Int = 0)
+
+fun main() {
+    let cart = Cart()
+    var total = 0
+    let t = async {
+        cart.items += 1
+        total += 1
+    }
+    await t
+    print(cart.items)
+}
+// This program does not compile on purpose: see the expected message.

@@ -1,0 +1,40 @@
+enum Expr {
+    Num(value: Int)
+    Add(left: Expr, right: Expr)
+    Mul(left: Expr, right: Expr)
+    Neg(inner: Expr)
+
+    pub fun eval(): Int = match self {
+        Num(v) -> v
+        Add(l, r) -> l.eval() + r.eval()
+        Mul(l, r) -> l.eval() * r.eval()
+        Neg(e) -> -e.eval()
+    }
+
+    pub fun render(): String = match self {
+        Num(v) -> "$v"
+        Add(l, r) -> "(${l.render()} + ${r.render()})"
+        Mul(l, r) -> "${l.render()} * ${r.render()}"
+        Neg(e) -> "-${e.render()}"
+    }
+}
+
+fun simplify(e: Expr): Expr = match e {
+    Add(Num(0), x) | Add(x, Num(0)) -> simplify(x)
+    Mul(Num(1), x) | Mul(x, Num(1)) -> simplify(x)
+    Mul(Num(0), _) | Mul(_, Num(0)) -> Expr.Num(0)
+    Neg(Neg(x)) -> simplify(x)
+    Add(l, r) -> Expr.Add(simplify(l), simplify(r))
+    Mul(l, r) -> Expr.Mul(simplify(l), simplify(r))
+    Neg(x) -> Expr.Neg(simplify(x))
+    Num(_) -> e
+}
+
+fun main() {
+    let e = Expr.Add(Expr.Mul(Expr.Num(1), Expr.Num(7)), Expr.Neg(Expr.Neg(Expr.Num(5))))
+    print(e.render())
+    print(e.eval())
+    let s = simplify(e)
+    print(s.render())
+    print(s.eval())
+}

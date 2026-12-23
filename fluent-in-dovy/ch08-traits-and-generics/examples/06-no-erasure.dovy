@@ -1,0 +1,12 @@
+value Customer(id: Int, name: String)
+
+fun typeName<T>(x: T): String = T.name
+
+fun emptyListOf<T>(): List<T> = []
+
+fun main() {
+    print(typeName(Customer(1, "Ada")))
+    print(typeName(3.5))
+    let names = emptyListOf<String>()
+    print(names.count)
+}

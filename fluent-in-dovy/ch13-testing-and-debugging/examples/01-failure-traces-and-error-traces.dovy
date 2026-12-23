@@ -1,0 +1,12 @@
+fun average(xs: List<Int>): Int = xs.sum() / xs.count
+
+fun report(groups: Map<String, List<Int>>) {
+    for (name, scores) in groups {
+        print("$name: ${average(scores)}")
+    }
+}
+
+fun main() {
+    report(["team a": [7, 9, 8], "team b": []])
+}
+// This program stops with a failure on purpose: see the expected output.

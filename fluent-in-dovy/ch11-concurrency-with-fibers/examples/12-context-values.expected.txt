@@ -1,0 +1,8 @@
+[req-1] looking up user 1
+[req-1] building greeting
+hello, user1
+[req-2] looking up user 2
+[req-2] building greeting
+hello, user2
+[-] outside any request
+requests: 2

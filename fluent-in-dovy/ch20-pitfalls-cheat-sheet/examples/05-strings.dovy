@@ -1,0 +1,8 @@
+value User(name: String)
+
+fun main() {
+    let user = User("Ada")
+    print("hi $user.name")
+    print("hi ${user.name}")
+    print("total: \$5")
+}

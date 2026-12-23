@@ -1,0 +1,21 @@
+fun describe(n: Int): String {
+    let size = if n > 100 then "big" else "small"
+    let parity = match {
+        n % 2 == 0 -> "even"
+        else -> "odd"
+    }
+    return "$n is $size and $parity"
+}
+
+fun main() {
+    print(describe(7))
+    print(describe(240))
+    for i in 1..3 {
+        print("round $i")
+    }
+    var countdown = 3
+    while countdown > 0 {
+        countdown -= 1
+    }
+    print("countdown done: $countdown")
+}

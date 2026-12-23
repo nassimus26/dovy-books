@@ -1,0 +1,5 @@
+fun main() {
+    let s = [1, 2, 3].lazy().map { it + 1 }
+    print(s.toList())
+    print(s.toList())
+}

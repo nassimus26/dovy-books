@@ -1,0 +1,17 @@
+fun main() {
+    let word = "café"
+    print("${word.byteCount} bytes, ${word.charCount()} chars")
+    let thumbs = "👍🏽"
+    print("${thumbs.byteCount} bytes, ${thumbs.charCount()} chars, ${thumbs.graphemeCount()} grapheme")
+    for c in word.chars() {
+        print("$c ${c.isLetter} ${Int(c)}")
+    }
+    print(word.upper())
+    print("  padded  ".trim() + "|")
+    print("a,b,,c".split(","))
+    print("42".toInt())
+    print("4x2".toInt())
+    print("3.25".toFloat())
+    print(word.startsWith("ca") and word.contains("fé"))
+    print(word.replace("é", "e"))
+}

@@ -1,0 +1,52 @@
+import sql
+import sql.{Crud, Migration}
+
+enum Stage {
+    Lead
+    Qualified
+    Won
+    Lost
+}
+
+@Table("deals")
+value Deal(
+    @Id(generated = true) pub id: Int,
+    pub customer: String,
+    pub amount: Int,
+    pub stage: Stage = Stage.Lead,
+)
+
+@Repository
+trait DealRepo : Crud<Deal, Int> {
+    fun findByStage(stage: Stage): Result<List<Deal>>
+    fun findByCustomerContainingIgnoreCase(part: String): Result<List<Deal>>
+    fun countByStage(stage: Stage): Result<Int>
+    fun findTop2ByOrderByAmountDesc(): Result<List<Deal>>
+
+    @Query("select sum(amount) from deals where stage = ?")
+    fun totalIn(stage: Stage): Result<Int>
+}
+
+fun main(): Result<Unit> {
+    let db = sql.memory()
+    db.apply([Migration("0001_deals.sql", "create table deals (id integer primary key, customer text not null, amount integer not null, stage text not null)")])?
+    let deals: any DealRepo = DealRepoImpl(db)
+
+    let first = deals.insert(Deal(0, "Acme Corp", 12000))?
+    print(first)
+    deals.insertAll([
+        Deal(0, "Globex", 5000, Stage.Qualified),
+        Deal(0, "Initech", 30000, Stage.Won),
+        Deal(0, "acme labs", 7000, Stage.Won),
+    ])?
+    print(deals.count()?)
+    print(deals.find(3)?)
+    print(deals.find(42)?)
+    print((deals.findByCustomerContainingIgnoreCase("acme")?).map { it.customer })
+    print(deals.countByStage(Stage.Won)?)
+    print((deals.findTop2ByOrderByAmountDesc()?).map { it.customer })
+    print(deals.totalIn(Stage.Won)?)
+    deals.update(first.copy(stage = Stage.Lost))?
+    print(deals.findByStage(Stage.Lost)?)
+    return Ok(())
+}

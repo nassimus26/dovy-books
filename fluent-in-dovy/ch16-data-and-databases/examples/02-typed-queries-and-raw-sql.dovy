@@ -1,0 +1,28 @@
+import sql
+import sql.{Crud, Migration}
+
+@Table("deals")
+value Deal(@Id(generated = true) pub id: Int, pub customer: String, pub amount: Int, pub won: Bool = false)
+
+@Repository
+trait DealRepo : Crud<Deal, Int> {
+}
+
+fun bigOpenDeals(deals: any DealRepo, minimum: Int): Result<List<String>> {
+    let q = deals.query()
+        .filter { it.amount >= minimum and not it.won }
+        .orderBy { it.customer }
+    print(q.text())
+    return Ok((q.list()?).map { "${it.customer} ${it.amount}" })
+}
+
+fun main(): Result<Unit> {
+    let db = sql.memory()
+    db.apply([Migration("0001.sql", "create table deals (id integer primary key, customer text, amount integer, won boolean)")])?
+    let deals: any DealRepo = DealRepoImpl(db)
+    deals.insertAll([Deal(0, "Initech", 30000), Deal(0, "Globex", 5000), Deal(0, "Acme", 12000), Deal(0, "Hooli", 50000, true)])?
+    print(bigOpenDeals(deals, 10000)?)
+    let attack = "x' or '1'='1"
+    print((deals.query().filter { it.customer == attack }.list()?).count)
+    return Ok(())
+}

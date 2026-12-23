@@ -1,0 +1,2 @@
+reports-db closed
+dashboard failed: index out of range

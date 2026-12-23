@@ -1,0 +1,27 @@
+value Reset(peer: String) : Error {
+    get message = "connection reset by $peer"
+}
+
+class Connection(pub name: String) : Closeable {
+    pub fun send(text: String) {
+        print("$name <- $text")
+    }
+    pub fun close() {
+        print("$name closed")
+    }
+}
+
+fun talk(fail: Bool): Result<Unit> {
+    use conn = Connection("db")
+    conn.send("hello")
+    if fail {
+        return Err(Reset(conn.name))
+    }
+    conn.send("bye")
+    return Ok(())
+}
+
+fun main() {
+    print(talk(false))
+    print(talk(true))
+}

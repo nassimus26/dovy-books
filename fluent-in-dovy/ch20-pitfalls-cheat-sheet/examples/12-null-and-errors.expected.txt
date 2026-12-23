@@ -1,0 +1,2 @@
+failure: index out of range
+  at main  negindex.dovy:3

@@ -1,0 +1,8 @@
+Warn
+30
+Warn
+Error
+null
+Info
+[Debug, Info, Warn, Error]
+true

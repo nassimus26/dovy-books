@@ -1,0 +1,13 @@
+import orders.{Order}
+
+pub class OrderStore {
+    var byId: Map<Int, Order> = [:]
+
+    pub fun save(o: Order) {
+        byId[o.id] = o
+    }
+
+    pub fun find(id: Int): Order? = byId[id]
+
+    pub get count: Int = byId.count
+}

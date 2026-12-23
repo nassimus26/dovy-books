@@ -1,0 +1,7 @@
+const LIMIT = 3
+let started = 0
+
+fun main() {
+    print(LIMIT)
+}
+// This program does not compile on purpose: see the expected message.

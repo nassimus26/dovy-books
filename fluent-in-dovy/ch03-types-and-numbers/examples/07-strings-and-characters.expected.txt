@@ -1,0 +1,14 @@
+5 bytes, 4 chars
+8 bytes, 2 chars, 1 grapheme
+c true 99
+a true 97
+f true 102
+é true 233
+CAFÉ
+padded|
+[a, b, , c]
+42
+null
+3.25
+true
+cafe

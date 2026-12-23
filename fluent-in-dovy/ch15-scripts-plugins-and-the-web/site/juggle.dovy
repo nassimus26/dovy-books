@@ -1,0 +1,5 @@
+import page
+import text
+print(text.md5("240610708"))
+print(text.md5("QNKCDZO"))
+print(text.md5("240610708") == text.md5("QNKCDZO"))

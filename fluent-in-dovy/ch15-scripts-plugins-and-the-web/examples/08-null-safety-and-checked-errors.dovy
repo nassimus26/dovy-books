@@ -1,0 +1,7 @@
+fun findEmail(id: Int): String? = if id == 1 then "ada@example.com" else null
+
+fun main() {
+    let email = findEmail(2)
+    print(email.lower())
+}
+// This program does not compile on purpose: see the expected message.

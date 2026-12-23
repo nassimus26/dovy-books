@@ -1,0 +1,13 @@
+fun greet(name: String): String = "Hello, $name"
+
+fun main() {
+    print(greet("Dovy"))
+}
+
+test "greet says hello" {
+    assert greet("Ada") == "Hello, Ada"
+}
+
+test "greet keeps the name" {
+    assertThat(greet("Bob")).endsWith("Bob")
+}

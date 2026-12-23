@@ -1,0 +1,7 @@
+error: `isEmpty` is a property
+ --> isempty.dovy:3:14
+  |
+3 |     print(xs.isEmpty())
+  |              ^^^^^^^
+  |
+help: read it without `()`: `x.isEmpty`

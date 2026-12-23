@@ -1,0 +1,4 @@
+(computing the banner once)
+Welcome, retries allowed: 3
+Welcome, retries allowed: 3
+Ada has 75

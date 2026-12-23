@@ -1,0 +1,4 @@
+ALERT: disk 91% full
+metric 42
+metric 43
+round 4: quiet

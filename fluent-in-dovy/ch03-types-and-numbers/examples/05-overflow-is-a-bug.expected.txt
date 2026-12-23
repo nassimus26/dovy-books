@@ -1,0 +1,4 @@
+3
+failure: division by zero
+  at perItem  divzero.dovy:1
+  at main     divzero.dovy:5

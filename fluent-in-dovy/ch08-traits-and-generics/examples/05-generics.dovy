@@ -1,0 +1,42 @@
+value Pair<A, B>(first: A, second: B) {
+    pub fun swap(): Pair<B, A> = Pair(second, first)
+}
+
+class Stack<T> {
+    var items: List<T> = []
+    pub fun push(x: T) {
+        items.add(x)
+    }
+    pub fun pop(): T? {
+        let top = items.last ?? return null
+        items.removeLast()
+        return top
+    }
+    pub get size: Int = items.count
+}
+
+fun largest<T: Ord>(a: T, b: T): T = if a > b then a else b
+
+fun countBy<T, K>(items: List<T>, key: (T) -> K): Map<K, Int> where K: Hash + Eq {
+    var counts: Map<K, Int> = [:]
+    for x in items {
+        let k = key(x)
+        counts[k] = (counts[k] ?? 0) + 1
+    }
+    return counts
+}
+
+@Derive(Ord)
+value Version(major: Int, minor: Int)
+
+fun main() {
+    print(Pair("ada", 36).swap())
+    let s = Stack<String>()
+    s.push("a")
+    s.push("b")
+    print("${s.pop()} ${s.size}")
+    print(largest(3, 9))
+    print(largest("pear", "apple"))
+    print(largest(Version(1, 4), Version(1, 10)))
+    print(countBy(["apple", "avocado", "banana"]) { it.chars().toList().first ?? ' ' })
+}

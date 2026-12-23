@@ -1,0 +1,8 @@
+ada
+guest
+guest
+true true
+missing: no user 2
+ada
+failure: user 5 must exist: no user 5
+  at main  handling.dovy:25

@@ -1,0 +1,38 @@
+enum ConfigError : Error {
+    Missing(key: String)
+    NotANumber(key: String, text: String)
+    OutOfRange(key: String, value: Int)
+
+    get message = match self {
+        Missing(key) -> "missing setting '$key'"
+        NotANumber(key, text) -> "'$key' is not a number: '$text'"
+        OutOfRange(key, value) -> "'$key' is out of range: $value"
+    }
+}
+
+fun intSetting(cfg: Map<String, String>, key: String, range: Range<Int>): Result<Int, ConfigError> {
+    let text = cfg[key] ?? return Err(ConfigError.Missing(key))
+    let n = text.toInt() ?? return Err(ConfigError.NotANumber(key, text))
+    if n not in range {
+        return Err(ConfigError.OutOfRange(key, n))
+    }
+    return Ok(n)
+}
+
+value ServerConfig(port: Int, workers: Int)
+
+fun load(cfg: Map<String, String>): Result<ServerConfig, ConfigError> {
+    let port = intSetting(cfg, "port", 1..65535)?
+    let workers = intSetting(cfg, "workers", 1..256)?
+    return Ok(ServerConfig(port, workers))
+}
+
+fun main() {
+    print(load(["port": "8080", "workers": "4"]))
+    print(load(["port": "8080"]))
+    print(load(["port": "http", "workers": "4"]))
+    match load(["port": "70000", "workers": "4"]) {
+        Ok(c) -> print("listening on ${c.port}")
+        Err(e) -> print("bad config: ${e.message}")
+    }
+}

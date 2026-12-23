@@ -1,0 +1,2 @@
+[photo1-small.png, photo2-small.png, photo3-small.png, photo4-small.png, photo5-small.png, photo6-small.png]
+handled 6

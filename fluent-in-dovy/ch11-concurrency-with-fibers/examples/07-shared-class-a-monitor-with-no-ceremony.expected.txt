@@ -1,0 +1,1 @@
+sold 100, refused 150, left 0

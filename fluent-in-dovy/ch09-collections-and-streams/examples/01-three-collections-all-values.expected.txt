@@ -1,0 +1,2 @@
+[Alan, Ada, Grace] count=3 first=Alan last=Grace
+[Alan, Ada, Grace] / [Ada, Grace]

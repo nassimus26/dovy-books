@@ -1,0 +1,18 @@
+import sql
+import sql.{Migration}
+
+fun countByName(db: sql.Database, name: String): Result<Int> {
+    let n = sql.number(db, "select count(*) from users where name = ?", [sql.toValue(name)])?
+    return Ok(Int(n))
+}
+
+fun main(): Result<Unit> {
+    let db = sql.memory()
+    db.apply([Migration("0001.sql", """
+        create table users (id integer primary key, name text);
+        insert into users (id, name) values (1, 'ada'), (2, 'grace')
+    """)])?
+    print(countByName(db, "ada")?)
+    print(countByName(db, "x' or '1'='1")?)
+    return Ok(())
+}

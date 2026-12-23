@@ -1,0 +1,8 @@
+error: `match` on `String` does not handle every value
+ --> l.dovy:1:39
+  |
+1 | fun kind(cmd: String): String = match cmd {
+  |                                       ^^^
+  |
+help: end it with `else -> ...`
+error: could not compile `l`: 1 error

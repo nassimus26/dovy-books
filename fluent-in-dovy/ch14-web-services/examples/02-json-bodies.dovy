@@ -1,0 +1,23 @@
+import http.{Router, Response, Request}
+
+@Derive(Json)
+value Signup(name: String, plan: String = "basic")
+
+@Derive(Json)
+value Welcome(message: String, plan: String)
+
+fun signup(req: Request): Response = match req.json<Signup>() {
+    Ok(s) -> Response.json(Welcome("welcome, ${s.name}", s.plan), 201)
+    Err(e) -> Response.badRequest("invalid body: ${e.path} ${e.reason}")
+}
+
+fun main() {
+    let router = Router()
+        .post("/signup", signup)
+        .get("/health") { req -> Response.text("ok") }
+    for body in ["{\"name\": \"Ada\"}", "{\"plan\": \"pro\"}", "not json"] {
+        let r = router.handle(Request("POST", "/signup", body = body.bytes()))
+        print("${r.status} ${r.bodyText().ok() ?? ""}")
+    }
+    print(router.handle(Request("GET", "/health")).status)
+}

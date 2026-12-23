@@ -30,9 +30,9 @@ What it does not allow without written permission:
   https://github.com/nassimus26/dovy/blob/main/COMMERCIAL-LICENSE.md
 
 Additional permission for your own programs. Readers may use, change and
-reuse the code of these examples and solutions in their own programs,
-commercial ones included, with no attribution needed. Publishing the examples
-and solutions themselves, as a collection or as part of a text that teaches
+reuse the code in this repository in their own programs, commercial ones
+included, with no attribution needed. Publishing the files of this repository
+themselves, as a collection or as part of a text that teaches
 with them, is covered by the licence above. Programs you write in Dovy are
 yours.
 

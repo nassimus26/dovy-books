@@ -1,0 +1,11 @@
+pub enum StockError : Error {
+    UnknownSku(sku: String)
+    OutOfStock(sku: String, available: Int, wanted: Int)
+    BadQuantity(quantity: Int)
+
+    get message: String = match self {
+        UnknownSku(sku) -> "unknown SKU $sku"
+        OutOfStock(sku, available, wanted) -> "only $available of $sku left, $wanted wanted"
+        BadQuantity(q) -> "quantity must be positive, got $q"
+    }
+}

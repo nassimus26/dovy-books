@@ -1,0 +1,16 @@
+import time.{Instant}
+
+pub class Trial(started: Instant) {
+    pub get expired: Bool = Instant.now() - started > 14 * 24h
+}
+
+pub fun startTrial(): Trial = Trial(Instant.now())
+
+test "a trial lasts fourteen days" {
+    let clock = test.clock
+    let t = startTrial()
+    clock.advance(13 * 24h)
+    assert not t.expired
+    clock.advance(2 * 24h)
+    assert t.expired
+}

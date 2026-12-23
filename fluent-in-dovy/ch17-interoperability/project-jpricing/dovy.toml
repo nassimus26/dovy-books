@@ -1,0 +1,11 @@
+[package]
+name = "pricing"
+version = "0.1.0"
+edition = "2027"
+
+[lib]
+type = "java"
+
+[lib.java]
+group = "com.acme"
+artifact = "pricing"

@@ -1,0 +1,5 @@
+card ending 7890
+transfer from FR7630006000011234567890189
+cash
+Card(number=4970101234567890, expiry=12/28)
+true

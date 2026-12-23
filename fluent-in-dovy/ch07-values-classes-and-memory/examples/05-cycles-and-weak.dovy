@@ -1,0 +1,26 @@
+class Department(pub name: String) : Closeable {
+    pub var staff: List<Employee> = []
+    pub fun close() {
+        print("department $name freed")
+    }
+}
+
+class Employee(pub name: String) : Closeable {
+    pub weak var dept: Department? = null
+    pub fun close() {
+        print("employee $name freed")
+    }
+}
+
+fun build() {
+    let d = Department("R&D")
+    let e = Employee("Ada")
+    e.dept = d
+    d.staff.add(e)
+    print("${e.name} works in ${e.dept?.name ?? "nowhere"}")
+}
+
+fun main() {
+    build()
+    print("after build")
+}

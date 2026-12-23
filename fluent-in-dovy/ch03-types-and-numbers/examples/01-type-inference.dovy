@@ -1,0 +1,21 @@
+fun main() {
+    let count = 42
+    let ratio = 0.75
+    let name = "Ada"
+    let ready = true
+    let initial = 'A'
+    let small: u8 = 200
+    let scale: f64 = 2
+    let big = 9_000_000_000
+    let mask = 0xFF
+    print("$count $ratio $name $ready $initial $small $scale $big $mask")
+    let items = 3
+    let price = 2.5
+    let total = f64(items) * price
+    print(total)
+    print(7 / 2)
+    print(-7 / 2)
+    print(-7 % 3)
+    print(2 ** 10)
+    print(7.0 / 2.0)
+}

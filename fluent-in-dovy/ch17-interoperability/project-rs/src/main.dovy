@@ -1,0 +1,10 @@
+import rust "textkit"
+
+fun main() {
+    print(textkit.word_count("fibers park, threads do not"))
+    print(textkit.parse_percent("42%"))
+    match textkit.parse_percent("lots") {
+        Ok(n) -> print(n)
+        Err(e) -> print("error: ${e.message}")
+    }
+}

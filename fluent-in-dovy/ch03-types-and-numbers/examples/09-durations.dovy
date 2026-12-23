@@ -1,0 +1,13 @@
+fun main() {
+    let timeout = 1h + 30min
+    let retry = 250ms
+    print(timeout)
+    print(retry)
+    print(timeout.minutes)
+    print(retry * 4)
+    print(timeout > 45min)
+    print((2s).toSeconds())
+    print(Duration.parse("PT2H15M"))
+    let start = 9h
+    print(start + 15min * 3)
+}

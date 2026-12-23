@@ -1,0 +1,21 @@
+value BadPort(text: String) : Error {
+    get message = "not a port: $text"
+}
+
+fun parsePort(text: String): Result<Int, BadPort> {
+    let n = text.toInt() ?? return Err(BadPort(text))
+    return Ok(n)
+}
+
+fun loadPort(settings: Map<String, String>): Result<Int> {
+    let raw = settings["port"] ?? "8080"
+    let port = parsePort(raw)?
+    return Ok(port)
+}
+
+fun main(): Result<Unit> {
+    let port = loadPort(["port": "80a"])?
+    print("listening on $port")
+    return Ok(())
+}
+// This program ends with an error on purpose: see the expected output.

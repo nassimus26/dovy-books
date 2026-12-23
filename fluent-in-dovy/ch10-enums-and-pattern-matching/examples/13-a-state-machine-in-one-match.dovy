@@ -1,0 +1,28 @@
+enum Door {
+    Open
+    Closed
+    Locked(code: Int)
+}
+
+enum Action {
+    Push
+    Pull
+    Lock(code: Int)
+    Unlock(code: Int)
+}
+
+fun step(door: Door, action: Action): Door = match (door, action) {
+    (Open, Push) -> Door.Closed
+    (Closed, Pull) -> Door.Open
+    (Closed, Lock(c)) -> Door.Locked(c)
+    (Locked(c), Unlock(u)) if c == u -> Door.Closed
+    else -> door
+}
+
+fun main() {
+    var d = Door.Open
+    for a in [Action.Push, Action.Lock(42), Action.Unlock(7), Action.Unlock(42), Action.Pull] {
+        d = step(d, a)
+        print("$a -> $d")
+    }
+}

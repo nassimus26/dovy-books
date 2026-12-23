@@ -1,0 +1,30 @@
+import script.{ScriptHost, ScriptValue, ScriptFolder}
+import fs
+
+fun feeOf(rules: ScriptFolder, total: Int): String {
+    let fee = rules.get("rules/fee.dovy")?.call("fee", [ScriptValue.int(total)])
+    return "$fee"
+}
+
+fun main(): Result<Unit> {
+    _ = fs.createDir("rules", parents = true)
+    fs.writeText("rules/fee.dovy", "fun fee(total: Int): Int = 5")?
+    let host = ScriptHost()
+    let rules = host.watch("rules").ok() ?? fail("cannot watch")
+    print(feeOf(rules, 900))
+
+    sleep(20ms)
+    fs.writeText("rules/fee.dovy", "fun fee(total: Int): Int = totl / 100")?
+    let bad = rules.refresh()
+    for e in bad.rejected {
+        print(e.message)
+    }
+    print("still ${feeOf(rules, 900)}")
+
+    sleep(20ms)
+    fs.writeText("rules/fee.dovy", "fun fee(total: Int): Int = max(5, total / 100)")?
+    let good = rules.refresh()
+    print("reloaded ${good.loaded.count}: ${feeOf(rules, 900)} ${feeOf(rules, 2400)}")
+    _ = fs.removeAll("rules")
+    return Ok(())
+}

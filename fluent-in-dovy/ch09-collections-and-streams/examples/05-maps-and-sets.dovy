@@ -1,0 +1,20 @@
+fun main() {
+    var stock = ["apples": 3, "pears": 0]
+    stock["kiwis"] = 12
+    print(stock)
+    print(stock["pears"])
+    print(stock["mangos"])
+    print(stock["mangos"] ?? 0)
+    stock.update("apples") { (it ?? 0) + 1 }
+    stock.update("plums") { (it ?? 0) + 1 }
+    print(stock)
+    var cache: Map<String, Int> = [:]
+    cache["a"] ??= 1
+    cache["a"] ??= 2
+    print(cache)
+    print(stock.remove("pears"))
+    print("${stock.keys} ${stock.values} ${stock.count}")
+    for (fruit, n) in stock {
+        print("$fruit -> $n")
+    }
+}

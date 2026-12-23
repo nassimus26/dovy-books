@@ -1,0 +1,2 @@
+2026-12-22T08:07:44.563Z INFO  app: service starting port=8080
+2026-12-22T08:07:44.564Z WARN  orders: slow query ms=950

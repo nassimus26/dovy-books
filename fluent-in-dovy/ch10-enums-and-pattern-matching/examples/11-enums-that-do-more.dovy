@@ -1,0 +1,21 @@
+fun nick(n: String?): String = match n {
+    null -> "anonymous"
+    "" -> "blank"
+    s -> s
+}
+
+fun parse(text: String): Result<Int, String> {
+    let n = text.toInt() ?? return Err("not a number: $text")
+    return Ok(n)
+}
+
+fun main() {
+    print(nick(null))
+    print(nick("neo"))
+    for t in ["42", "4x2"] {
+        match parse(t) {
+            Ok(n) -> print("got $n")
+            Err(msg) -> print(msg)
+        }
+    }
+}

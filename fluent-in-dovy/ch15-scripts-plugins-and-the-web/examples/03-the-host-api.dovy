@@ -1,0 +1,28 @@
+import script.{ScriptHost, ScriptValue, Allow, Limits}
+
+pub value Order(pub customer: String, pub total: Int)
+
+@ScriptApi(name = "shop", version = 1)
+pub trait Shop {
+    fun ordersOf(customer: String): Int
+    fun lastOrder(customer: String): Order?
+}
+
+shared class Memory() : Shop {
+    fun ordersOf(customer: String): Int = if customer == "ada" then 12 else 1
+    fun lastOrder(customer: String): Order? = if customer == "ada" then Order("ada", 340) else null
+}
+
+fun main() {
+    let host = ScriptHost(api = shopScriptApi(Memory()), allow = Allow(packages = ["math"]), limits = Limits(time = 100ms))
+    let rule = host.compile("loyalty.dovy", """
+        import shop
+
+        fun discount(customer: String): Int {
+            let last = shop.lastOrder(customer) ?? return 0
+            return if shop.ordersOf(customer) >= 10 then last.total / 10 else 0
+        }
+        """).ok() ?? fail("does not check")
+    print(rule.call("discount", [ScriptValue.text("ada")]))
+    print(rule.call("discount", [ScriptValue.text("bob")]))
+}

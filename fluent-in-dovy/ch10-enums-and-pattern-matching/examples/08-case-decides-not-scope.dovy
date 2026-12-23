@@ -1,0 +1,13 @@
+const LIMIT = 10
+
+fun check(n: Int, limit: Int): String = match n {
+    LIMIT -> "the constant"
+    m if m == limit -> "the parameter"
+    else -> "other"
+}
+
+fun main() {
+    print(check(10, 3))
+    print(check(3, 3))
+    print(check(4, 3))
+}

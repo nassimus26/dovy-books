@@ -1,0 +1,7 @@
+fun main() {
+    var name: String? = "Ada"
+    if name != null {
+        print(name.upper())
+    }
+}
+// This program does not compile on purpose: see the expected message.

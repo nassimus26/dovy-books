@@ -1,0 +1,17 @@
+enum Shape {
+    Circle(radius: f64)
+    Square(side: f64)
+}
+fun main() {
+    let s = Shape.Circle(12.0)
+    print(s is Circle)
+    print(s is Square)
+    if s is Circle(radius = 12.0) {
+        print("exactly 12")
+    }
+    let big = match s {
+        Circle(r) if r > 10.0 -> "large circle of radius $r"
+        else -> "something else"
+    }
+    print(big)
+}

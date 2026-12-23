@@ -1,0 +1,30 @@
+class Connection(name: String) : Closeable {
+    pub fun close() {
+        print("$name closed")
+    }
+}
+
+fun slowReport(): String {
+    use c = Connection("reports-db")
+    sleep(500ms)
+    return "report"
+}
+
+fun brokenTotals(): Int {
+    sleep(10ms)
+    let rows: List<Int> = []
+    return rows[3]
+}
+
+fun dashboard(): String {
+    let report = async { slowReport() }
+    let totals = async { brokenTotals() }
+    return "${await report} ${await totals}"
+}
+
+fun main() {
+    match catchFailure({ dashboard() }) {
+        Ok(text) -> print(text)
+        Err(f) -> print("dashboard failed: ${f.message}")
+    }
+}

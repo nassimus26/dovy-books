@@ -1,0 +1,28 @@
+fun isPrime(n: Int): Bool {
+    if n < 2 {
+        return false
+    }
+    var d = 2
+    while d * d <= n {
+        if n % d == 0 {
+            return false
+        }
+        d += 1
+    }
+    return true
+}
+
+fun main() {
+    let firstFive = Seq.iterate(2) { it + 1 }
+        .filter { isPrime(it) }
+        .take(5)
+        .toList()
+    print(firstFive)
+
+    let traced = [1, 2, 3, 4, 5, 6].lazy()
+        .onEach { print("look at $it") }
+        .map { it * 10 }
+        .filter { it > 20 }
+    print("nothing ran yet")
+    print(traced.first())
+}

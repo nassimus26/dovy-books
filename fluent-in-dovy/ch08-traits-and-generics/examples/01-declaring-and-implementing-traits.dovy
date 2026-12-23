@@ -1,0 +1,31 @@
+import math.{PI}
+
+trait Shape {
+    get name: String
+    fun area(): f64
+    fun describe(): String = "$name with area ${area():.2}"
+}
+
+value Circle(radius: f64) : Shape {
+    get name = "circle"
+    fun area(): f64 = PI * radius * radius
+}
+
+value Rect(w: f64, h: f64) : Shape {
+    get name = "rectangle"
+    fun area(): f64 = w * h
+    override fun describe(): String = "a ${w}x$h rectangle"
+}
+
+fun totalArea(shapes: List<any Shape>): f64 = shapes.fold(0.0) { sum, s -> sum + s.area() }
+
+fun largest<T: Shape>(shapes: List<T>): T? = shapes.maxBy { it.area() }
+
+fun main() {
+    let shapes: List<any Shape> = [Circle(1.0), Rect(2.0, 3.0)]
+    for s in shapes {
+        print(s.describe())
+    }
+    print("total ${totalArea(shapes):.2}")
+    print(largest([Circle(1.0), Circle(3.0), Circle(2.0)]))
+}

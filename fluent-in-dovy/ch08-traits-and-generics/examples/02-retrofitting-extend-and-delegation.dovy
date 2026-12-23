@@ -1,0 +1,33 @@
+trait Logger {
+    fun log(message: String)
+    fun warn(message: String) = log("WARN $message")
+}
+
+class ConsoleLogger(prefix: String) : Logger {
+    fun log(message: String) {
+        print("$prefix $message")
+    }
+}
+
+class OrderService(logger: ConsoleLogger) : Logger by logger {
+    pub fun place(id: Int) {
+        log("placing order $id")
+    }
+}
+
+trait Describe {
+    fun describe(): String
+}
+
+extend Int : Describe {
+    fun describe(): String = "the number ${self}"
+}
+
+fun describeAll<T: Describe>(xs: List<T>): List<String> = xs.map { it.describe() }
+
+fun main() {
+    let service = OrderService(ConsoleLogger("[orders]"))
+    service.place(42)
+    service.warn("stock low")
+    print(describeAll([1, 2]))
+}

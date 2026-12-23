@@ -1,0 +1,75 @@
+import fs
+
+value Hit(method: String, path: String, status: Int, millis: Int)
+
+value Summary(
+    total: Int,
+    malformed: Int,
+    errorsByStatus: Map<Int, Int>,
+    timesByPath: Map<String, List<Int>>,
+)
+
+fun parseLine(line: String): Hit? {
+    let parts = line.trim().split(" ").filter { not it.isEmpty }
+    if parts.count != 4 {
+        return null
+    }
+    let status = parts[2].toInt() ?? return null
+    let millis = parts[3].toInt() ?? return null
+    return Hit(parts[0], parts[1], status, millis)
+}
+
+fun summarize(lines: List<String>): Summary {
+    var total = 0
+    var malformed = 0
+    var errors: Map<Int, Int> = [:]
+    var times: Map<String, List<Int>> = [:]
+    for line in lines {
+        if line.trim().isEmpty {
+            continue
+        }
+        total += 1
+        let hit = parseLine(line)
+        if hit == null {
+            malformed += 1
+            continue
+        }
+        if hit.status >= 400 {
+            errors.update(hit.status) { (it ?? 0) + 1 }
+        }
+        times.update(hit.path) {
+            var list = it ?? []
+            list.add(hit.millis)
+            list
+        }
+    }
+    return Summary(total, malformed, errors, times)
+}
+
+value Usage() : Error {
+    get message = "usage: logsum FILE [TOP]"
+}
+
+fun average(xs: List<Int>): f64 = f64(xs.sum()) / f64(xs.count)
+
+fun report(s: Summary, top: Int): List<String> {
+    var out = ["${s.total} requests, ${s.malformed} malformed"]
+    for status in s.errorsByStatus.keys.sorted() {
+        out.add("  $status: ${s.errorsByStatus[status] ?? 0}")
+    }
+    let slowest = s.timesByPath.entries
+        .sortedBy { (_, ms) -> -average(ms) }
+        .take(top)
+    for (path, ms) in slowest {
+        out.add("  ${path:<12} avg ${average(ms):7.1} ms over ${ms.count}")
+    }
+    return out
+}
+
+fun main(args: List<String>): Result<Unit> {
+    let file = args.first ?? return Err(Usage())
+    let top = args.getOrNull(1)?.toInt() ?? 3
+    let lines = fs.readLines(file)?
+    report(summarize(lines), top).forEach(print)
+    return Ok(())
+}

@@ -1,0 +1,20 @@
+value NotFound(id: Int) : Error {
+    get message = "no user $id"
+}
+
+fun findUser(id: Int): Result<String, NotFound> = if id == 1 then Ok("ada") else Err(NotFound(id))
+
+fun emailOf(name: String): Result<String, NotFound> = if name == "ada" then Ok("ada@example.com") else Err(NotFound(0))
+
+fun main() {
+    print(findUser(1).map { it.upper() })
+    print(findUser(2).map { it.upper() })
+    print(findUser(2).mapErr { "lookup failed: ${it.message}" })
+    print(findUser(1).andThen { emailOf(it) })
+    print(findUser(2).andThen { emailOf(it) })
+    print("${findUser(1).err()} ${findUser(2).err()}")
+    match findUser(3).context("loading the invoice owner") {
+        Ok(name) -> print(name)
+        Err(e) -> print("${e.message}; cause: ${e.cause?.message}")
+    }
+}

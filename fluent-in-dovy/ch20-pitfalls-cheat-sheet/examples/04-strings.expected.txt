@@ -1,0 +1,5 @@
+error: a `$` that does not start an interpolation must be written `\$`
+ --> dollar.dovy:3:18
+  |
+3 |     print("cost: $" + price.toString())
+  |                  ^

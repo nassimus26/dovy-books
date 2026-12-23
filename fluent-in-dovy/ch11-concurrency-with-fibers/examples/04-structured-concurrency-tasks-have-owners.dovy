@@ -1,0 +1,32 @@
+value NotFound(id: Int) : Error {
+    get message = "no customer $id"
+}
+
+fun customer(id: Int): Result<String, NotFound> {
+    sleep(10ms)
+    if id > 100 {
+        return Err(NotFound(id))
+    }
+    return Ok("customer $id")
+}
+
+fun invoices(id: Int): Int {
+    sleep(10ms)
+    return id * 2
+}
+
+fun profile(id: Int): Result<String, NotFound> {
+    let c = async { customer(id) }
+    let n = async { invoices(id) }
+    let name = (await c)?
+    return Ok("$name has ${await n} invoices")
+}
+
+fun main() {
+    print(profile(7))
+    print(profile(700))
+    let all = [1, 2, 3].tryParMap(limit = 2) { customer(it) }
+    print(all)
+    let some = [1, 200, 3].tryParMap(limit = 2) { customer(it) }
+    print(some)
+}

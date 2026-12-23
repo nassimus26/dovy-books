@@ -1,0 +1,18 @@
+enum Level: Int {
+    Debug = 10
+    Info = 20
+    Warn = 30
+    Error = 40
+}
+
+fun main() {
+    let l = Level.Warn
+    print(l)
+    print(l.raw)
+    print(l.name)
+    print(Level.fromRaw(40))
+    print(Level.fromRaw(99))
+    print(Level.parse("Info"))
+    print(Level.all)
+    print(l == Level.Warn)
+}

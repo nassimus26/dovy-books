@@ -1,0 +1,11 @@
+class Counter(pub var hits: Int = 0)
+
+fun main() {
+    let c = Counter()
+    let a = async { c.hits += 1 }
+    let b = async { c.hits += 1 }
+    await a
+    await b
+    print(c.hits)
+}
+// This program does not compile on purpose: see the expected message.

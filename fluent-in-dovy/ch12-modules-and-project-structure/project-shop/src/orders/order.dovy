@@ -1,0 +1,11 @@
+pub value Line(pub sku: String, pub quantity: Int, pub unitCents: Int)
+
+pub class Order(pub id: Int, pub customer: String) {
+    pub(read) var lines: List<Line> = []
+
+    pub fun add(line: Line) {
+        lines.add(line)
+    }
+
+    pub get totalCents: Int = subtotal(lines) - discount(lines)
+}

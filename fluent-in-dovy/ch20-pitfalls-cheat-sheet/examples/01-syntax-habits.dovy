@@ -1,0 +1,25 @@
+fun describe(code: Int): String = match {
+    code >= 500 -> "server error"
+    code >= 400 -> "client error"
+    else -> "fine"
+}
+
+fun main() {
+    let ready = true
+    let paused = false
+    if ready and not paused {
+        print("go")
+    }
+    let n = 5
+    print(if n > 2 then "big" else "small")
+    var label = ""
+    match n {
+        5 -> {
+            label = "five"
+        }
+        else -> {
+            label = "other"
+        }
+    }
+    print("$label, ${describe(404)}")
+}

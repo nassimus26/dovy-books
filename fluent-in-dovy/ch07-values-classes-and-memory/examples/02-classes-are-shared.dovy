@@ -1,0 +1,26 @@
+import collections.{Pool}
+
+@Derive(Eq, Hash)
+class Tag(pub name: String)
+
+class Account(pub owner: String, pub var balance: Int = 0) {
+    init {
+        require(not owner.isEmpty, "an account needs an owner")
+    }
+    pub fun deposit(amount: Int) {
+        balance += amount
+    }
+}
+
+fun main() {
+    print(Tag("sale") == Tag("sale"))
+    let acct = Account("Ada")
+    acct.deposit(30)
+    print(acct.balance)
+    var nodes = Pool<String>()
+    let a = nodes.insert("a")
+    let b = nodes.insert("b")
+    _ = nodes.remove(a)
+    print(nodes.find(a))
+    print(nodes[b])
+}

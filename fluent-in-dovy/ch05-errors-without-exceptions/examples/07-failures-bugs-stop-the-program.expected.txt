@@ -1,0 +1,7 @@
+70
+price 20
+request 7 failed: index out of range
+price 30
+failure: amount must be positive, got -5
+  at withdraw  bugs.dovy:2
+  at main      bugs.dovy:21

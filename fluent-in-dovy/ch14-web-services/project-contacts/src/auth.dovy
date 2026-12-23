@@ -1,0 +1,11 @@
+import http.{Router, Response}
+import crypto
+
+internal fun withApiKey(router: Router, key: String): Router = router.use { req, next ->
+    let given = req.header("X-Api-Key") ?? ""
+    if not crypto.equal(given.bytes(), key.bytes()) {
+        Response.text("missing or wrong API key", 401)
+    } else {
+        next(req).withHeader("X-Served-By", "contacts")
+    }
+}

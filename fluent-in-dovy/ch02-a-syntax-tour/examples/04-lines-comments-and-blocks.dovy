@@ -1,0 +1,8 @@
+fun main() {
+    let base = 100
+    let wrong = base
+        - 5
+    let right = (base
+        - 5)
+    print("$wrong $right")
+}

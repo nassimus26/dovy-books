@@ -1,0 +1,13 @@
+fun main() {
+    var seen: Set<String> = []
+    for word in "to be or not to be".split(" ") {
+        if not seen.add(word) {
+            print("again: $word")
+        }
+    }
+    let a = Set.of([1, 2, 3])
+    let b = [2, 3, 4].toSet()
+    print(a.elements.filter { it in b })
+    print(a == Set.of([3, 2, 1]))
+    print(seen.count)
+}

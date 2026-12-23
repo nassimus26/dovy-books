@@ -1,0 +1,8 @@
+warning: this value is not used: a line that starts with `-` begins a new statement, it does not continue the line before
+ --> err_minus.dovy:4:9
+  |
+4 |         - 5
+  |         ^^^
+  |
+help: to continue the expression, end the line before with `-` or put the expression in parentheses; to drop the value on purpose, write `_ = ...`
+100 95

@@ -1,0 +1,42 @@
+fun resize(name: String): String {
+    sleep(10ms)
+    return "$name-small.png"
+}
+
+fun main() {
+    let jobs = Channel<String>(capacity = 4)
+    let done = Channel<String>(capacity = 4)
+
+    let producer = async {
+        for i in 1..6 {
+            jobs.send("photo$i")
+        }
+        jobs.close()
+    }
+
+    let collector = async {
+        var results: List<String> = []
+        for r in done {
+            results.add(r)
+        }
+        results.sorted()
+    }
+
+    let workers = (1..3).toList().map { w ->
+        async {
+            var handled = 0
+            for name in jobs {
+                done.send(resize(name))
+                handled += 1
+            }
+            handled
+        }
+    }
+    var handled = 0
+    for w in workers {
+        handled += await w
+    }
+    done.close()
+    print(await collector)
+    print("handled $handled")
+}

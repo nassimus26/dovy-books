@@ -1,0 +1,5 @@
+fun main() {
+    var sum = 0
+    [1, 2, 3].forEach { sum += it }
+    print(sum)
+}

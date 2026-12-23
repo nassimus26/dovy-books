@@ -1,0 +1,20 @@
+import py "statistics" as stats
+import py "math"
+
+fun root(x: f64): Result<f64> {
+    let r = math.sqrt(x)?
+    return Ok(r as f64)
+}
+
+fun main() {
+    let samples = [2.5, 3.0, 4.5, 4.0, 6.0]
+    print(stats.mean(samples) as f64)
+    print(stats.median(samples) as f64)
+    print(root(16.0))
+    match root(-1.0) {
+        Ok(v) -> print("no error")
+        Err(e) -> print("error: ${e.message}")
+    }
+    print(math.factorial(25))
+}
+// This program ends with an error on purpose: see the expected output.

@@ -6,11 +6,11 @@ Every program of this folder was built from the manuscript of *Dovy from Zero* a
 
 | | Programs |
 |---|---:|
-| Run, and the output is the one the book prints | 291 |
+| Run, and the output is the one the book prints | 294 |
 | Run with the keyboard input the book shows, and the output is the one the book prints | 9 |
 | Does not compile on purpose, and the compiler's message is the one the book prints | 54 |
 | Stops with a failure, an error or a failing test on purpose, as the book prints | 18 |
-| A server, or a program whose output depends on the time or on chance: checked with `dovy check`, and its tests run with `dovy test` | 11 |
+| A server, or a program that draws random numbers: checked with `dovy check`, and its tests run with `dovy test` | 8 |
 | **Programs and projects** | **383** |
 
 ## Remarks
@@ -45,8 +45,8 @@ Solutions whose code differs from the older print, taken from the manuscript: 0.
 | `examples/02-statements-run-in-order` | dovy run | output matches |
 | `examples/03-statements-run-in-order` | dovy run | output matches |
 | `examples/04-statements-run-in-order` | dovy run | output matches |
-| `examples/05-run-it-as-a-script` | dovy run 05-run-it-as-a-script.dovy | output matches |
-| `examples/06-a-script-you-start-like-a-command` | dovy run 06-a-script-you-start-like-a-command.dovy | output matches |
+| `examples/05-run-it-as-a-script` | dovy run | output matches |
+| `examples/06-a-script-you-start-like-a-command` | dovy run | output matches |
 | `examples/07-reading-an-error-message` | dovy run | compiler message matches |
 | `examples/08-reading-an-error-message` | dovy run | compiler message matches |
 | `examples/09-reading-an-error-message` | dovy run | failure matches |
@@ -325,7 +325,7 @@ Solutions whose code differs from the older print, taken from the manuscript: 0.
 | Program | Checked with | Result |
 |---|---|---|
 | `examples/01-concurrency-and-fibers` | dovy run | output matches |
-| `examples/02-starting-a-task-async-and-await` | dovy check (time or random) | checks |
+| `examples/02-starting-a-task-async-and-await` | dovy run | output matches |
 | `examples/03-starting-a-task-async-and-await` | dovy run | output matches |
 | `examples/04-many-tasks-at-once` | dovy run | output matches |
 | `examples/05-many-tasks-at-once` | dovy run | output matches |
@@ -390,7 +390,7 @@ Solutions whose code differs from the older print, taken from the manuscript: 0.
 | `solutions/01.2-greet-yourself` | dovy run | output matches |
 | `solutions/01.3-an-event-poster` | dovy run | output matches |
 | `solutions/01.4-building-without-running` | dovy run | output matches |
-| `solutions/01.5-the-poster-as-a-script` | dovy run 01.5-the-poster-as-a-script.dovy | output matches |
+| `solutions/01.5-the-poster-as-a-script` | dovy run | output matches |
 | `solutions/01.6-breaking-the-program-on-purpose/part-1` | dovy run | compiler message matches |
 | `solutions/01.6-breaking-the-program-on-purpose/part-2` | dovy run | compiler message matches |
 | `solutions/01.6-breaking-the-program-on-purpose/part-3` | dovy run | compiler message matches |
@@ -441,7 +441,7 @@ Solutions whose code differs from the older print, taken from the manuscript: 0.
 | `solutions/05.2-the-table-of-7-and-a-sum-of-squares` | dovy run | output matches |
 | `solutions/05.3-a-remainder-of-1-everywhere` | dovy run | output matches |
 | `solutions/05.4-a-square-and-its-border` | dovy run | output matches |
-| `solutions/05.5-a-random-secret-and-seven-tries` | dovy check (time or random) | checks |
+| `solutions/05.5-a-random-secret-and-seven-tries` | dovy check (random) | checks |
 
 ## ch06-functions
 
@@ -584,14 +584,14 @@ Solutions whose code differs from the older print, taken from the manuscript: 0.
 | Program | Checked with | Result |
 |---|---|---|
 | `solutions/17.1-boiling-one-pot-at-a-time` | dovy run | output matches |
-| `solutions/17.2-three-pots-at-once` | dovy check (time or random) | checks |
+| `solutions/17.2-three-pots-at-once` | dovy run | output matches |
 | `solutions/17.3-six-pages-with-parmap` | dovy run | output matches |
 | `solutions/17.4-pages-that-fail-or-not/part-1` | dovy run | output matches |
 | `solutions/17.4-pages-that-fail-or-not/part-2` | dovy run | output matches |
 | `solutions/17.5-counting-visitors` | dovy run | output matches |
 | `solutions/17.6-sum-of-squares-through-a-channel` | dovy run | output matches |
 | `solutions/17.7-downloads-against-the-clock` | dovy run | output matches |
-| `solutions/17.8-the-slowest-download` | dovy check (time or random) | checks |
+| `solutions/17.8-the-slowest-download` | dovy run | output matches |
 | `solutions/17.9-every-mistake-in-the-table/part-1` | dovy run | compiler message matches |
 | `solutions/17.9-every-mistake-in-the-table/part-2` | dovy run | compiler message matches |
 | `solutions/17.9-every-mistake-in-the-table/part-3` | dovy run | compiler message matches |

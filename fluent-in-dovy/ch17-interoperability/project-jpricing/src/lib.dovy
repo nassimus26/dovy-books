@@ -1,0 +1,14 @@
+pub value BadQuantity(pub quantity: Int) : Error {
+    pub get message: String = "quantity must be positive, got $quantity"
+}
+
+/// Price in cents after a volume discount.
+@Export
+pub fun total(unitCents: Int, quantity: Int): Result<Int, BadQuantity> {
+    if quantity <= 0 {
+        return Err(BadQuantity(quantity))
+    }
+    let gross = unitCents * quantity
+    let discount = if quantity >= 10 then gross / 10 else 0
+    return Ok(gross - discount)
+}

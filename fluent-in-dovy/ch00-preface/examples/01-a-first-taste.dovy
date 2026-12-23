@@ -1,0 +1,31 @@
+value Price(cents: Int)
+
+class Cart(pub var items: List<Price> = []) {
+    pub fun add(p: Price) {
+        items.add(p)
+    }
+    pub get total: Int = items.fold(0) { sum, p -> sum + p.cents }
+}
+
+value BadAmount(text: String) : Error {
+    get message = "not an amount: $text"
+}
+
+fun parseCents(text: String): Result<Price, BadAmount> {
+    let n = text.toInt() ?? return Err(BadAmount(text))
+    return Ok(Price(n))
+}
+
+fun main(): Result<Unit> {
+    let cart = Cart()
+    for text in ["250", "1200", "99"] {
+        cart.add(parseCents(text)?)
+    }
+    let coupon: String? = null
+    print("total: ${cart.total} cents, coupon: ${coupon ?? "none"}")
+    let total = cart.total
+    let doubled = async { total * 2 }
+    print("doubled on another fiber: ${await doubled}")
+    print(parseCents("12,50"))
+    return Ok(())
+}

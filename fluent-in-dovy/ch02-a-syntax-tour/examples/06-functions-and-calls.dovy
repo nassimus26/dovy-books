@@ -1,0 +1,11 @@
+fun area(width: f64, height: f64 = 1.0): f64 = width * height
+
+fun greet(name: String, greeting: String = "Hello"): String {
+    return "$greeting, $name"
+}
+
+fun main() {
+    print(area(3.0))
+    print(area(2.0, height = 5.0))
+    print(greet("Bob", greeting = "Hi"))
+}

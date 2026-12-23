@@ -1,0 +1,9 @@
+fun main() {
+    let big = 9_000_000_000_000_000_000
+    print(big.checkedAdd(big))
+    print(big.saturatingAdd(big))
+    print(big.wrappingAdd(big))
+    let parsed = "2".toInt() ?? 0
+    print(big * parsed)
+}
+// This program stops with a failure on purpose: see the expected output.

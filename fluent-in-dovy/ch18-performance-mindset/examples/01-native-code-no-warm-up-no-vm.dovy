@@ -1,0 +1,22 @@
+fun countPrimes(limit: Int): Int {
+    var count = 0
+    for k in 2..<limit {
+        var prime = true
+        var d = 2
+        while d * d <= k {
+            if k % d == 0 {
+                prime = false
+                break
+            }
+            d += 1
+        }
+        if prime {
+            count += 1
+        }
+    }
+    return count
+}
+
+fun main() {
+    print(countPrimes(300_000))
+}

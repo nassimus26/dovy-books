@@ -1,0 +1,9 @@
+import sql.{database}
+
+test "deals are found by owner" {
+    let db = test.database()
+    let deals: any DealRepo = DealRepoImpl(db)
+    deals.insertAll([Deal(0, "Acme", 12000, owner = "ada"), Deal(0, "Globex", 5000, owner = "bob")])?
+    let mine = deals.findByOwner("ada")?
+    assertThat(mine.map { it.customer }).containsExactly("Acme")
+}

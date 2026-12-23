@@ -1,0 +1,8 @@
+3 paid, 1 unpaid
+[ada: 195, cy: 300]
+[ada: 195, cy: 300]
+[kiwi, apple, fig, banana, cherry]
+[4: [kiwi], 5: [apple], 3: [fig, fig], 6: [banana, cherry]]
+[kiwi: 4, apple: 5, fig: 3, banana: 6, cherry: 6]
+[[kiwi, apple, fig, banana], [cherry, fig]]
+[kiwi-apple, apple-fig, fig-banana, banana-cherry, cherry-fig]

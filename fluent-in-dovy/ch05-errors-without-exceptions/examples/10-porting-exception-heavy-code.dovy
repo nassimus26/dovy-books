@@ -1,0 +1,43 @@
+import fs
+
+enum ImportError : Error {
+    Unreadable(path: String, reason: String)
+    BadLine(line: Int, text: String)
+    BadPrice(line: Int, text: String)
+
+    get message = match self {
+        Unreadable(path, reason) -> "cannot read $path: $reason"
+        BadLine(line, text) -> "line $line: expected name,price but got '$text'"
+        BadPrice(line, text) -> "line $line: bad price '$text'"
+    }
+}
+
+fun importPrices(path: String): Result<Map<String, Int>, ImportError> {
+    let lines = match fs.readLines(path) {
+        Ok(ls) -> ls
+        Err(e) -> return Err(ImportError.Unreadable(path, e.message))
+    }
+    var prices: Map<String, Int> = [:]
+    for (i, line) in lines.indexed() {
+        let parts = line.split(",")
+        if parts.count != 2 {
+            return Err(ImportError.BadLine(i + 1, line))
+        }
+        let price = parts[1].trim().toInt() ?? return Err(ImportError.BadPrice(i + 1, parts[1]))
+        prices[parts[0]] = price
+    }
+    return Ok(prices)
+}
+
+fun main() {
+    _ = fs.writeText("good.csv", "tea,3\ncake, 12")
+    _ = fs.writeText("bad.csv", "tea,3\ncake,twelve")
+    print(importPrices("good.csv"))
+    print(importPrices("bad.csv"))
+    match importPrices("none.csv") {
+        Ok(p) -> print("${p.count} prices")
+        Err(e) -> print(e.message)
+    }
+    _ = fs.remove("good.csv")
+    _ = fs.remove("bad.csv")
+}

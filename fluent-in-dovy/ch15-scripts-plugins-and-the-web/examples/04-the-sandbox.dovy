@@ -1,0 +1,29 @@
+import script.{ScriptHost, ScriptApi, ScriptValue, Allow, Limits, HostCall}
+
+fun ordersOf(call: HostCall): Result<ScriptValue, String> = Ok(ScriptValue.int(3))
+
+fun main() {
+    let api = ScriptApi("shop", version = 1)
+        .function("ordersOf", ["customer: String"], result = "Int", call = ordersOf)
+    let host = ScriptHost(api = api, allow = Allow(packages = ["math"]), limits = Limits(time = 100ms))
+
+    let attempts = [
+        "import os\nprint(os.env(\"DB_PASSWORD\"))",
+        "import shop\nprint(shop.ordrsOf(\"ada\"))",
+        "import shop\nshop.deleteCustomer(\"ada\")",
+        "import json\nprint(1)",
+    ]
+    for source in attempts {
+        match host.compile("rule.dovy", source) {
+            Ok(_) -> print("loaded")
+            Err(e) -> print(e.message)
+        }
+    }
+
+    let runaway = host.compile("loop.dovy", "fun spin(): Int {\n    var i = 0\n    while true {\n        i += 1\n    }\n    return i\n}").ok() ?? fail("not loaded")
+    match runaway.call("spin", []) {
+        Ok(v) -> print(v)
+        Err(e) -> print("${e.kind}: ${e.text}")
+    }
+    print("the host is still running")
+}

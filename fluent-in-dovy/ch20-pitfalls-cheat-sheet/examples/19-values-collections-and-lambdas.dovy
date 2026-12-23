@@ -1,0 +1,13 @@
+fun firstNegative(xs: List<Int>): Int? {
+    xs.forEach {
+        if it < 0 {
+            return it
+        }
+    }
+    return null
+}
+
+fun main() {
+    print(firstNegative([3, -1, 4]))
+}
+// This program does not compile on purpose: see the expected message.

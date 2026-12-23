@@ -1,0 +1,13 @@
+fun factorial(n: Int): Int {
+    var acc = 1
+    for i in 1..n {
+        acc *= i
+    }
+    return acc
+}
+
+fun main() {
+    print(factorial(20))
+    print(factorial(21))
+}
+// This program stops with a failure on purpose: see the expected output.

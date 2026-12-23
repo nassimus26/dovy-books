@@ -1,0 +1,16 @@
+pub class InventoryService(repo: any StockRepository) {
+    pub fun reserve(sku: String, quantity: Int): Result<Reservation, StockError> {
+        if quantity <= 0 {
+            return Err(StockError.BadQuantity(quantity))
+        }
+        let item = repo.find(sku) ?? return Err(StockError.UnknownSku(sku))
+        if item.available < quantity {
+            return Err(StockError.OutOfStock(sku, item.available, quantity))
+        }
+        repo.save(item.copy(available = item.available - quantity))
+        return Ok(Reservation(sku, quantity))
+    }
+
+    pub fun lowStock(threshold: Int): List<Item> =
+        repo.all().filter { it.available < threshold }.sortedBy { it.available }
+}

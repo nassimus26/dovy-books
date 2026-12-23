@@ -1,0 +1,10 @@
+warning: `$user` shows `user`, and `.name` after it is text
+ --> interp.dovy:5:15
+  |
+5 |     print("hi $user.name")
+  |               ^^^^^^^^^^
+  |
+help: to show the field, write `${user.name}`
+hi User(name=Ada).name
+hi Ada
+total: $5

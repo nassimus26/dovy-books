@@ -1,0 +1,4 @@
+fun main() {
+    printErr("oops")
+}
+// This program does not compile on purpose: see the expected message.

@@ -1,0 +1,15 @@
+error: an `async` block can use only what is safe to share between fibers, and `c` is a `Counter`
+ --> race2.dovy:5:13
+  |
+5 |     let a = async { c.hits += 1 }
+  |             ^^^^^^^^^^^^^^^^^^^^^
+  |
+help: make the class a `shared class`, or give the task a value with what it needs
+error: an `async` block can use only what is safe to share between fibers, and `c` is a `Counter`
+ --> race2.dovy:6:13
+  |
+6 |     let b = async { c.hits += 1 }
+  |             ^^^^^^^^^^^^^^^^^^^^^
+  |
+help: make the class a `shared class`, or give the task a value with what it needs
+error: could not compile `race2`: 2 errors

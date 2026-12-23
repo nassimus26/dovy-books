@@ -1,0 +1,5 @@
+error: cannot find `this`
+ --> this.dovy:3:9
+  |
+3 |         this.count += 1
+  |         ^^^^

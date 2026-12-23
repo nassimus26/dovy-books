@@ -1,0 +1,5 @@
+fun main() {
+    let xs = [1, 2, 3]
+    print(xs[-1])
+}
+// This program stops with a failure on purpose: see the expected output.

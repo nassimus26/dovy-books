@@ -1,0 +1,2 @@
+/// Counts the words of a text, split on blanks.
+pub fun wordCount(text: String): Int = text.split(" ").filter { not it.isEmpty }.count

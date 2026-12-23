@@ -1,0 +1,6 @@
+import page
+
+let name = page.query("name") ?? "visitor"
+let visits = (page.session("visits") ?? 0) + 1
+page.setSession("visits", visits)
+print("<p>Hello ${page.escape(name)}, visit number $visits.</p>")

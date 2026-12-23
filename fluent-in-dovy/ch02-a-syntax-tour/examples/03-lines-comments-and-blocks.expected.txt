@@ -1,0 +1,5 @@
+error: a `(Int) -> Int` cannot be shown as text
+ --> err_paren.dovy:6:11
+  |
+6 |     print(x)
+  |           ^

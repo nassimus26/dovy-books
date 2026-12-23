@@ -1,0 +1,7 @@
+Ok(ADA)
+Err(NotFound(id=2))
+Err(lookup failed: no user 2)
+Ok(ada@example.com)
+Err(NotFound(id=2))
+null NotFound(id=2)
+loading the invoice owner; cause: no user 3

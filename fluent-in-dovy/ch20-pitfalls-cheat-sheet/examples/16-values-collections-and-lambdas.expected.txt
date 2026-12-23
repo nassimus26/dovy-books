@@ -1,0 +1,7 @@
+error: `==` on a class compares contents, and `Box` does not implement `Eq`
+ --> classeq.dovy:4:11
+  |
+4 |     print(Box(1) == Box(1))
+  |           ^^^^^^^^^^^^^^^^
+  |
+help: compare identity with `===`, or compare contents with `@Data` or `@Derive(Eq, Hash)` on the class

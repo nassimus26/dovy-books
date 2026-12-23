@@ -1,0 +1,8 @@
+error: `email` may be null (its type is `String?`)
+ --> nulls.dovy:5:17
+  |
+5 |     print(email.lower())
+  |                 ^^^^^
+  |
+help: check it first (`if x != null`), or use `?.` or `??`
+error: could not compile `nulls`: 1 error

@@ -1,0 +1,21 @@
+import math.{BigInt, Decimal}
+
+fun factorial(n: Int): BigInt {
+    var acc = BigInt.of(1)
+    for i in 1..n {
+        acc = acc * BigInt.of(i)
+    }
+    return acc
+}
+
+fun main() {
+    print(0.1 + 0.2)
+    let a = Decimal.parse("0.1") ?? Decimal.of(0)
+    let b = Decimal.parse("0.2") ?? Decimal.of(0)
+    print(a + b)
+    let price = Decimal.parse("19.99") ?? Decimal.of(0)
+    print(price * 3)
+    print(factorial(25))
+    print(1.0 / 0.0)
+    print(0.0 / 0.0)
+}

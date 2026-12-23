@@ -1,0 +1,10 @@
+error: expected a line break after the arm
+ --> arms.dovy:5:16
+  |
+5 |         1 -> n = 1
+  |                ^
+error: expected a line break after the arm
+ --> arms.dovy:6:19
+  |
+6 |         else -> n = 5
+  |                   ^

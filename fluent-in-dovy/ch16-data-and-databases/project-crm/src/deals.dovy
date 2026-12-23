@@ -1,0 +1,16 @@
+import sql
+import sql.{Crud}
+
+@Table("deals")
+pub value Deal(
+    @Id(generated = true) pub id: Int,
+    pub customer: String,
+    pub amount: Int,
+    pub won: Bool = false,
+    pub owner: String? = null,
+)
+
+@Repository
+pub trait DealRepo : Crud<Deal, Int> {
+    fun findByOwner(owner: String): Result<List<Deal>>
+}

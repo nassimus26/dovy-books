@@ -1,0 +1,22 @@
+value Order(id: Int, customer: String, total: Int, paid: Bool)
+
+fun main() {
+    let orders = [
+        Order(1, "ada", 120, true),
+        Order(2, "bob", 40, false),
+        Order(3, "ada", 75, true),
+        Order(4, "cy", 300, true),
+        Order(5, "bob", 60, true),
+    ]
+    let paid = orders.filter { it.paid }.sumOf { it.total }
+    let top = orders.sortedBy { -it.total }.take(2).map { it.id }
+    print("$paid $top")
+    print(orders.countWhere { not it.paid })
+    print(orders.find { it.total > 100 }?.id)
+    print(orders.any { it.total > 250 })
+    print(orders.all { it.total > 10 })
+    print(orders.maxBy { it.total }?.customer)
+    print(orders.map { it.customer }.toSet().toList().sorted().join(" | "))
+    print(orders.fold(0) { acc, o -> acc + o.total })
+    print(orders.map { it.total }.reduce { a, b -> max(a, b) })
+}

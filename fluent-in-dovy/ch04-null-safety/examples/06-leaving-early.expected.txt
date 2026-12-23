@@ -1,0 +1,10 @@
+8080
+9000
+16
+null
+no target
+[a: 1]
+false
+failure: port is not a number: abc
+  at portOf  early.dovy:3
+  at main    early.dovy:34

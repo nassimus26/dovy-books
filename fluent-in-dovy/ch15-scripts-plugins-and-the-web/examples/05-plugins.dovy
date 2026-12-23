@@ -1,0 +1,27 @@
+import script.{ScriptHost, ScriptApi}
+
+pub value Invoice(pub number: String, pub totalCents: Int)
+
+@PluginInterface(version = 1)
+pub trait Exporter {
+    fun extension(): String
+    fun export(invoice: Invoice): String
+}
+
+fun main() {
+    let api = ScriptApi("billing", version = 1)
+        .record("Invoice", ["number: String", "totalCents: Int"])
+    let host = ScriptHost(api = api)
+    let csv = """
+        fun extension(): String = "csv"
+        fun export(invoice: Invoice): String = "\${invoice.number};\${invoice.totalCents / 100}"
+        """
+    match host.compileAs<any Exporter>("csv.dovy", csv) {
+        Ok(e) -> print("${e.extension()}: ${e.export(Invoice("F-001", 12900))}")
+        Err(e) -> print(e.message)
+    }
+    match host.compileAs<any Exporter>("broken.dovy", "fun extension(): Int = 1") {
+        Ok(_) -> print("accepted")
+        Err(e) -> print(e.message)
+    }
+}

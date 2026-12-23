@@ -1,0 +1,7 @@
+FAIL test "a deliberately wrong expectation" (src/pricing/pricing_test.dovy, 0 ms)
+  assertion failed: monthlyCents(q) == 90000
+    left:  72000
+    right: 90000
+    at test "a deliberately wrong expectation"  src/pricing/pricing_test.dovy:14
+
+test result: FAILED. 7 passed, 1 failed; 0.24 s

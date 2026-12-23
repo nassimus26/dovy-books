@@ -1,0 +1,24 @@
+class Settings(pub theme: String?, pub var font: String?)
+
+fun describe(s: Settings): String {
+    let theme = s.theme ?? return "default theme"
+    return "theme ${theme.upper()}"
+}
+
+fun main() {
+    let nick: String? = "Ada"
+    print(nick ?? "anonymous" + "!")
+    let retries: Int? = null
+    print(retries ?? 0 + 1)
+    if retries ?? 5 > 3 {
+        print("many retries")
+    }
+    print(describe(Settings("dark", null)))
+    let inputs = ["10", "x", "30"]
+    print(inputs.mapNotNull { it.toInt() })
+    let s = Settings(null, "Mono")
+    let font = s.font
+    if font != null {
+        print(font.lower())
+    }
+}

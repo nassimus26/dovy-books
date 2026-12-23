@@ -1,0 +1,4 @@
+Ada: 89
+Bob: 90
+true
+BasicAccount@708010000

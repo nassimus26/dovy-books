@@ -1,0 +1,25 @@
+fun String.shout(): String = upper() + "!"
+
+fun List<T>.second<T>(): T? = self?[1]
+
+get String.isBlankText: Bool = trim().isEmpty
+
+fun Int.times(action: (Int) -> Unit) {
+    for i in 0..<self {
+        action(i)
+    }
+}
+
+fun main() {
+    print("hello".shout())
+    print([10, 20, 30].second())
+    let empty: List<String> = []
+    print(empty.second())
+    print("   ".isBlankText)
+    3.times { print("round $it") }
+    let user: String? = "ada"
+    let label = user?.run { "<$it>" } ?? "guest"
+    print(label)
+    let total = [1, 2, 3].fold(0) { a, b -> a + b }.also { print("computed $it") }
+    print(total)
+}

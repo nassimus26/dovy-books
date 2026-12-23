@@ -1,0 +1,5 @@
+fun main() {
+    let primes = [2, 3, 5, 7]
+    print(primes[10])
+}
+// This program stops with a failure on purpose: see the expected output.

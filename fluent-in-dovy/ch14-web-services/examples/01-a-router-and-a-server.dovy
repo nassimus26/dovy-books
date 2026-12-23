@@ -1,0 +1,18 @@
+import http.{Server, Router, Response, HttpError}
+import json
+
+@Derive(Json)
+value ContactRef(id: Int, url: String)
+
+fun main(): Result<Unit, HttpError> {
+    let router = Router()
+        .get("/hello") { req -> Response.text("hello ${req.queryParam("name") ?? "world"}") }
+        .get("/contacts/{id}") { req ->
+            let id = req.param("id")?.toInt() ?? return Response.badRequest("the id is not a number")
+            Response.jsonText(json.encode(ContactRef(id, "/contacts/$id")))
+        }
+    print("listening on 8091")
+    Server(host = "127.0.0.1", port = 8091).serveUntilShutdown(router)?
+    print("stopped")
+    return Ok(())
+}

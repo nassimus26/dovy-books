@@ -1,0 +1,25 @@
+# Dovy pages on shared hosting: Apache serves the files, dovy-serve (CGI) runs the pages.
+Options -MultiViews -Indexes
+RewriteEngine On
+
+# Let's Encrypt and other checks read .well-known/: keep it reachable.
+RewriteRule ^\.well-known/ - [L]
+# Never served: dotfiles and dot-folders (.env, .htaccess, the template
+# cache in .cache/, sessions in .sessions/).
+RewriteRule (^|/)\. - [F]
+# Never served: the site's data, private files, logs and settings.
+RewriteRule ^(data|private|logs)(/|$) - [F]
+RewriteRule (^|/)site\.toml$ - [F,NC]
+# Never served: page sources, and backup, editor and dump files.
+RewriteRule \.(dovy|dhtml)$ - [F,NC]
+RewriteRule (\.(bak|old|orig|swp|sql|ini|inc|log)|~)$ - [F,NC]
+
+# A file that exists and is not a page: Apache serves it.
+RewriteCond %{REQUEST_URI} !/cgi-bin/
+RewriteCond %{REQUEST_FILENAME} -f
+RewriteCond %{REQUEST_FILENAME} !\.php$
+RewriteRule ^ - [L]
+
+# Everything else, the old .php addresses included, is a Dovy page.
+RewriteCond %{REQUEST_URI} !/cgi-bin/
+RewriteRule ^ cgi-bin/dovy-serve [L]

@@ -1,0 +1,24 @@
+fun loadFromDisk(key: String): String {
+    sleep(20ms)
+    return "value of $key"
+}
+
+shared class Cache {
+    var entries: Map<String, String> = [:]
+
+    pub fun get(key: String): String {
+        let hit = entries[key]
+        if hit != null {
+            return hit
+        }
+        let v = loadFromDisk(key)
+        entries[key] = v
+        return v
+    }
+}
+
+fun main() {
+    let c = Cache()
+    print(c.get("a"))
+}
+// This program does not compile on purpose: see the expected message.

@@ -1,0 +1,8 @@
+error: expected `String`, found `Int`
+ --> src/main.dovy:4:17
+  |
+4 |     print(greet(42))
+  |                 ^^
+  |
+help: make text from it with interpolation: "$x"
+error: could not compile `hello`: 1 error

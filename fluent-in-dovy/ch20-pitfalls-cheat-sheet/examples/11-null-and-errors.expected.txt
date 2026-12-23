@@ -1,0 +1,7 @@
+error: `name` may be null (its type is `String?`)
+ --> narrow.dovy:4:20
+  |
+4 |         print(name.upper())
+  |                    ^^^^^
+  |
+help: a `var` is not narrowed by a null check, since it can change; copy it to a `let` first, or use `?.` or `??`

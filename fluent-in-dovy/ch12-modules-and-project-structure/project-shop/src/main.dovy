@@ -1,0 +1,13 @@
+import orders.{Order, Line}
+import storage.memory as mem
+
+fun main() {
+    let store = mem.OrderStore()
+    let o = Order(1, "Ada")
+    o.add(Line("mug", 4, 1200))
+    o.add(Line("poster", 2, 3500))
+    store.save(o)
+    let found = store.find(1) ?? return
+    print("${found.customer}: ${found.lines.count} lines, ${found.totalCents} cents")
+    print("orders stored: ${store.count}")
+}

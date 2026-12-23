@@ -1,0 +1,2 @@
+price 800, stock 7
+both in under 90 ms: true

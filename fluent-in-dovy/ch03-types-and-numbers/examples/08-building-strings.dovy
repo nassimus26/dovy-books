@@ -1,0 +1,16 @@
+fun main() {
+    let sb = StringBuilder()
+    for i in 1..5 {
+        sb.append("$i")
+        if i < 5 {
+            sb.append("-")
+        }
+    }
+    print(sb.build())
+    let letters = "Dovy".chars().toList()
+    print(letters)
+    print(letters.first)
+    print(Char(65))
+    print('a' < 'b')
+    print("one two  three".split(" "))
+}

@@ -1,0 +1,16 @@
+test "enterprise is the most expensive tier" {
+    let prices = [Tier.Basic, Tier.Pro, Tier.Enterprise].map { monthlyCents(Quote(5, it)) }
+    assertThat(prices).hasSize(3).isSorted()
+    assertThat(prices.last).isNotNull().isEqualTo(30000)
+}
+
+test "a quote for twelve seats" {
+    let seats = parseSeats("12")?
+    assert monthlyCents(Quote(seats, Tier.Basic)) == 9720
+}
+
+test "a deliberately wrong expectation" {
+    let q = Quote(100, Tier.Basic)
+    assert monthlyCents(q) == 90000
+}
+// A test of this program fails on purpose: see the expected output.

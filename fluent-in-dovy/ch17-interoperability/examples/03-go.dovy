@@ -1,0 +1,7 @@
+import go "strings"
+
+fun main() {
+    print(strings.ToUpper("hello from go"))
+    print(strings.Repeat("ab", 3))
+    print(strings.Contains("dovy", "ov"))
+}

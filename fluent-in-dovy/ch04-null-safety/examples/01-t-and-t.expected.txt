@@ -1,0 +1,14 @@
+error: `name` may be null (its type is `String?`)
+ --> err_call.dovy:1:41
+  |
+1 | fun shout(name: String?): String = name.upper()
+  |                                         ^^^^^
+  |
+help: check it first (`if x != null`), or use `?.` or `??`
+error: `null` is not a `String`
+ --> err_call.dovy:3:21
+  |
+3 |     let n: String = null
+  |                     ^^^^
+  |
+help: declare the type `String?` to allow null

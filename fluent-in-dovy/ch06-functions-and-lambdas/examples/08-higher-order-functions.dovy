@@ -1,0 +1,31 @@
+fun compose(f: (Int) -> Int, g: (Int) -> Int): (Int) -> Int = { x -> g(f(x)) }
+
+fun adder(n: Int): (Int) -> Int = { x -> x + n }
+
+fun measure<T>(label: String, work: () -> T): T {
+    let result = work()
+    print("$label done")
+    return result
+}
+
+const DEBUG = false
+
+fun debug(message: lazy String) {
+    if DEBUG {
+        print("debug: $message")
+    }
+}
+
+fun expensiveDump(): String {
+    print("(dumping state)")
+    return "42 items"
+}
+
+fun main() {
+    let addThenDouble = compose(adder(3), { it * 2 })
+    print(addThenDouble(4))
+    let n = measure("sum") { (1..100).toList().fold(0) { a, b -> a + b } }
+    print(n)
+    debug("state: ${expensiveDump()}")
+    print("end")
+}

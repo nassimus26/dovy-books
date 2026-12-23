@@ -1,0 +1,6 @@
+fun main() {
+    let items = 3
+    let price = 2.5
+    print(items * price)
+}
+// This program does not compile on purpose: see the expected message.

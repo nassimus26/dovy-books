@@ -1,0 +1,20 @@
+value Order(id: Int, cents: Int, paid: Bool)
+
+fun paidTotal(orders: List<Order>): Int {
+    var total = 0
+    for o in orders {
+        if o.paid {
+            total += o.cents
+        }
+    }
+    return total
+}
+
+fun scaled(xs: List<f64>, k: f64): List<f64> = xs.map { it * k }
+
+fun main() {
+    let orders = List.generate(1000) { i -> Order(i, i * 10, i % 3 == 0) }
+    print(paidTotal(orders))
+    let xs = List.generate(8) { i -> f64(i) }
+    print(scaled(xs, 1.5))
+}

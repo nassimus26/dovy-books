@@ -1,0 +1,24 @@
+enum Payment {
+    Card(number: String, expiry: String)
+    Transfer(iban: String)
+    Cash
+}
+
+fun describe(p: Payment): String = match p {
+    Card(number, _) -> "card ending ${number.drop(number.byteCount - 4)}"
+    Transfer(iban) -> "transfer from $iban"
+    Cash -> "cash"
+}
+
+fun main() {
+    let payments = [
+        Payment.Card("4970101234567890", "12/28"),
+        Payment.Transfer("FR7630006000011234567890189"),
+        Payment.Cash,
+    ]
+    for p in payments {
+        print(describe(p))
+    }
+    print(payments[0])
+    print(payments[2] == Payment.Cash)
+}

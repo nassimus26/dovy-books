@@ -1,0 +1,18 @@
+shared class Counter() {
+    var hits = 0
+
+    pub fun hit() {
+        hits += 1
+    }
+
+    pub get count: Int = hits
+}
+
+fun main() {
+    let c = Counter()
+    let tasks = (1..1000).toList().map { n -> async { c.hit() } }
+    for t in tasks {
+        await t
+    }
+    print(c.count)
+}

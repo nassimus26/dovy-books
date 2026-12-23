@@ -1,0 +1,12 @@
+value Refused(reason: String) : Error {
+    get message = "refused: $reason"
+}
+
+fun charge(cents: Int): Result<Unit, Refused> =
+    if cents > 0 then Ok(()) else Err(Refused("amount"))
+
+fun main() {
+    charge(-5)
+    print("charged")
+}
+// This program does not compile on purpose: see the expected message.

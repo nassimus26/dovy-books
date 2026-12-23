@@ -1,0 +1,17 @@
+import runtime
+
+value PointV(x: f64, y: f64)
+class PointC(pub x: f64, pub y: f64)
+
+fun liveBlocks(): Int = runtime.stats().memory.liveBlocks
+
+fun main() {
+    let before = liveBlocks()
+    let values = List.generate(1000) { i -> PointV(f64(i), 0.0) }
+    let afterValues = liveBlocks()
+    let objects = List.generate(1000) { i -> PointC(f64(i), 0.0) }
+    let afterObjects = liveBlocks()
+    print("1000 values:  ${afterValues - before} heap blocks")
+    print("1000 objects: ${afterObjects - afterValues} heap blocks")
+    print("${values.count} ${objects.count}")
+}

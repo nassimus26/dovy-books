@@ -1,0 +1,7 @@
+error: `add` changes `xs`, which is not a `var`
+ --> err_mut.dovy:3:8
+  |
+3 |     xs.add(2)
+  |        ^^^
+  |
+help: declare it with `var xs`

@@ -1,0 +1,23 @@
+fun withdraw(balance: Int, amount: Int): Int {
+    require(amount > 0, "amount must be positive, got $amount")
+    let left = balance - amount
+    assert left >= 0, "overdrawn: $left"
+    return left
+}
+
+fun handle(request: Int): String {
+    let prices = [10, 20, 30]
+    return "price ${prices[request]}"
+}
+
+fun main() {
+    print(withdraw(100, 30))
+    for r in [1, 7, 2] {
+        match catchFailure({ handle(r) }) {
+            Ok(text) -> print(text)
+            Err(f) -> print("request $r failed: ${f.message}")
+        }
+    }
+    print(withdraw(100, -5))
+}
+// This program stops with a failure on purpose: see the expected output.

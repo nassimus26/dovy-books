@@ -1,0 +1,17 @@
+fun main() {
+    let alerts = Channel<String>(capacity = 8)
+    let metrics = Channel<Int>(capacity = 8)
+    let feeder = async {
+        metrics.send(42)
+        alerts.send("disk 91% full")
+        metrics.send(43)
+    }
+    await feeder
+    for round in 1..4 {
+        select {
+            a from alerts -> print("ALERT: $a")
+            m from metrics -> print("metric $m")
+            after 30ms -> print("round $round: quiet")
+        }
+    }
+}

@@ -1,0 +1,7 @@
+error: cannot find `printErr`
+ --> printerr.dovy:2:5
+  |
+2 |     printErr("oops")
+  |     ^^^^^^^^
+  |
+help: did you mean `printError`?

@@ -1,0 +1,42 @@
+import web
+import web.{Created, HttpStatus}
+
+pub value Contact(pub id: Int, pub name: String, pub email: String, pub company: String? = null)
+
+pub value NewContact(
+    @Length(1..80) pub name: String,
+    @Email pub email: String,
+    @Length(max = 60) pub company: String? = null,
+)
+
+@Controller("/contacts")
+pub shared class ContactApi() {
+    var contacts: Map<Int, Contact> = [:]
+    var nextId = 1
+
+    @Get
+    fun list(@Query company: String? = null, @Query limit: Int = 20): List<Contact> =
+        contacts.values.filter { company == null or it.company == company }.take(limit)
+
+    @Get("/{id}")
+    fun find(id: Int): Contact? = contacts[id]
+
+    @Post
+    fun add(@Body c: NewContact): Result<Created<Contact>, HttpStatus> {
+        if contacts.values.any({ it.email == c.email }) {
+            return Err(HttpStatus(409, "email already used: ${c.email}"))
+        }
+        let contact = Contact(nextId, c.name, c.email, c.company)
+        contacts[nextId] = contact
+        nextId += 1
+        return Ok(Created(contact))
+    }
+
+    @Delete("/{id}")
+    fun remove(id: Int): Result<Unit, HttpStatus> {
+        if contacts.remove(id) == null {
+            return Err(HttpStatus(404, "no contact $id"))
+        }
+        return Ok(())
+    }
+}

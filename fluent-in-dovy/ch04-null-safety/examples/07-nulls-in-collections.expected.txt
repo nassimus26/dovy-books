@@ -1,0 +1,6 @@
+3
+null
+1
+-1
+failure: index out of range
+  at main  listnull.dovy:8

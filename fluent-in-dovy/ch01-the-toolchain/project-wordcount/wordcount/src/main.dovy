@@ -1,0 +1,6 @@
+import textkit
+
+fun main() {
+    let line = "the quick  brown fox"
+    print("${textkit.wordCount(line)} words")
+}

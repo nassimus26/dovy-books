@@ -1,0 +1,3 @@
+total: 1549 cents, coupon: none
+doubled on another fiber: 3098
+Err(BadAmount(text=12,50))

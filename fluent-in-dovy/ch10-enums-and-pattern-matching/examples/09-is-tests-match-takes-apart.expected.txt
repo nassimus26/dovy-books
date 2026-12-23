@@ -1,0 +1,4 @@
+true
+false
+exactly 12
+large circle of radius 12

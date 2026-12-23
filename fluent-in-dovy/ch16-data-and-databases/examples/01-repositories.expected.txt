@@ -1,0 +1,9 @@
+Deal(id=1, customer=Acme Corp, amount=12000, stage=Lead)
+4
+Deal(id=3, customer=Initech, amount=30000, stage=Won)
+null
+[Acme Corp, acme labs]
+2
+[Initech, Acme Corp]
+37000
+[Deal(id=1, customer=Acme Corp, amount=12000, stage=Lost)]

@@ -1,0 +1,35 @@
+import sql
+import sql.{Migration, DbError, DbErrorKind}
+
+class Sales(db: sql.Database) {
+    @Transactional
+    pub fun closeDeal(dealId: Int, invoiceNo: String): Result<Unit> {
+        db.execute("update deals set won = true where id = ?", [sql.toValue(dealId)])?
+        if invoiceNo == "" {
+            return Err(DbError(DbErrorKind.Constraint, "an invoice number is required"))
+        }
+        db.execute("insert into invoices (deal, number) values (?, ?)", [sql.toValue(dealId), sql.toValue(invoiceNo)])?
+        return Ok(())
+    }
+
+    pub fun summary(): Result<String> {
+        let won = sql.number(db, "select count(*) from deals where won = true", [])?
+        let invoices = sql.number(db, "select count(*) from invoices", [])?
+        return Ok("$won won, $invoices invoices")
+    }
+}
+
+fun main(): Result<Unit> {
+    let db = sql.memory()
+    db.apply([Migration("0001.sql", """
+        create table deals (id integer primary key, customer text, won boolean);
+        create table invoices (deal integer, number text);
+        insert into deals (id, customer, won) values (1, 'Acme', false), (2, 'Globex', false)
+    """)])?
+    let sales = Sales(db)
+    print(sales.closeDeal(1, "INV-001"))
+    print(sales.summary()?)
+    print(sales.closeDeal(2, ""))
+    print(sales.summary()?)
+    return Ok(())
+}

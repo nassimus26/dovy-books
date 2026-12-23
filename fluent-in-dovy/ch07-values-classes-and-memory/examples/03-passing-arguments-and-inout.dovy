@@ -1,0 +1,33 @@
+value Point(x: Int, y: Int)
+class Counter(pub var n: Int)
+
+fun moveAway(p: Point): Point {
+    var q = p
+    q.x += 10
+    return q
+}
+
+fun bump(c: Counter) {
+    c.n += 1
+}
+
+fun reset(p: inout Point) {
+    p = Point(0, 0)
+}
+
+fun addDefaults(tags: inout List<String>) {
+    tags.add("new")
+}
+
+fun main() {
+    var origin = Point(1, 2)
+    let moved = moveAway(origin)
+    let counter = Counter(0)
+    bump(counter)
+    print("$origin $moved ${counter.n}")
+    reset(&origin)
+    print(origin)
+    var tags = ["sale"]
+    addDefaults(&tags)
+    print(tags)
+}

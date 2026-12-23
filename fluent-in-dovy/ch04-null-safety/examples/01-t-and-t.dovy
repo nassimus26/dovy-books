@@ -1,0 +1,6 @@
+fun shout(name: String?): String = name.upper()
+fun main() {
+    let n: String = null
+    print(shout("a"))
+}
+// This program does not compile on purpose: see the expected message.

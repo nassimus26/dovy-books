@@ -1,0 +1,31 @@
+import fs.{disk}
+
+test "a good line parses, a broken one does not" {
+    assert parseLine(" GET  /orders 200 35") == Hit("GET", "/orders", 200, 35)
+    for bad in ["", "GET  /orders", "GET /orders ok 35", "GET /orders 200 35 extra"] {
+        assert parseLine(bad) == null, "line: '$bad'"
+    }
+}
+
+test "errors are counted by status, blank lines ignored" {
+    let s = summarize(["GET /a 200 10", "", "GET /a 404 2", "junk", "GET /b 404 4"])
+    assert s.total == 4
+    assert s.malformed == 1
+    assert s.errorsByStatus == [404: 2]
+    assert s.timesByPath == ["/a": [10, 2], "/b": [4]]
+}
+
+test "the report puts the slowest path first" {
+    let s = summarize(["GET /fast 200 10", "GET /slow 200 90", "GET /slow 500 30"])
+    assertThat(report(s, 1)).containsExactly(
+        "3 requests, 0 malformed",
+        "  500: 1",
+        "  /slow        avg    60.0 ms over 2",
+    )
+}
+
+test "main reads the file it is given" {
+    test.disk.write("today.log", "GET /x 200 5\n")
+    main(["today.log"])?
+    assertThat(main([])).isErr()
+}

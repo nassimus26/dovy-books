@@ -1,0 +1,7 @@
+db <- hello
+db <- bye
+db closed
+Ok(())
+db <- hello
+db closed
+Err(connection reset by db)

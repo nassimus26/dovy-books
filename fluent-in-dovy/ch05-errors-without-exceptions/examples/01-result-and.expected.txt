@@ -1,0 +1,4 @@
+Ok(ServerConfig(port=8080, workers=4))
+Err(Missing(key=workers))
+Err(NotANumber(key=port, text=http))
+bad config: 'port' is out of range: 70000

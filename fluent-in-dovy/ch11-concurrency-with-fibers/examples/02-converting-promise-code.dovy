@@ -1,0 +1,17 @@
+import time.{Instant}
+
+fun audit(id: Int) {
+    sleep(50ms)
+    print("audited $id")
+}
+
+fun save(id: Int): String {
+    async { audit(id) }
+    return "saved $id"
+}
+
+fun main() {
+    let started = Instant.now()
+    print(save(1))
+    print("returned in under 30 ms: ${started.elapsed() < 30ms}")
+}

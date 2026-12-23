@@ -1,0 +1,5 @@
+null
+9223372036854775807
+-446744073709551616
+failure: integer overflow
+  at main  overflow.dovy:7

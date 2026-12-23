@@ -1,0 +1,4 @@
+201 {"message":"welcome, Ada","plan":"basic"}
+400 invalid body: $.name missing
+400 invalid body:  line 1, column 1: expected `null`
+200

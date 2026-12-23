@@ -1,0 +1,2 @@
+1000 values:  15 allocations
+1000 classes: 1015 allocations

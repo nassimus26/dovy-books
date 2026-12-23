@@ -1,0 +1,19 @@
+import time.{Instant}
+
+fun fetchPrice(sku: String): Int {
+    sleep(50ms)
+    return sku.byteCount * 100
+}
+
+fun fetchStock(sku: String): Int {
+    sleep(50ms)
+    return 7
+}
+
+fun main() {
+    let started = Instant.now()
+    let price = async { fetchPrice("dovy-mug") }
+    let stock = async { fetchStock("dovy-mug") }
+    print("price ${await price}, stock ${await stock}")
+    print("both in under 90 ms: ${started.elapsed() < 90ms}")
+}

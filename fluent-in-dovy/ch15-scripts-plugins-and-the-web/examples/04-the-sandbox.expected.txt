@@ -1,0 +1,6 @@
+rule.dovy:1: error: the package `os` is not available to this script: processes and the environment are never available to scripts
+rule.dovy:2: error: `shop` has no function `ordrsOf`: did you mean `ordersOf`?
+rule.dovy:2: error: `shop` has no function `deleteCustomer`
+rule.dovy:1: error: the host does not allow the package `json` (it allows `shop`, `math`)
+Limit(kind=Time): the script ran past its time limit (100ms)
+the host is still running

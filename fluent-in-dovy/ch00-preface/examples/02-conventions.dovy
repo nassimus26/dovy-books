@@ -1,0 +1,4 @@
+fun main() {
+    let names = ["Ada", "Grace"]
+    names.forEach { print("Hello, $it") }
+}

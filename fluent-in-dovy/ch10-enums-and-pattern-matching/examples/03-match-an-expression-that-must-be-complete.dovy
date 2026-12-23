@@ -1,0 +1,15 @@
+enum Payment {
+    Card(number: String, expiry: String)
+    Transfer(iban: String)
+    Cash
+}
+
+fun fee(p: Payment): Int = match p {
+    Card(_, _) -> 30
+    Transfer(_) -> 0
+}
+
+fun main() {
+    print(fee(Payment.Cash))
+}
+// This program does not compile on purpose: see the expected message.

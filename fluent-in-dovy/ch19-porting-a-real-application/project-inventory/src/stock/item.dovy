@@ -1,0 +1,3 @@
+pub value Item(sku: String, name: String, available: Int)
+
+pub value Reservation(sku: String, quantity: Int)

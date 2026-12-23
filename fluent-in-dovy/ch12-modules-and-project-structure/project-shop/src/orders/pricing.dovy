@@ -1,0 +1,11 @@
+// Visible to every file of the `orders` package.
+internal fun subtotal(lines: List<Line>): Int = lines.sumOf { it.quantity * it.unitCents }
+
+internal fun discount(lines: List<Line>): Int {
+    let total = subtotal(lines)
+    return if total >= THRESHOLD then total * PERCENT / 100 else 0
+}
+
+// Private to this file.
+const THRESHOLD = 10000
+const PERCENT = 10

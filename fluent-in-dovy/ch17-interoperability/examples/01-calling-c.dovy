@@ -1,0 +1,17 @@
+import c "stdlib.h"
+import c "string.h"
+
+@Foreign
+unsafe fun strlen(s: c.Str): c.Size
+
+// A safe wrapper, written once.
+fun byteLength(s: String): Int = unsafe { Int(strlen(s.toC())) }
+
+fun main() {
+    print(byteLength("héllo"))
+    unsafe {
+        print(stdlib.abs(-42))
+        print(string.strcmp("apple".toC(), "banana".toC()) < 0)
+        print(stdlib.atoi("1234".toC()) + 1)
+    }
+}

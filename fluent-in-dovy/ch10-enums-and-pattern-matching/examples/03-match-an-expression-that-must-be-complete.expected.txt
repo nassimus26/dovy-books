@@ -1,0 +1,8 @@
+error: `match` does not handle every case: `Cash` is missing
+ --> c.dovy:7:34
+  |
+7 | fun fee(p: Payment): Int = match p {
+  |                                  ^
+  |
+help: add an arm for it, or end with `else -> ...`
+error: could not compile `c`: 1 error

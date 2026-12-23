@@ -1,0 +1,62 @@
+pub enum Tier {
+    Basic
+    Pro
+    Enterprise
+}
+
+pub value Quote(pub seats: Int, pub tier: Tier)
+
+/// The monthly price in cents.
+///
+/// ```dovy
+/// assert monthlyCents(Quote(1, Tier.Basic)) == 900
+/// ```
+pub fun monthlyCents(q: Quote): Int {
+    let perSeat = match q.tier {
+        Basic -> 900
+        Pro -> 2500
+        Enterprise -> 6000
+    }
+    return perSeat * q.seats - volumeDiscount(perSeat * q.seats, q.seats)
+}
+
+// Private to this file, and still testable.
+fun volumeDiscount(cents: Int, seats: Int): Int = match {
+    seats >= 100 -> cents * 20 / 100
+    seats >= 10 -> cents * 10 / 100
+    else -> 0
+}
+
+pub value BadSeats(pub text: String) : Error {
+    get message = "not a seat count: '$text'"
+}
+
+pub fun parseSeats(text: String): Result<Int, BadSeats> {
+    let n = text.trim().toInt() ?? return Err(BadSeats(text))
+    if n < 1 {
+        return Err(BadSeats(text))
+    }
+    return Ok(n)
+}
+
+test "one basic seat costs 9 euros" {
+    assert monthlyCents(Quote(1, Tier.Basic)) == 900
+}
+
+test "ten seats get ten percent off" {
+    assert volumeDiscount(25000, 10) == 2500
+    assert monthlyCents(Quote(10, Tier.Pro)) == 22500
+}
+
+test "volume discount, case by case" {
+    let cases = [(1, 0), (9, 0), (10, 100), (99, 100), (100, 200)]
+    for (seats, expected) in cases {
+        assert volumeDiscount(1000, seats) == expected, "seats = $seats"
+    }
+}
+
+test "seat counts are validated" {
+    assert parseSeats(" 12 ") == Ok(12)
+    assert parseSeats("0") == Err(BadSeats("0"))
+    assert parseSeats("twelve").ok() == null
+}

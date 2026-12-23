@@ -1,0 +1,5 @@
+fun main() {
+    let price = 5
+    print("cost: $" + price.toString())
+}
+// This program does not compile on purpose: see the expected message.

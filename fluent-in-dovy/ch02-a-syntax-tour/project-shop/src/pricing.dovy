@@ -1,0 +1,5 @@
+const VAT = 0.2
+
+fun round2(x: f64): f64 = (x * 100.0).round() / 100.0
+
+internal fun withVat(net: f64): f64 = round2(net * (1.0 + VAT))

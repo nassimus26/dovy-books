@@ -1,0 +1,7 @@
+Connection(host=db, port=5432, timeout=PT5S, tls=true)
+Connection(host=db, port=6432, timeout=PT5S, tls=true)
+Connection(host=db, port=5432, timeout=PT2S, tls=true)
+Connection(host=db, port=5432, timeout=PT5S, tls=false)
+0
+12
+40

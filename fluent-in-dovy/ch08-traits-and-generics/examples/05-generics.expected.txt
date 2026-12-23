@@ -1,0 +1,6 @@
+Pair(first=36, second=ada)
+b 1
+9
+pear
+Version(major=1, minor=10)
+[a: 2, b: 1]

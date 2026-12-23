@@ -1,0 +1,3 @@
+timed out after PT5S: retry, timeout? true
+access denied for bob: give up, timeout? false
+done

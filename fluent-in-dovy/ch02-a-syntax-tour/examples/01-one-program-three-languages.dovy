@@ -1,0 +1,23 @@
+value Order(customer: String, amount: f64, paid: Bool)
+
+fun bigUnpaid(orders: List<Order>, limit: f64): List<String> =
+    orders.filter { not it.paid and it.amount > limit }
+        .map { it.customer }
+
+fun main() {
+    let orders = [
+        Order("Ada", 120.0, false),
+        Order("Grace", 40.0, false),
+        Order("Linus", 300.0, true),
+        Order("Barbara", 75.5, false),
+    ]
+    let names = bigUnpaid(orders, 50.0)
+    print("${names.count} unpaid orders over 50: $names")
+    var total = 0.0
+    for o in orders {
+        if not o.paid {
+            total += o.amount
+        }
+    }
+    print("owed: $total")
+}

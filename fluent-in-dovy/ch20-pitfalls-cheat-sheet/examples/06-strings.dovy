@@ -1,0 +1,5 @@
+fun main() {
+    let n = 3
+    print("n = " + n)
+}
+// This program does not compile on purpose: see the expected message.

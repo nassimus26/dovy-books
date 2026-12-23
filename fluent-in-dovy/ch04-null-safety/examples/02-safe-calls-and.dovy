@@ -1,0 +1,16 @@
+value Address(city: String, zip: String?)
+value User(name: String, nickname: String?, address: Address?)
+
+fun cityOf(u: User): String = u.address?.city ?? "unknown"
+
+fun main() {
+    let ada = User("Ada", "countess", Address("London", null))
+    let bob = User("Bob", null, null)
+    print(cityOf(ada))
+    print(cityOf(bob))
+    print(bob.nickname?.upper())
+    print(ada.nickname?.upper())
+    print(ada.address?.zip ?? "no zip")
+    let shown = bob.nickname ?? bob.name
+    print("Hello, $shown")
+}

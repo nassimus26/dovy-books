@@ -1,0 +1,4 @@
+Ok(customer 7 has 14 invoices)
+Err(NotFound(id=700))
+Ok([customer 1, customer 2, customer 3])
+Err(NotFound(id=200))

@@ -1,0 +1,27 @@
+import perf.{measure, consume}
+
+value PointV(x: f64, y: f64)
+class PointC(pub x: f64, pub y: f64)
+
+fun valuesSum(n: Int): f64 {
+    var ps: List<PointV> = []
+    for i in 0..<n {
+        ps.add(PointV(f64(i), 1.0))
+    }
+    return ps.fold(0.0) { acc, p -> acc + p.x }
+}
+
+fun classesSum(n: Int): f64 {
+    var ps: List<PointC> = []
+    for i in 0..<n {
+        ps.add(PointC(f64(i), 1.0))
+    }
+    return ps.fold(0.0) { acc, p -> acc + p.x }
+}
+
+fun main() {
+    let v = measure(runs = 3) { consume(valuesSum(1000)) }
+    let c = measure(runs = 3) { consume(classesSum(1000)) }
+    print("1000 values:  ${v.allocationsPerRun} allocations")
+    print("1000 classes: ${c.allocationsPerRun} allocations")
+}

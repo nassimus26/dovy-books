@@ -1,0 +1,17 @@
+pub trait StockRepository {
+    fun find(sku: String): Item?
+    fun save(item: Item)
+    fun all(): List<Item>
+}
+
+pub class MemoryStock : StockRepository {
+    var bySku: Map<String, Item> = [:]
+
+    fun find(sku: String): Item? = bySku[sku]
+
+    fun save(item: Item) {
+        bySku[item.sku] = item
+    }
+
+    fun all(): List<Item> = bySku.values
+}

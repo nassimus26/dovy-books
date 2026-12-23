@@ -1,0 +1,3 @@
+pub value Customer(pub id: Int, pub name: String, pub email: String)
+
+pub fun isValidEmail(email: String): Bool = email.contains("@") and not email.startsWith("@")

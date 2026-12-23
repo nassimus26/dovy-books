@@ -1,0 +1,24 @@
+const MAX_RETRIES = 3
+const GREETING = "Welcome"
+
+lazy let startedAt: String = loadBanner()
+
+fun loadBanner(): String {
+    print("(computing the banner once)")
+    return "$GREETING, retries allowed: $MAX_RETRIES"
+}
+
+class Account(pub owner: String, pub var balance: Int = 0) {
+    pub fun deposit(amount: Int) {
+        balance += amount
+    }
+}
+
+fun main() {
+    print(startedAt)
+    print(startedAt)
+    let acct = Account("Ada")
+    acct.deposit(50)
+    acct.deposit(25)
+    print("${acct.owner} has ${acct.balance}")
+}

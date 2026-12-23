@@ -1,0 +1,7 @@
+fun main() {
+    let prices = ["tea": 4, "cake": 9, "soup": 7]
+    let dear = prices.entries.filter { (_, p) -> p > 5 }
+    print(dear.map { (name, p) -> "$name costs $p" })
+    print(dear.collect(into = Map<String, Int>()))
+    print(prices.entries.sortedBy { it.1 }.map { it.0 })
+}

@@ -1,0 +1,17 @@
+value Connection(host: String, port: Int, timeout: Duration, tls: Bool)
+
+fun connect(host: String, port: Int = 5432, timeout: Duration = 5s, tls: Bool = true): Connection =
+    Connection(host, port, timeout, tls)
+
+fun total(prices: Int...): Int = prices.fold(0) { a, b -> a + b }
+
+fun main() {
+    print(connect("db"))
+    print(connect("db", 6432))
+    print(connect("db", timeout = 2s))
+    print(connect(host = "db", tls = false))
+    print(total())
+    print(total(3, 4, 5))
+    let more = [10, 20]
+    print(total(1, ...more, 9))
+}

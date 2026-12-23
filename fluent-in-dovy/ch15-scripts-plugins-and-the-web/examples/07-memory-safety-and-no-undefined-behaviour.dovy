@@ -1,0 +1,19 @@
+fun readByte(buffer: List<u8>, i: Int): u8 = buffer[i]
+
+fun show(r: Result<Int, Failure>) {
+    match r {
+        Ok(v) -> print("ok: $v")
+        Err(e) -> print("failure: ${e.message}")
+    }
+}
+
+fun main() {
+    let buffer: List<u8> = [72, 105]
+    show(catchFailure { Int(readByte(buffer, 1)) })
+    show(catchFailure { Int(readByte(buffer, 4096)) })
+    let stock: i32 = 2147483647
+    show(catchFailure { Int(stock + 1) })
+    let size = 300
+    show(catchFailure { Int(u8(size)) })
+}
+// This program stops with a failure on purpose: see the expected output.

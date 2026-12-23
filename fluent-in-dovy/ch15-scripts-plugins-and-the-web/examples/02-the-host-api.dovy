@@ -1,0 +1,30 @@
+import script.{ScriptHost, ScriptApi, ScriptValue, Allow, Limits, HostCall}
+
+fun ordersOf(call: HostCall): Result<ScriptValue, String> {
+    let customer = call.string(0)?
+    let count = if customer == "ada" then 12 else 1
+    return Ok(ScriptValue.int(count))
+}
+
+fun main() {
+    let api = ScriptApi("shop", version = 1)
+        .function("ordersOf", ["customer: String"], result = "Int", call = ordersOf)
+    let host = ScriptHost(api = api, allow = Allow(packages = ["math"]), limits = Limits(time = 100ms))
+
+    let rule = host.compile("loyalty.dovy", """
+        // script: shop 1
+        import shop
+
+        fun discount(customer: String, total: Int): Int {
+            let orders = shop.ordersOf(customer)
+            return if orders >= 10 then total * 10 / 100 else 0
+        }
+        """)
+    match rule {
+        Ok(r) -> {
+            print(r.call("discount", [ScriptValue.text("ada"), ScriptValue.int(250)]))
+            print(r.call("discount", [ScriptValue.text("bob"), ScriptValue.int(250)]))
+        }
+        Err(e) -> print(e.message)
+    }
+}

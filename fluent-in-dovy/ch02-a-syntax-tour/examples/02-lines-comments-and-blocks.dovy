@@ -1,0 +1,13 @@
+/* A block comment
+   over two lines. */
+fun main() {
+    // Each statement ends at the end of its line.
+    let base = 100
+    let total = base
+        + 20
+        * 2
+    let words = ["fig", "apple", "kiwi"]
+        .filter { it.byteCount > 3 }
+        .map { it.upper() }
+    print("$total $words")
+}

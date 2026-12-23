@@ -1,0 +1,20 @@
+import runtime
+
+class Node(pub value: Int)
+
+fun work(): Int {
+    var nodes: List<Node> = []
+    for i in 0..<500 {
+        nodes.add(Node(i))
+    }
+    let tasks = [1, 2, 3, 4].parMap { it * 2 }
+    return nodes.count + tasks.count
+}
+
+fun main() {
+    let before = runtime.stats()
+    print(work())
+    let after = runtime.stats()
+    print("blocks allocated: ${after.memory.allocatedBlocks - before.memory.allocatedBlocks}")
+    print("fibers started: ${after.fibers.started - before.fibers.started}")
+}

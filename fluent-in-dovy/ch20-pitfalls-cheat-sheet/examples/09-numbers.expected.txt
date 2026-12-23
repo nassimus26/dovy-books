@@ -1,0 +1,2 @@
+failure: integer overflow
+  at main  overflow.dovy:3

@@ -1,0 +1,10 @@
+class Counter(pub var count: Int = 0) {
+    pub fun bump() {
+        this.count += 1
+    }
+}
+
+fun main() {
+    Counter().bump()
+}
+// This program does not compile on purpose: see the expected message.

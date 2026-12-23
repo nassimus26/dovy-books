@@ -1,0 +1,4 @@
+Ada
+3 remainder 2
+apple=3
+pear=1

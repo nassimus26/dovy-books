@@ -1,0 +1,30 @@
+fun loadFromDisk(key: String): String {
+    sleep(20ms)
+    return "value of $key"
+}
+
+shared class Cache {
+    var entries: Map<String, String> = [:]
+
+    pub fun find(key: String): String? = entries[key]
+
+    pub fun store(key: String, v: String) {
+        entries[key] = v
+    }
+}
+
+fun cached(c: Cache, key: String): String {
+    let hit = c.find(key)
+    if hit != null {
+        return hit
+    }
+    let v = loadFromDisk(key)
+    c.store(key, v)
+    return v
+}
+
+fun main() {
+    let c = Cache()
+    print(cached(c, "a"))
+    print(cached(c, "a"))
+}

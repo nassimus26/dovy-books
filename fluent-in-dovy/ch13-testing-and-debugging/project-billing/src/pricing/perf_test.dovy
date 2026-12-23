@@ -1,0 +1,10 @@
+import perf.{measure, consume, assertNoAllocation}
+
+test "pricing a quote does not allocate" {
+    let q = Quote(12, Tier.Pro)
+    assertNoAllocation { monthlyCents(q) }
+}
+
+bench "pricing" {
+    measure("one quote", runs = 1000) { consume(monthlyCents(Quote(12, Tier.Pro))) }
+}

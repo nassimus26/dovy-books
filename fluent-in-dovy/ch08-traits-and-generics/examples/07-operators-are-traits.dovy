@@ -1,0 +1,20 @@
+value Money(cents: Int) : Add, Sub {
+    fun add(other: Money): Money = Money(cents + other.cents)
+    fun sub(other: Money): Money = Money(cents - other.cents)
+}
+
+fun sum<T: Add>(xs: List<T>, zero: T): T {
+    var acc = zero
+    for x in xs {
+        acc = acc + x
+    }
+    return acc
+}
+
+fun main() {
+    let total = Money(250) + Money(1200) - Money(99)
+    print(total)
+    print(sum([Money(1), Money(2)], Money(0)))
+    print(sum([1.5, 2.5], 0.0))
+    print(sum(["a", "b", "c"], ""))
+}

@@ -1,0 +1,22 @@
+value Order(customer: String, total: Int, paid: Bool)
+
+fun main() {
+    let orders = [Order("ada", 120, true), Order("bob", 40, false), Order("ada", 75, true), Order("cy", 300, true)]
+    let (paid, unpaid) = orders.partition { it.paid }
+    print("${paid.count} paid, ${unpaid.count} unpaid")
+    let byCustomer = paid.groupBy { it.customer }.mapValues { group -> group.sumOf { it.total } }
+    print(byCustomer)
+
+    var totals: Map<String, Int> = [:]
+    for o in paid {
+        totals.update(o.customer) { (it ?? 0) + o.total }
+    }
+    print(totals)
+
+    let words = ["kiwi", "apple", "fig", "banana", "cherry", "fig"]
+    print(words.distinct())
+    print(words.groupBy { it.byteCount })
+    print(words.associateWith { it.byteCount })
+    print(words.chunked(4))
+    print(words.windowed(2).map { "${it[0]}-${it[1]}" })
+}

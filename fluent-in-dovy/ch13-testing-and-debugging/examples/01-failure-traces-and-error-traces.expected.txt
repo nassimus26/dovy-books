@@ -1,0 +1,5 @@
+team a: 8
+failure: division by zero
+  at average  app.dovy:1
+  at report   app.dovy:5
+  at main     app.dovy:10

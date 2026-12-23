@@ -1,0 +1,5 @@
+fun main() {
+    let xs = [1]
+    xs.add(2)
+}
+// This program does not compile on purpose: see the expected message.

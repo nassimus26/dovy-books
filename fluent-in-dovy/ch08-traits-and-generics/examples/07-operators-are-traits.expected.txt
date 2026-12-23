@@ -1,0 +1,4 @@
+Money(cents=1351)
+Money(cents=3)
+4
+abc

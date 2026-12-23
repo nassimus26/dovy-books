@@ -1,0 +1,9 @@
+import log
+import log.{field}
+
+fun main() {
+    let orders = log.logger("orders")
+    log.info("service starting", [field("port", 8080)])
+    orders.debug("pricing order", [field("id", 42)])
+    orders.warn("slow query", [field("ms", 950)])
+}

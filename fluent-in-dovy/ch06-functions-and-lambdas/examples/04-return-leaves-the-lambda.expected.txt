@@ -1,0 +1,5 @@
+error: expected `Unit`, found `Int`
+ --> err_lambdareturn.dovy:4:20
+  |
+4 |             return it
+  |                    ^^

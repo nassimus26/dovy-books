@@ -1,0 +1,29 @@
+import fs
+import fs.{IoError}
+
+enum LoadError : Error, From<IoError> {
+    Unreadable(io: IoError)
+    Empty(path: String)
+
+    get message = match self {
+        Unreadable(io) -> "cannot read: ${io.message}"
+        Empty(path) -> "$path is empty"
+    }
+
+    static fun from(value: IoError): LoadError = Unreadable(value)
+}
+
+fun load(path: String): Result<String, LoadError> {
+    let text = fs.readText(path)?
+    if text.isEmpty {
+        return Err(Empty(path))
+    }
+    return Ok(text)
+}
+
+fun main() {
+    match load("missing.txt") {
+        Ok(text) -> print(text)
+        Err(e) -> print(e.message)
+    }
+}

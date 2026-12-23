@@ -1,0 +1,12 @@
+class User(pub name: String, pub age: Int)
+
+fun main() {
+    let u = User("Ada", 36)
+    let User(n, _) = u
+    print(n)
+    let (q, r) = (17 / 5, 17 % 5)
+    print("$q remainder $r")
+    for (word, count) in ["apple": 3, "pear": 1] {
+        print("$word=$count")
+    }
+}
