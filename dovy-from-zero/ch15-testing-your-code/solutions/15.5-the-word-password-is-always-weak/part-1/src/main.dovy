@@ -1,0 +1,50 @@
+enum Strength {
+    Weak
+    Medium
+    Strong
+}
+
+fun strength(password: String): Strength {
+    let length = password.charCount()
+    var hasDigit = false
+    var hasUpper = false
+    for c in password.chars() {
+        if c.isDigit {
+            hasDigit = true
+        }
+        if c.isUpperCase {
+            hasUpper = true
+        }
+    }
+    return match {
+        length >= 12 and hasDigit and hasUpper -> Strength.Strong
+        length >= 8 and hasDigit -> Strength.Medium
+        else -> Strength.Weak
+    }
+}
+
+test "short passwords are weak" {
+    assert strength("abc1") == Strength.Weak
+    assert strength("") == Strength.Weak
+}
+
+test "eight characters with a digit are medium" {
+    assert strength("sunshine7") == Strength.Medium
+    assert strength("sunshine") == Strength.Weak
+}
+
+test "long passwords with a digit and a capital are strong" {
+    assert strength("CorrectHorse42") == Strength.Strong
+    assert strength("correcthorse42") == Strength.Medium
+}
+
+test "a password containing the word password is weak" {
+    assert strength("password123") == Strength.Weak
+    assert strength("MyPassword2024") == Strength.Weak
+    assert strength("PASSWORD99") == Strength.Weak
+}
+
+fun main() {
+    print(strength("CorrectHorse42"))
+}
+// A test of this program fails on purpose: see the expected output.

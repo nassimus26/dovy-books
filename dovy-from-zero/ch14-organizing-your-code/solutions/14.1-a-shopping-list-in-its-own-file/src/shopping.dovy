@@ -1,0 +1,4 @@
+internal fun shoppingList(r: Recipe): List<String> = match r.name {
+    "Pancakes" -> ["flour", "milk", "eggs", "butter"]
+    _ -> ["salt"]
+}

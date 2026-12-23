@@ -1,0 +1,9 @@
+Averages:
+  Ada: 17.3 from [18, 15, 19]
+  Linus: 11.7 from [12, 9, 14]
+  Grace: 16.0 from [16, 17, 15]
+  Bo: 10.7 from [8, 11, 13]
+Ranking: [Ada, Grace, Linus, Bo]
+Best student: Ada
+Passing: [Ada, Grace]
+12 marks recorded for 4 students.

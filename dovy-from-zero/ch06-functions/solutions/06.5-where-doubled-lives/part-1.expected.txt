@@ -1,0 +1,6 @@
+error: cannot find `doubled`
+ --> src/main.dovy:7:11
+  |
+7 |     print(doubled)
+  |           ^^^^^^^
+error: could not compile `functions`: 1 error

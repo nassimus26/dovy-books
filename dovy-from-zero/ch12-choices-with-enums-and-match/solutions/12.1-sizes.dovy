@@ -1,0 +1,12 @@
+enum Size {
+    Small
+    Medium
+    Large
+}
+
+fun main() {
+    for s in Size.all {
+        print(s)
+    }
+    print(Size.Medium == Size.Large)
+}

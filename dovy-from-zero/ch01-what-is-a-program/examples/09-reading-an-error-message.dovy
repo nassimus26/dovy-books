@@ -1,0 +1,6 @@
+fun main() {
+    print("Let us divide.")
+    print(10 / 0)
+    print("This line never runs.")
+}
+// This program stops with a failure on purpose: see the expected output.

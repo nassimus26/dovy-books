@@ -1,0 +1,18 @@
+fun main() {
+    let orders = Channel<String>(capacity = 2)
+
+    let waiter = async {
+        for dish in ["soup", "pasta", "salad", "pie"] {
+            print("waiter: order for $dish")
+            orders.send(dish)
+        }
+        orders.close()
+    }
+
+    for dish in orders {
+        sleep(50ms)
+        print("cook: $dish is ready")
+    }
+    await waiter
+    print("kitchen closed")
+}

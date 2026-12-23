@@ -1,0 +1,11 @@
+fun square(n: Int): Int = n * n
+
+fun isEven(n: Int): Bool = n % 2 == 0
+
+fun larger(a: Int, b: Int): Int = if a > b then a else b
+
+fun main() {
+    print(square(7))
+    print(isEven(10))
+    print(larger(3, 9))
+}

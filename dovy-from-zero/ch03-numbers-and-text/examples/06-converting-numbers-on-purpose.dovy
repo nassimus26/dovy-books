@@ -1,0 +1,8 @@
+fun main() {
+    let count = 3
+    let price = 2.5
+    let total = Float(count) * price
+    print(total)
+    let whole = Int(total + 0.5)
+    print(whole)
+}

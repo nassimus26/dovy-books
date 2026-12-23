@@ -1,0 +1,17 @@
+class ClickCounter {
+    var clicks = 0
+
+    pub fun click() {
+        clicks += 1
+    }
+
+    pub fun total(): Int = clicks
+}
+
+fun main() {
+    let door = ClickCounter()
+    door.click()
+    door.click()
+    door.click()
+    print("Visitors: ${door.total()}")
+}

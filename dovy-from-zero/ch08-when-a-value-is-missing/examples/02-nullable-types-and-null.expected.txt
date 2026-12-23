@@ -1,0 +1,8 @@
+error: `null` is not a `String`
+ --> src/main.dovy:2:24
+  |
+2 |     let name: String = null
+  |                        ^^^^
+  |
+help: declare the type `String?` to allow null
+error: could not compile `missing`: 1 error

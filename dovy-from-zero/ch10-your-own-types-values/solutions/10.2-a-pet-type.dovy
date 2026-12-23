@@ -1,0 +1,13 @@
+value Pet(name: String, kind: String, age: Int)
+
+fun main() {
+    let tom = Pet("Tom", "cat", 3)
+    let rex = Pet("Rex", "dog", 5)
+    print(tom)
+    print(rex)
+    if tom.age > rex.age {
+        print(tom.name)
+    } else {
+        print(rex.name)
+    }
+}

@@ -1,0 +1,9 @@
+fun printRow(symbol: String, count: Int) {
+    print(symbol.repeat(count))
+}
+
+fun main() {
+    for row in 1..5 {
+        printRow("+", row)
+    }
+}

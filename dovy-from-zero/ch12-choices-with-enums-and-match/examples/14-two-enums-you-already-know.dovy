@@ -1,0 +1,16 @@
+fun parseAge(text: String): Result<Int, String> {
+    let n = text.toInt() ?? return Err("'$text' is not a number")
+    if n < 0 or n > 150 {
+        return Err("$n is not a believable age")
+    }
+    return Ok(n)
+}
+
+fun main() {
+    for input in ["42", "abc", "200"] {
+        match parseAge(input) {
+            Ok(age) -> print("Age: $age")
+            Err(message) -> print("Problem: $message")
+        }
+    }
+}

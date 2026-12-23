@@ -1,0 +1,6 @@
+error: expected `Bool`, found `String`
+ --> src/main.dovy:2:23
+  |
+2 |     let ready: Bool = "yes"
+  |                       ^^^^^
+error: could not compile `values`: 1 error

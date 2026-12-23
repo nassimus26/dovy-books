@@ -1,0 +1,11 @@
+fun printDivider() {
+    print("-".repeat(20))
+}
+
+fun main() {
+    print("Monday: swimming")
+    printDivider()
+    print("Tuesday: piano")
+    printDivider()
+    print("Wednesday: chess")
+}

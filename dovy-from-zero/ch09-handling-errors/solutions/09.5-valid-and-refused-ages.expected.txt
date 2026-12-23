@@ -1,0 +1,3 @@
+Sum of the valid ages: 62
+Refused: 'x' is not a whole number
+Refused: '' is not a whole number

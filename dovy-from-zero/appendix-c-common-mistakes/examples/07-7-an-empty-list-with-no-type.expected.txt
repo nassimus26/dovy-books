@@ -1,0 +1,8 @@
+error: cannot tell what this empty list holds
+ --> src/main.dovy:2:17
+  |
+2 |     var names = []
+  |                 ^^
+  |
+help: write the type: `let xs: List<Int> = []`
+error: could not compile `hello`: 1 error

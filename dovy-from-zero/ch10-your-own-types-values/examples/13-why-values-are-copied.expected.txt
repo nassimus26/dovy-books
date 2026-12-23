@@ -1,0 +1,2 @@
+Score(player=Ada, points=50)
+Score(player=Ada, points=60)

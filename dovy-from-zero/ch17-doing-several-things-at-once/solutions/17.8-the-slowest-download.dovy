@@ -1,0 +1,29 @@
+import time.{Instant}
+
+value Timing(name: String, took: Duration)
+
+fun download(name: String) {
+    sleep(name.byteCount * 20ms)
+}
+
+fun slowest(names: List<String>): String {
+    let timings = names.parMap {
+        let start = Instant.now()
+        download(it)
+        Timing(it, Instant.now() - start)
+    }
+    var worst = timings[0]
+    for t in timings {
+        if t.took > worst.took {
+            worst = t
+        }
+    }
+    return worst.name
+}
+
+fun main() {
+    let names = ["map", "photograph", "song", "letter"]
+    print(slowest(names))
+    let later = async { slowest(["a", "bb", "ccc"]) }
+    print(await later)
+}

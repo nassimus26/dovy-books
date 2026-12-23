@@ -1,0 +1,2 @@
+Book(title=Emma, author=Austen, pages=474)
+Book(title=Short Stories, author=Anonymous, pages=100)

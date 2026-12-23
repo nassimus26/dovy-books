@@ -1,0 +1,9 @@
+fun main() {
+    for row in 1..5 {
+        var stars = ""
+        for i in 1..row {
+            stars += "*"
+        }
+        print(stars)
+    }
+}

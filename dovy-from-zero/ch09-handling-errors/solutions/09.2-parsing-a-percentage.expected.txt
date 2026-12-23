@@ -1,0 +1,3 @@
+Ok(42)
+Err('x' is not a whole number)
+Err(250 is not between 0 and 100)

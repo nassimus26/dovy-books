@@ -1,0 +1,19 @@
+fun parsePercent(text: String): Result<Int, String> {
+    let n = text.trim().toInt() ?? return Err("'$text' is not a whole number")
+    if n < 0 or n > 100 {
+        return Err("$n is not between 0 and 100")
+    }
+    return Ok(n)
+}
+
+fun grade(text: String): String = match parsePercent(text) {
+    Ok(n) -> if n >= 50 then "pass" else "fail"
+    Err(message) -> "invalid: $message"
+}
+
+fun main() {
+    print(grade("75"))
+    print(grade("30"))
+    print(grade("abc"))
+    print(grade("120"))
+}

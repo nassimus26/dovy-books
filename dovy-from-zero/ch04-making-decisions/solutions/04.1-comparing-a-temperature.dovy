@@ -1,0 +1,6 @@
+fun main() {
+    let temperature = 23
+    print(temperature > 25)
+    print(temperature <= 23)
+    print(temperature != 0)
+}

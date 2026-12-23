@@ -1,0 +1,6 @@
+error: `balance` is `pub(read)`, so only `BankAccount` can assign it
+  --> src/main.dovy:13:5
+   |
+13 |     account.balance = 1000000
+   |     ^^^^^^^^^^^^^^^
+error: could not compile `hello`: 1 error

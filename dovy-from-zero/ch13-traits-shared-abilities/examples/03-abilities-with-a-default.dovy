@@ -1,0 +1,21 @@
+trait Animal {
+    get name: String
+    fun sound(): String
+
+    fun introduce(): String = "I am $name and I say ${sound()}"
+}
+
+value Dog(name: String) : Animal {
+    fun sound(): String = "woof"
+}
+
+value Cat(name: String, lives: Int = 9) : Animal {
+    fun sound(): String = "meow"
+
+    override fun introduce(): String = "I am $name, I have $lives lives, and I say ${sound()}"
+}
+
+fun main() {
+    print(Dog("Rex").introduce())
+    print(Cat("Tom").introduce())
+}

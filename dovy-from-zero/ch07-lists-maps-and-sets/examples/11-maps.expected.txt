@@ -1,0 +1,8 @@
+[Ada: 36, Linus: 28]
+36
+0
+[Ada: 37, Linus: 28, Grace: 45]
+3
+true
+[Ada, Grace]
+[37, 45]

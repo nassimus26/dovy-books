@@ -1,0 +1,8 @@
+error: `?` returns the error, and this function returns an `Int`
+ --> src/main.dovy:7:15
+  |
+7 |     let age = parseAge(text)?
+  |               ^^^^^^^^^^^^^^^
+  |
+help: return a `Result`, or handle the error with `match`, `.orElse(...)` or `.ok() ?? default`
+error: could not compile `hello`: 1 error

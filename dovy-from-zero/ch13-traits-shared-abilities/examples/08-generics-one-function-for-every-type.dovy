@@ -1,0 +1,13 @@
+fun firstOr<T>(items: List<T>, fallback: T): T {
+    if items.isEmpty {
+        return fallback
+    }
+    return items[0]
+}
+
+fun main() {
+    print(firstOr([5, 8, 13], 0))
+    print(firstOr(["pear", "fig"], "none"))
+    let noNames: List<String> = []
+    print(firstOr(noNames, "nobody"))
+}

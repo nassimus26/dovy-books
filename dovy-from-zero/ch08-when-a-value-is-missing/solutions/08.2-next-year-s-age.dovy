@@ -1,0 +1,7 @@
+import term
+
+fun main() {
+    let typed = term.prompt("How old are you?") ?? ""
+    let age = typed.toInt() ?? 0
+    print("Next year you will be ${age + 1}.")
+}

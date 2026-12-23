@@ -1,0 +1,12 @@
+import pantry.{Pantry, Item}
+
+fun main() {
+    let cupboard = Pantry()
+    cupboard.store(Item("flour", 1000))
+    cupboard.store(Item("sugar", 500))
+    cupboard.store(Item("rice", 2000))
+    print(cupboard.take(Item("flour", 250)))
+    for line in cupboard.report() {
+        print(line)
+    }
+}

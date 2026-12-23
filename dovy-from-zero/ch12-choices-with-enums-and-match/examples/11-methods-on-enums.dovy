@@ -1,0 +1,21 @@
+enum Light {
+    Red
+    Amber
+    Green
+
+    pub fun next(): Light = match self {
+        Red -> Green
+        Green -> Amber
+        Amber -> Red
+    }
+
+    pub get canDrive: Bool = self == Green
+}
+
+fun main() {
+    var light = Light.Red
+    for step in 1..4 {
+        print("$light, can drive: ${light.canDrive}")
+        light = light.next()
+    }
+}

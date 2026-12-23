@@ -1,0 +1,10 @@
+fun main() {
+    let text = "the cat and the dog and the bird"
+    var counts = Map<String, Int>()
+    for word in text.split(" ") {
+        counts[word] = (counts[word] ?? 0) + 1
+    }
+    for (word, n) in counts {
+        print("$word: $n")
+    }
+}

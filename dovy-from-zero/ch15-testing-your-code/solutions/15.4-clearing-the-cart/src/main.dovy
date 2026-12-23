@@ -1,0 +1,30 @@
+class Cart {
+    var items: Map<String, Int> = [:]
+
+    pub fun add(product: String, quantity: Int) {
+        items[product] = (items[product] ?? 0) + quantity
+    }
+
+    pub fun remove(product: String) {
+        items.remove(product)
+    }
+
+    pub fun clear() {
+        items = [:]
+    }
+
+    pub fun count(): Int = items.values.sum()
+}
+
+test "a cleared cart is empty" {
+    let cart = Cart()
+    cart.add("apple", 2)
+    cart.add("pear", 1)
+    cart.add("bread", 1)
+    assert cart.count() == 4
+    cart.clear()
+    assert cart.count() == 0
+}
+
+fun main() {
+}

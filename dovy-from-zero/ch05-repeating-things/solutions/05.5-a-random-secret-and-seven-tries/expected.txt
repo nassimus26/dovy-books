@@ -1,0 +1,15 @@
+I am thinking of a number between 1 and 100.
+Your guess? 50
+Lower!
+Your guess? 25
+Lower!
+Your guess? 75
+Lower!
+Your guess? 12
+Lower!
+Your guess? 37
+Lower!
+Your guess? 62
+Lower!
+Your guess? 87
+Out of tries! It was 5.

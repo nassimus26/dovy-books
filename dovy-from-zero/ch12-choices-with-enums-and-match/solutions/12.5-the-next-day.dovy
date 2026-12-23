@@ -1,0 +1,29 @@
+enum Day {
+    Monday
+    Tuesday
+    Wednesday
+    Thursday
+    Friday
+    Saturday
+    Sunday
+
+    pub get isWeekend: Bool = self == Saturday or self == Sunday
+
+    pub fun next(): Day = match self {
+        Monday -> Tuesday
+        Tuesday -> Wednesday
+        Wednesday -> Thursday
+        Thursday -> Friday
+        Friday -> Saturday
+        Saturday -> Sunday
+        Sunday -> Monday
+    }
+}
+
+fun main() {
+    var day = Day.Friday
+    for step in 1..4 {
+        day = day.next()
+        print("$day, weekend: ${day.isWeekend}")
+    }
+}

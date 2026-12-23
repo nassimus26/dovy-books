@@ -1,0 +1,11 @@
+fun main() {
+    var money = 100
+    money += 50
+    print(money)
+    money -= 30
+    print(money)
+    money *= 2
+    print(money)
+    money /= 4
+    print(money)
+}

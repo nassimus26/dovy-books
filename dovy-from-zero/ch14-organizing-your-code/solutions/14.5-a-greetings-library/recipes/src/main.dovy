@@ -1,0 +1,5 @@
+import greetings
+
+fun main() {
+    print(greetings.hello("Sam"))
+}

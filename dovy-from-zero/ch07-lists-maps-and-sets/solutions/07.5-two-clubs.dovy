@@ -1,0 +1,14 @@
+fun main() {
+    let chess = ["Ada", "Bo", "Cy"]
+    let music = ["Bo", "Dee", "Cy"]
+
+    let musicSet = music.toSet()
+    let both = chess.filter { musicSet.contains(it) }
+    print("In both clubs: $both")
+
+    var everyone = chess.toSet()
+    for name in music {
+        everyone.add(name)
+    }
+    print("Different students: ${everyone.count}")
+}

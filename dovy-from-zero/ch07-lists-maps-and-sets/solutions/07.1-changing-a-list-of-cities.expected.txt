@@ -1,0 +1,5 @@
+[Paris, Rome, Oslo] (3)
+[Paris, Rome, Oslo, Lima] (4)
+[Cairo, Paris, Rome, Oslo, Lima] (5)
+[Cairo, Madrid, Rome, Oslo, Lima] (5)
+[Cairo, Madrid, Rome, Oslo] (4)

@@ -1,0 +1,1 @@
+internal fun shortage(item: Item, have: Int): String = "need ${item.grams} g of ${item.name}, only $have g left"

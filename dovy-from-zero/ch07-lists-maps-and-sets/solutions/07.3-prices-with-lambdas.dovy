@@ -1,0 +1,7 @@
+fun main() {
+    let prices = [3.5, 12.0, 7.25, 30.0, 1.0]
+    print(prices.filter { it > 5.0 })
+    print(prices.map { it * 1.2 })
+    print(prices.countWhere { it < 10.0 })
+    print(prices.any { it > 25.0 })
+}

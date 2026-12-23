@@ -1,0 +1,9 @@
+fun main() {
+    let age = 15
+    let price: Int
+    if age < 18 {
+        price = 5
+    }
+    print("Ticket: ${price} EUR")
+}
+// This program does not compile on purpose: see the expected message.

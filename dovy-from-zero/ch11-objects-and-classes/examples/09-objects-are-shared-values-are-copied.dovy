@@ -1,0 +1,18 @@
+class BankAccount(pub let owner: String) {
+    pub(read) var balance = 0
+
+    pub fun deposit(amount: Int) {
+        balance += amount
+    }
+}
+
+fun payInterest(account: BankAccount) {
+    account.deposit(account.balance / 10)
+}
+
+fun main() {
+    let savings = BankAccount("Ada")
+    savings.deposit(200)
+    payInterest(savings)
+    print(savings.balance)
+}

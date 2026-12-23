@@ -1,0 +1,14 @@
+fun parseAge(text: String): Result<Int, String> {
+    let n = text.toInt() ?? return Err("not a number: $text")
+    return Ok(n)
+}
+
+fun ageInMonths(text: String): Int {
+    let age = parseAge(text)?
+    return age * 12
+}
+
+fun main() {
+    print(ageInMonths("3"))
+}
+// This program does not compile on purpose: see the expected message.

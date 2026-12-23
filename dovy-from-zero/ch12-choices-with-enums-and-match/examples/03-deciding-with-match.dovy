@@ -1,0 +1,18 @@
+enum Light {
+    Red
+    Amber
+    Green
+}
+
+fun advice(light: Light): String {
+    return match light {
+        Red -> "Stop"
+        Amber -> "Get ready"
+        Green -> "Go"
+    }
+}
+
+fun main() {
+    print(advice(Light.Red))
+    print(advice(Light.Green))
+}

@@ -1,0 +1,12 @@
+fun slowSquare(n: Int): Int {
+    sleep(100ms)
+    return n * n
+}
+
+fun main() {
+    let x = async { slowSquare(3) }
+    let y = async { slowSquare(4) }
+    print("started both")
+    let sum = await x + await y
+    print("3² + 4² = $sum")
+}

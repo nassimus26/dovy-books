@@ -1,0 +1,5 @@
+Ok(Book(id=1, title=The Hobbit))
+Err('The Hobbit' is already lent to Sam)
+Err(no book with id 9)
+On the shelf: [Emma, Matilda]
+On the shelf: [The Hobbit, Emma, Matilda]

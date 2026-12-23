@@ -1,0 +1,2 @@
+After five clicks: 5
+Total: 2

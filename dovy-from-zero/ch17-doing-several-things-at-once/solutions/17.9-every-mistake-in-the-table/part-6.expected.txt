@@ -1,0 +1,8 @@
+error: an `async` block cannot capture the `var` `visits`: two fibers would change it at once
+ --> src/main.dovy:3:13
+  |
+3 |     let t = async { visits += 1 }
+  |             ^^^^^^^^^^^^^^^^^^^^^
+  |
+help: copy it into a `let` first: `let visitsNow = visits`
+error: could not compile `hello`: 1 error

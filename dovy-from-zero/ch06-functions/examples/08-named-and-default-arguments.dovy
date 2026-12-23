@@ -1,0 +1,10 @@
+fun makeTicket(name: String, seat: Int, vip: Bool): String {
+    let kind = if vip then "VIP" else "standard"
+    return "$name, seat $seat, $kind"
+}
+
+fun main() {
+    print(makeTicket("Ada", 12, true))
+    print(makeTicket(name = "Linus", seat = 7, vip = false))
+    print(makeTicket(seat = 3, vip = true, name = "Grace"))
+}

@@ -1,0 +1,13 @@
+fun main() {
+    let ticket = 9
+    let popcorn = 5
+    let drink = 3
+    let total = 4 * (ticket + drink) + 2 * popcorn
+    print("The family pays:")
+    print(total)
+
+    let minutes = 200
+    print("Hours and minutes in 200 minutes:")
+    print(minutes / 60)
+    print(minutes % 60)
+}

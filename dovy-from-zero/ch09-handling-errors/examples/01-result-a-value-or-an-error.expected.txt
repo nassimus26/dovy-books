@@ -1,0 +1,3 @@
+Ok(36)
+Err('abc' is not a whole number)
+Err(-4 is not a believable age)

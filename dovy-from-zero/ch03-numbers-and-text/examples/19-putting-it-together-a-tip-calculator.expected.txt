@@ -1,0 +1,5 @@
+Bill:        $84.60
+Tip (15%):   $12.69
+Total:       $97.29
+Each of 4:   $24.32
+Pay $25 each and keep it simple.

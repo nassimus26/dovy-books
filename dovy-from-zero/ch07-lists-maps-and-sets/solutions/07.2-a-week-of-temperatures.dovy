@@ -1,0 +1,8 @@
+fun main() {
+    let temperatures = [14, 18, 11, 21, 17, 9, 15]
+    print("Warmest: ${temperatures.max() ?? 0}")
+    print("Coldest: ${temperatures.min() ?? 0}")
+    let average = Float(temperatures.sum()) / Float(temperatures.count)
+    print("Average: ${average:.1}")
+    print("Sorted: ${temperatures.sorted()}")
+}

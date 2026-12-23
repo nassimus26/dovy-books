@@ -1,0 +1,27 @@
+import fs
+import fs.{IoErrorKind}
+import json
+
+@Derive(Json)
+value Contact(name: String, age: Int, email: String? = null)
+
+fun loadOrEmpty(path: String): Result<List<Contact>> {
+    let text = match fs.readText(path) {
+        Ok(t) -> t
+        Err(e) if e.kind == IoErrorKind.NotFound -> return Ok([])
+        Err(e) -> return Err(e)
+    }
+    return Ok(json.decode<List<Contact>>(text)?)
+}
+
+fun main(): Result<Unit> {
+    fs.writeText("good.json", json.encode([Contact("Ada", 36), Contact("Bob", 4)]))?
+    fs.writeText("oops.json", "oops")?
+    for path in ["nobody.json", "good.json", "oops.json"] {
+        match loadOrEmpty(path) {
+            Ok(contacts) -> print("$path: ${contacts.count} contacts")
+            Err(e) -> print("$path: error: ${e.message}")
+        }
+    }
+    return Ok(())
+}

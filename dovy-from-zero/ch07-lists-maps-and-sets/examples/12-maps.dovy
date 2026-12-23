@@ -1,0 +1,7 @@
+fun main() {
+    let stock = ["apples": 12, "pears": 0, "plums": 4]
+    for (fruit, count) in stock {
+        let status = if count == 0 then "sold out" else "$count left"
+        print("$fruit: $status")
+    }
+}

@@ -1,0 +1,10 @@
+fun boil(minutes: Int): String {
+    sleep(minutes * 100ms)
+    return "boiled for $minutes minutes"
+}
+
+fun main() {
+    print(boil(3))
+    print(boil(5))
+    print(boil(2))
+}

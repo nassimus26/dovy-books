@@ -1,0 +1,12 @@
+fun main() {
+    let owner = "Mia"
+    var balance = 100
+    print(owner)
+    print(balance)
+    // Deposit 50.
+    balance = balance + 50
+    print(balance)
+    // Withdraw 30.
+    balance = balance - 30
+    print(balance)
+}

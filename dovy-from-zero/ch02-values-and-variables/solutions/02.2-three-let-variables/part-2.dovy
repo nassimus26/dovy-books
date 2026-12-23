@@ -1,0 +1,10 @@
+fun main() {
+    let book = "Dovy from Zero"
+    let pages = 200
+    let finished = false
+    pages = 250
+    print(book)
+    print(pages)
+    print(finished)
+}
+// This program does not compile on purpose: see the expected message.

@@ -1,0 +1,18 @@
+import fs
+import script.{ScriptHost}
+
+fun runScript(host: ScriptHost, path: String) {
+    match host.load(path) {
+        Ok(s) -> { _ = s.run() }
+        Err(e) -> print(e.message)
+    }
+}
+
+fun main(): Result<Unit> {
+    let host = ScriptHost()
+    fs.writeText("greet.dovy", "print(\"Hello from a script\")\n")?
+    runScript(host, "greet.dovy")
+    fs.writeText("greet.dovy", "prnt(\"Hello from a script\")\n")?
+    runScript(host, "greet.dovy")
+    return Ok(())
+}

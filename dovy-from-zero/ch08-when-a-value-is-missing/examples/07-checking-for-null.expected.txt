@@ -1,0 +1,8 @@
+error: `maybe` may be null (its type is `String?`)
+ --> src/main.dovy:4:21
+  |
+4 |         print(maybe.byteCount)
+  |                     ^^^^^^^^^
+  |
+help: a `var` is not narrowed by a null check, since it can change; copy it to a `let` first, or use `?.` or `??`
+error: could not compile `missing`: 1 error

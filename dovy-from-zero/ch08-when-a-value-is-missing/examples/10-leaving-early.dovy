@@ -1,0 +1,10 @@
+fun firstWordLength(text: String?): Int? {
+    let t = text?
+    let word = t.split(" ").first?
+    return word.byteCount
+}
+
+fun main() {
+    print(firstWordLength("hello world"))
+    print(firstWordLength(null))
+}

@@ -1,0 +1,9 @@
+fun main() {
+    let text = "apples=3; pears=0; kiwis=12"
+    for pair in text.split(";") {
+        let parts = pair.split("=")
+        let fruit = parts[0].trim()
+        let number = parts[1].trim()
+        print("$fruit: $number")
+    }
+}

@@ -1,0 +1,8 @@
+error: cannot find `Print`
+ --> src/main.dovy:2:5
+  |
+2 |     Print("Hello, Dovy")
+  |     ^^^^^
+  |
+help: did you mean `print`?
+error: could not compile `hello`: 1 error

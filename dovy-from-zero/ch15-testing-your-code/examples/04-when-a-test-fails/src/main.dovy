@@ -1,0 +1,9 @@
+fun average(numbers: List<Int>): Int = numbers.sum() / numbers.count
+
+test "average of nothing" {
+    assert average([]) == 0
+}
+
+fun main() {
+}
+// A test of this program fails on purpose: see the expected output.

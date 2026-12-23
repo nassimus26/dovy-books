@@ -1,0 +1,17 @@
+fun main() {
+    let words = ["fig", "banana", "kiwi", "cherry", "apricot", "plum"]
+    var longest: String? = null
+    for w in words {
+        if w.byteCount <= 4 then continue
+        let current = longest
+        if current == null or w.byteCount > current.byteCount {
+            longest = w
+        }
+    }
+    print("Longest: ${longest ?? "none"}")
+
+    var nickname: String? = null
+    nickname ??= "Ace"
+    nickname ??= "Bolt"
+    print(nickname)
+}

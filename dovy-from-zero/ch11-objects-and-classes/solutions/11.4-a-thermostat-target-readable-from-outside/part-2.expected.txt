@@ -1,0 +1,6 @@
+error: `target` is `pub(read)`, so only `Thermostat` can assign it
+  --> src/main.dovy:20:5
+   |
+20 |     t.target = 35
+   |     ^^^^^^^^
+error: could not compile `hello`: 1 error

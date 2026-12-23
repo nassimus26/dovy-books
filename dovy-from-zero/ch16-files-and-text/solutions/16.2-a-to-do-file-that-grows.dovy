@@ -1,0 +1,11 @@
+import fs
+
+fun main(): Result<Unit> {
+    let entry = "bought milk"
+    fs.appendText("todo.txt", "$entry\n")?
+    let lines = fs.readLines("todo.txt")?
+    for (i, line) in lines.indexed() {
+        print("${i + 1}. $line")
+    }
+    return Ok(())
+}

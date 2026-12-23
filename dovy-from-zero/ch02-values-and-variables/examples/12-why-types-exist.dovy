@@ -1,0 +1,5 @@
+fun main() {
+    let first = "Ada"
+    let last = "Lovelace"
+    print(first + " " + last)
+}

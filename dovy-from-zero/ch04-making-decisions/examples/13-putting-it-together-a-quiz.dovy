@@ -1,0 +1,6 @@
+import term
+
+fun main() {
+    let name = term.prompt("What is your name?") ?? ""
+    print("Nice to meet you, $name!")
+}

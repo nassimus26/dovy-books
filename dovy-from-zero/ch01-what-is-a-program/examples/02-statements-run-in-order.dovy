@@ -1,0 +1,5 @@
+fun main() {
+    print("Good morning!")
+    print("Today we learn to program.")
+    print("Step one: print some text.")
+}

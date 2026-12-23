@@ -1,0 +1,8 @@
+import fs
+
+fun main(): Result<Unit> {
+    fs.writeText("hello.txt", "Hello from Dovy!\n")?
+    let text = fs.readText("hello.txt")?
+    print(text)
+    return Ok(())
+}

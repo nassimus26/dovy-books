@@ -1,0 +1,3 @@
+internal value Recipe(name: String, servings: Int)
+
+internal fun describe(r: Recipe): String = "${r.name} for ${r.servings}"

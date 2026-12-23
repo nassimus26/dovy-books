@@ -1,0 +1,22 @@
+class Lift {
+    var current = 0
+
+    pub fun goTo(floor: Int): Result<Int, String> {
+        if floor < 0 or floor > 10 {
+            return Err("there is no floor $floor, only 0 to 10")
+        }
+        current = floor
+        return Ok(current)
+    }
+
+    pub fun describe(): String = "The lift is at floor $current"
+}
+
+fun main() {
+    let lift = Lift()
+    print(lift.describe())
+    print(lift.goTo(4))
+    print(lift.goTo(12))
+    print(lift.goTo(-1))
+    print(lift.describe())
+}

@@ -1,0 +1,8 @@
+error: `match` does not handle every case: `Amber` is missing
+ --> src/main.dovy:8:18
+  |
+8 |     return match light {
+  |                  ^^^^^
+  |
+help: add an arm for it, or end with `else -> ...`
+error: could not compile `hello`: 1 error

@@ -1,0 +1,6 @@
+fun main() {
+    let price: Float = 3
+    let weight: Float = 2.5
+    print(price)
+    print(weight)
+}

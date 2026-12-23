@@ -1,0 +1,6 @@
+zero
+a single digit
+a round number
+something bigger
+starting
+unknown command: jump

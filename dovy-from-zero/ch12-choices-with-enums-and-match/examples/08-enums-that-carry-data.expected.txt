@@ -1,0 +1,3 @@
+Card(lastDigits=4242)
+Cash(given=50)
+Unpaid

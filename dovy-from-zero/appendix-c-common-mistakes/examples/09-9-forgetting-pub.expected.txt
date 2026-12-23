@@ -1,0 +1,8 @@
+error: `describe` is private to `Book`
+ --> src/main.dovy:6:29
+  |
+6 |     print(Book("Emma", 474).describe())
+  |                             ^^^^^^^^
+  |
+help: mark it `pub` or `internal` to use it outside `Book`
+error: could not compile `hello`: 1 error

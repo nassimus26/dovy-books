@@ -1,0 +1,6 @@
+
+FAIL test "leap years" (src/main.dovy, 0 ms)
+  failure: 1900 was not a leap year: divisible by 100 but not by 400
+    at test "leap years"   src/main.dovy:6
+
+test result: FAILED. 0 passed, 1 failed; 0.24 s

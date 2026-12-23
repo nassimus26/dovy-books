@@ -1,0 +1,18 @@
+// One thing to do.
+
+@Derive(Json)
+internal value Task(id: Int, title: String, done: Bool = false) {
+    pub fun show(): String {
+        let box = if done then "[x]" else "[ ]"
+        return "$box $id. $title"
+    }
+}
+
+test "a task shows its box, id and title" {
+    assert Task(3, "buy milk").show() == "[ ] 3. buy milk"
+    assert Task(4, "call Ada", done = true).show() == "[x] 4. call Ada"
+}
+
+test "a title of several words is shown whole" {
+    assert Task(5, "water the plants").show() == "[ ] 5. water the plants"
+}

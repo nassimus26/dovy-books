@@ -1,0 +1,4 @@
+fun main() {
+    let ready: String = "yes"
+    print(ready)
+}

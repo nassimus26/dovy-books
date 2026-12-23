@@ -1,0 +1,7 @@
+fun main() {
+    let apples = 12
+    let friends = 5
+    print("Each friend gets ${apples / friends} apples.")
+    print("There are ${apples % friends} left over.")
+    print("In total we have ${apples + 3} pieces of fruit.")
+}

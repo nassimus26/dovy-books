@@ -1,0 +1,28 @@
+fun main() {
+    let month = 4
+    let season = match month {
+        12 -> "winter"
+        1 -> "winter"
+        2 -> "winter"
+        3 -> "spring"
+        4 -> "spring"
+        5 -> "spring"
+        6 -> "summer"
+        7 -> "summer"
+        8 -> "summer"
+        9 -> "autumn"
+        10 -> "autumn"
+        11 -> "autumn"
+        _ -> "not a month"
+    }
+    print(season)
+
+    let season2 = match {
+        month == 12 or month == 1 or month == 2 -> "winter"
+        month >= 3 and month <= 5 -> "spring"
+        month >= 6 and month <= 8 -> "summer"
+        month >= 9 and month <= 11 -> "autumn"
+        else -> "not a month"
+    }
+    print(season2)
+}

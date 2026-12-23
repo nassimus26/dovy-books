@@ -1,0 +1,4 @@
+Red, can drive: false
+Green, can drive: true
+Amber, can drive: false
+Red, can drive: false

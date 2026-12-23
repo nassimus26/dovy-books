@@ -1,0 +1,8 @@
+error: this `Result` is not used, so a failure would go unnoticed
+ --> src/main.dovy:7:5
+  |
+7 |     parseAge("abc")
+  |     ^^^^^^^^^^^^^^^
+  |
+help: handle it with `match`, `?` or `.ok()?`, or ignore it on purpose with `_ = ...`
+error: could not compile `hello`: 1 error

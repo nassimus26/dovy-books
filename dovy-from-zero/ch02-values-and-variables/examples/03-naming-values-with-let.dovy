@@ -1,0 +1,6 @@
+fun main() {
+    let name = "Ada"
+    name = "Grace"
+    print(name)
+}
+// This program does not compile on purpose: see the expected message.

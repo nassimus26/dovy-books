@@ -1,0 +1,18 @@
+fun main() {
+    let bill = 84.60
+    let tipPercent = 15
+    let people = 4
+
+    let tip = bill * Float(tipPercent) / 100.0
+    let total = bill + tip
+    let each = total / Float(people)
+
+    print("Bill:        \$${bill:.2}")
+    print("Tip ($tipPercent%):   \$${tip:.2}")
+    print("Total:       \$${total:.2}")
+    print("Each of $people:   \$${each:.2}")
+
+    // Round each share up to whole dollars, to be generous.
+    let rounded = Int(each.ceil())
+    print("Pay \$$rounded each and keep it simple.")
+}

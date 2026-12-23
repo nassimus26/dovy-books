@@ -1,0 +1,8 @@
+import timing.{totalMinutes}
+
+fun main() {
+    let r = Recipe("Pancakes", 4)
+    let steps = [5, 10, 15]
+    print(describe(r))
+    print("Ready in ${totalMinutes(steps)} minutes")
+}

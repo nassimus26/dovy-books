@@ -1,0 +1,8 @@
+fun main() {
+    let book = "Dovy from Zero"
+    let pages = 200
+    let finished = false
+    print(book)
+    print(pages)
+    print(finished)
+}

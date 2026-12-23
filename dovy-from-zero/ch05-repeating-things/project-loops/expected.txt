@@ -1,0 +1,11 @@
+I am thinking of a number between 1 and 100.
+Your guess? 50
+Higher!
+Your guess? 75
+Lower!
+Your guess? abc
+Please type a number from 1 to 100.
+Your guess? 62
+Lower!
+Your guess? 60
+Yes! It was 60. You found it in 4 tries.

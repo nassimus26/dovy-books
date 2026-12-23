@@ -1,0 +1,10 @@
+'36': isOk true, isErr false
+  ok() gives 36
+  ok() ?? 0 gives 36
+  orElse(18) gives 36
+'abc': isOk false, isErr true
+  ok() gives null
+  ok() ?? 0 gives 0
+  orElse(18) gives 18
+failure: the age in the settings file is wrong: 200 is not a believable age
+  at main  src/main.dovy:17

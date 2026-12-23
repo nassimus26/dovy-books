@@ -1,0 +1,22 @@
+import fs
+import script.{ScriptHost}
+
+fun runScript(host: ScriptHost, path: String) {
+    match host.load(path) {
+        Ok(s) -> { _ = s.run() }
+        Err(e) -> print(e.message)
+    }
+}
+
+fun main(): Result<Unit> {
+    fs.writeText("total.dovy", """
+        let prices = [12, 7, 30]
+        print(prices.sum())
+        """)?
+    fs.writeText("sneaky.dovy", "import os\nprint(1)\n")?
+
+    let host = ScriptHost()
+    runScript(host, "total.dovy")
+    runScript(host, "sneaky.dovy")
+    return Ok(())
+}

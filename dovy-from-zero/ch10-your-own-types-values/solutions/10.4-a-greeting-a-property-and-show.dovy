@@ -1,0 +1,16 @@
+value Pet(name: String, kind: String, age: Int) {
+    pub fun greeting(): String = "Hello, I am $name the $kind"
+
+    pub get isYoung: Bool = age < 2
+
+    pub fun show(): String = "$name ($kind, $age years)"
+}
+
+fun main() {
+    let tom = Pet("Tom", "cat", 3)
+    let nemo = Pet("Nemo", "fish", 1)
+    print(tom.greeting())
+    print("Is Tom young? ${tom.isYoung}")
+    print("Is Nemo young? ${nemo.isYoung}")
+    print(tom)
+}

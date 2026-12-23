@@ -1,0 +1,17 @@
+import fs
+
+fun addEntry(path: String, entry: String): Result<Int> {
+    fs.appendText(path, "$entry\n")?
+    let lines = fs.readLines(path)?
+    return Ok(lines.count)
+}
+
+fun main(): Result<Unit> {
+    if fs.exists("log.txt") {
+        fs.remove("log.txt")?
+    }
+    print(addEntry("log.txt", "started")?)
+    print(addEntry("log.txt", "working")?)
+    print(addEntry("log.txt", "done")?)
+    return Ok(())
+}

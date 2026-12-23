@@ -1,0 +1,7 @@
+fun main() {
+    let average = 7.5
+    print(average.round())
+    print(average.floor())
+    print(average.ceil())
+    print(Int(average.round()))
+}

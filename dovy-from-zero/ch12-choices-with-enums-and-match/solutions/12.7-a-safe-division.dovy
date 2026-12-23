@@ -1,0 +1,15 @@
+fun safeDivide(a: Int, b: Int): Result<Int, String> {
+    if b == 0 {
+        return Err("cannot divide $a by zero")
+    }
+    return Ok(a / b)
+}
+
+fun main() {
+    for b in [5, 0, 3] {
+        match safeDivide(30, b) {
+            Ok(result) -> print("30 / $b = $result")
+            Err(message) -> print("Problem: $message")
+        }
+    }
+}

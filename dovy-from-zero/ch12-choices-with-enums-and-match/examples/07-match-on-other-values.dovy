@@ -1,0 +1,12 @@
+fun temperature(celsius: Int): String = match celsius {
+    t if t < 0 -> "freezing ($t)"
+    0..15 -> "cold"
+    16..25 -> "pleasant"
+    _ -> "hot"
+}
+
+fun main() {
+    for t in [-5, 10, 22, 31] {
+        print(temperature(t))
+    }
+}

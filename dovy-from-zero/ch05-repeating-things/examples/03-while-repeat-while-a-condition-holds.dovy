@@ -1,0 +1,9 @@
+fun main() {
+    var value = 1
+    var doublings = 0
+    while value <= 1_000_000 {
+        value *= 2
+        doublings += 1
+    }
+    print("$doublings doublings give $value")
+}

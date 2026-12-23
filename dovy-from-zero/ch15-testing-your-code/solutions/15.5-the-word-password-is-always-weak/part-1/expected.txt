@@ -1,0 +1,8 @@
+
+FAIL test "a password containing the word password is weak" (src/main.dovy, 0 ms)
+  assertion failed: strength("password123") == Strength.Weak
+    left:  Medium
+    right: Weak
+    at test "a password containing the word password is weak"  src/main.dovy:42
+
+test result: FAILED. 3 passed, 1 failed; 0.31 s

@@ -1,0 +1,2 @@
+failure: integer overflow
+  at main  src/main.dovy:3

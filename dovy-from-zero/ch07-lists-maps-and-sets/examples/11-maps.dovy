@@ -1,0 +1,14 @@
+fun main() {
+    var ages = ["Ada": 36, "Linus": 28]
+    print(ages)
+    print(ages["Ada"] ?? 0)
+    print(ages["Bob"] ?? 0)
+    ages["Grace"] = 45
+    ages["Ada"] = 37
+    print(ages)
+    print(ages.count)
+    print(ages.containsKey("Linus"))
+    ages.remove("Linus")
+    print(ages.keys)
+    print(ages.values)
+}

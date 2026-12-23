@@ -1,0 +1,16 @@
+fun priceWithTax(price: Float, taxPercent: Float = 20.0): Float =
+    price * (1.0 + taxPercent / 100.0)
+
+fun discount(price: Float, isMember: Bool): Float =
+    if isMember then price * 0.9 else price
+
+fun receiptLine(item: String, price: Float, isMember: Bool): String {
+    let final = priceWithTax(discount(price, isMember))
+    return "$item: ${final:.2}"
+}
+
+fun main() {
+    print(receiptLine("Notebook", 4.50, false))
+    print(receiptLine("Backpack", 35.00, true))
+    print(receiptLine("Pen", 1.20, true))
+}

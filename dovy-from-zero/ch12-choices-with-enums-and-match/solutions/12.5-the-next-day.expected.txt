@@ -1,0 +1,4 @@
+Saturday, weekend: true
+Sunday, weekend: true
+Monday, weekend: false
+Tuesday, weekend: false

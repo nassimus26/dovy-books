@@ -1,0 +1,11 @@
+error: unterminated string; use `"""` for text over several lines
+ --> src/main.dovy:2:12
+  |
+2 |     print("Hello, Dovy)
+  |            ^^^^^^^^^^^^
+error: expected `)`
+ --> src/main.dovy:2:24
+  |
+2 |     print("Hello, Dovy)
+  |                        ^
+error: could not compile `hello`: 2 errors

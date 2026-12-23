@@ -1,0 +1,2 @@
+$ dovy run
+Hello, Sam, dinner is ready!

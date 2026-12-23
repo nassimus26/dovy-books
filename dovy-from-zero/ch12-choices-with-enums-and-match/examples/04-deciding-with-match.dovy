@@ -1,0 +1,18 @@
+enum Light {
+    Red
+    Amber
+    Green
+}
+
+fun advice(light: Light): String = match light {
+    Red -> "Stop"
+    Amber -> "Get ready"
+    Green -> "Go"
+}
+
+fun main() {
+    for light in [Light.Green, Light.Amber, Light.Red] {
+        let words = advice(light)
+        print("$light: $words")
+    }
+}

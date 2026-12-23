@@ -1,0 +1,7 @@
+fun square(n: Int): Int = n * n
+
+fun isVowel(c: String): Bool = ["a", "e", "i", "o", "u"].contains(c.lower())
+
+fun main() {
+    print(square(12))
+}

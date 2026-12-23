@@ -1,0 +1,19 @@
+import http.{Server, Router, Response, HttpError}
+
+fun main(): Result<Unit, HttpError> {
+    let router = Router()
+        .get("/") { req -> Response.text("Hello from Dovy!\n") }
+        .get("/hello/{name}") { req ->
+            let name = req.param("name") ?? "stranger"
+            Response.text("Hello, $name!\n")
+        }
+        .get("/add/{a}/{b}") { req ->
+            let a = req.param("a")?.toInt() ?? return Response.badRequest("not a number\n")
+            let b = req.param("b")?.toInt() ?? return Response.badRequest("not a number\n")
+            Response.text("${a + b}\n")
+        }
+    print("listening on http://localhost:8080")
+    Server(port = 8080).serveUntilShutdown(router)?
+    print("stopped")
+    return Ok(())
+}

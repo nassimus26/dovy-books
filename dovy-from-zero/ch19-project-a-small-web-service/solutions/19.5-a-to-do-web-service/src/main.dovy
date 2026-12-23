@@ -1,0 +1,89 @@
+// The to-do list of chapter 18, served over HTTP.
+import http.{Server, Router, Request, Response, HttpError}
+
+@Derive(Json)
+value NewTask(title: String)
+
+shared class TaskStore {
+    let list = TodoList()
+
+    pub fun all(): List<Task> = list.tasks
+
+    pub fun add(title: String): Result<Task, TodoError> = list.add(title)
+
+    pub fun complete(id: Int): Result<Task, TodoError> = list.complete(id)
+
+    pub fun remove(id: Int): Result<Task, TodoError> = list.remove(id)
+}
+
+fun errorResponse(e: TodoError): Response = match e {
+    NoTask(_) -> Response.notFound("${e.message}\n")
+    EmptyTitle | BadCommand(_) -> Response.badRequest("${e.message}\n")
+}
+
+fun idOf(req: Request): Int? = req.param("id")?.toInt()
+
+fun makeRouter(store: TaskStore): Router = Router()
+    .get("/tasks") { req -> Response.json(store.all()) }
+    .post("/tasks") { req ->
+        match req.json<NewTask>() {
+            Ok(n) -> match store.add(n.title) {
+                Ok(task) -> Response.json(task, 201)
+                Err(e) -> errorResponse(e)
+            }
+            Err(e) -> Response.badRequest("invalid task: ${e.message}\n")
+        }
+    }
+    .post("/tasks/{id}/done") { req ->
+        let id = idOf(req) ?? return Response.badRequest("the id must be a number\n")
+        match store.complete(id) {
+            Ok(task) -> Response.json(task)
+            Err(e) -> errorResponse(e)
+        }
+    }
+    .delete("/tasks/{id}") { req ->
+        let id = idOf(req) ?? return Response.badRequest("the id must be a number\n")
+        match store.remove(id) {
+            Ok(_) -> Response.empty()
+            Err(e) -> errorResponse(e)
+        }
+    }
+
+fun main(): Result<Unit, HttpError> {
+    print("listening on http://localhost:8080")
+    Server(port = 8080).serveUntilShutdown(makeRouter(TaskStore()))?
+    print("stopped")
+    return Ok(())
+}
+
+fun post(router: Router, path: String, body: String = ""): Response =
+    router.handle(Request("POST", path, body = body.bytes()))
+
+test "tasks can be added, listed and completed" {
+    let router = makeRouter(TaskStore())
+    let created = post(router, "/tasks", "{\"title\": \"buy milk\"}")
+    assert created.status == 201
+    assert created.bodyText()? == "{\"id\":1,\"title\":\"buy milk\",\"done\":false}"
+    let done = post(router, "/tasks/1/done")
+    assert done.status == 200
+    assert done.bodyText()? == "{\"id\":1,\"title\":\"buy milk\",\"done\":true}"
+    let all = router.handle(Request("GET", "/tasks"))
+    assert all.bodyText()? == "[{\"id\":1,\"title\":\"buy milk\",\"done\":true}]"
+}
+
+test "a deleted task is gone" {
+    let router = makeRouter(TaskStore())
+    post(router, "/tasks", "{\"title\": \"call Ada\"}")
+    assert router.handle(Request("DELETE", "/tasks/1")).status == 204
+    assert router.handle(Request("DELETE", "/tasks/1")).status == 404
+    assert post(router, "/tasks/1/done").status == 404
+}
+
+test "bad requests are refused" {
+    let router = makeRouter(TaskStore())
+    let empty = post(router, "/tasks", "{\"title\": \"   \"}")
+    assert empty.status == 400
+    assert empty.bodyText()? == "a task needs a title\n"
+    assert post(router, "/tasks", "nonsense").status == 400
+    assert post(router, "/tasks/abc/done").status == 400
+}

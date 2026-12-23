@@ -1,0 +1,7 @@
+fun main() {
+    var maybe: String? = "abc"
+    if maybe != null {
+        print(maybe.byteCount)
+    }
+}
+// This program does not compile on purpose: see the expected message.

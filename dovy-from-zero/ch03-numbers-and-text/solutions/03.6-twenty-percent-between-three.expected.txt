@@ -1,0 +1,6 @@
+Bill:        $84.60
+Tip (20%):   $16.92
+Total:       $101.52
+Each of 3:   $33.84
+Tip each:    $5.64
+The 3 of us pay $101.52 in total.

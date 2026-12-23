@@ -1,0 +1,8 @@
+error: `score` is declared with `let`, so it cannot be assigned
+ --> src/main.dovy:3:5
+  |
+3 |     score = 10
+  |     ^^^^^
+  |
+help: declare it with `var score`
+error: could not compile `hello`: 1 error

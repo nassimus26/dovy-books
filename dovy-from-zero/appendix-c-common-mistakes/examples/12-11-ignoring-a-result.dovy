@@ -1,0 +1,7 @@
+import fs
+
+fun main(): Result<Unit> {
+    fs.writeText("notes.txt", "hello")?
+    print(fs.readText("notes.txt")?)
+    return Ok(())
+}

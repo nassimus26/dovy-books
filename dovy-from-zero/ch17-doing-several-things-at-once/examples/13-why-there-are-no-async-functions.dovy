@@ -1,0 +1,16 @@
+fun readTemperature(sensor: String): Int {
+    sleep(50ms)
+    return sensor.byteCount + 15
+}
+
+fun average(sensors: List<String>): Int {
+    let readings = sensors.parMap { readTemperature(it) }
+    return readings.sum() / readings.count
+}
+
+fun main() {
+    print(readTemperature("kitchen"))
+    print(average(["kitchen", "garden", "cellar"]))
+    let later = async { average(["attic", "garage"]) }
+    print(await later)
+}

@@ -1,0 +1,5 @@
+fun main() {
+    let r = Recipe("Pancakes", 4)
+    print(describe(r))
+    print("To buy: ${shoppingList(r)}")
+}

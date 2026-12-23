@@ -1,0 +1,3 @@
+Pet(name=Tom, kind=cat, age=3)
+Pet(name=Tom, kind=cat, age=4)
+Pet(name=Kitty, kind=cat, age=3)

@@ -1,0 +1,8 @@
+error: cannot find `strength`
+ --> src/main.dovy:8:12
+  |
+8 |     assert strength("abc1") == Strength.Weak
+  |            ^^^^^^^^
+  |
+help: did you mean `Strength`?
+error: could not compile `hello`: 6 errors

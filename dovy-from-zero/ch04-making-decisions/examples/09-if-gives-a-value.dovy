@@ -1,0 +1,6 @@
+fun main() {
+    let items = 3
+    if items > 2 then print("You get a free bag.")
+    if items > 10 then print("You get a free trolley.")
+    print("Thank you for shopping.")
+}

@@ -1,0 +1,6 @@
+import units
+
+fun main() {
+    print(units.cupsToMl(1.5))
+    print(units.cupsToMl(0.33))
+}

@@ -1,0 +1,9 @@
+fun main() {
+    let guest = "Ada"
+    let card = """
+        Dear $guest,
+        You are invited to my party.
+        Bring a friend!
+        """
+    print(card)
+}

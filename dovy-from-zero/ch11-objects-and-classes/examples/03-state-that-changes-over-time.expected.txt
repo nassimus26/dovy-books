@@ -1,0 +1,4 @@
+The kitchen lamp is off (switches: 0)
+The kitchen lamp is on (switches: 1)
+The kitchen lamp is on (switches: 3)
+kitchen

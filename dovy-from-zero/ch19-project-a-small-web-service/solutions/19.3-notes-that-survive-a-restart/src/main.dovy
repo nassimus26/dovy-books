@@ -1,0 +1,136 @@
+import fs
+import fs.{IoErrorKind}
+import json
+import http.{Server, Router, Request, Response}
+
+const FILE: String = "notes.json"
+
+@Derive(Json)
+value Note(id: Int, text: String)
+
+@Derive(Json)
+value NewNote(text: String)
+
+fun load(path: String): Result<List<Note>> {
+    let text = match fs.readText(path) {
+        Ok(t) -> t
+        Err(e) if e.kind == IoErrorKind.NotFound -> return Ok([])
+        Err(e) -> return Err(e)
+    }
+    return Ok(json.decode<List<Note>>(text)?)
+}
+
+fun save(path: String, notes: List<Note>): Result<Unit> {
+    fs.writeText(path, json.encode(notes, pretty = true))?
+    return Ok(())
+}
+
+shared class NoteStore(path: String, start: List<Note> = []) {
+    var notes: List<Note> = start
+    var lastId = start.map { it.id }.max() ?? 0
+
+    pub fun all(): List<Note> = notes
+
+    pub fun find(id: Int): Note? = notes.find { it.id == id }
+
+    @ParksLocked
+    pub fun add(text: String): Result<Note> {
+        let note = Note(lastId + 1, text)
+        var updated = notes
+        updated.add(note)
+        save(path, updated)?
+        notes = updated
+        lastId = note.id
+        return Ok(note)
+    }
+
+    @ParksLocked
+    pub fun remove(id: Int): Result<Bool> {
+        let updated = notes.filter { it.id != id }
+        if updated.count == notes.count {
+            return Ok(false)
+        }
+        save(path, updated)?
+        notes = updated
+        return Ok(true)
+    }
+}
+
+fun idOf(req: Request): Int? = req.param("id")?.toInt()
+
+fun makeRouter(store: NoteStore): Router = Router()
+    .get("/notes") { req -> Response.json(store.all()) }
+    .get("/notes/{id}") { req ->
+        let id = idOf(req) ?? return Response.badRequest("the id must be a number\n")
+        let note = store.find(id) ?? return Response.notFound("no note $id\n")
+        Response.json(note)
+    }
+    .post("/notes") { req ->
+        match req.json<NewNote>() {
+            Ok(n) if n.text.trim().isEmpty -> Response.badRequest("a note needs some text\n")
+            Ok(n) -> match store.add(n.text.trim()) {
+                Ok(note) -> Response.json(note, 201)
+                Err(e) -> Response.text("could not save the note: ${e.message}\n", 500)
+            }
+            Err(e) -> Response.badRequest("invalid note: ${e.message}\n")
+        }
+    }
+    .delete("/notes/{id}") { req ->
+        let id = idOf(req) ?? return Response.badRequest("the id must be a number\n")
+        match store.remove(id) {
+            Ok(true) -> Response.empty()
+            Ok(false) -> Response.notFound("no note $id\n")
+            Err(e) -> Response.text("could not save the notes: ${e.message}\n", 500)
+        }
+    }
+
+fun main(): Result<Unit> {
+    let firstRun = not fs.exists(FILE)
+    let store = NoteStore(FILE, load(FILE)?)
+    if firstRun {
+        store.add("Welcome to the notes service")?
+    }
+    print("listening on http://localhost:8080 (notes: ${store.all().count})")
+    Server(port = 8080).serveUntilShutdown(makeRouter(store))?
+    print("stopped")
+    return Ok(())
+}
+
+test "notes survive a restart" {
+    let path = "target/test-restart.json"
+    if fs.exists(path) {
+        fs.remove(path)?
+    }
+    let first = NoteStore(path)
+    first.add("buy milk")?
+    first.add("call Ada")?
+    first.remove(1)?
+    let second = NoteStore(path, load(path)?)
+    assert second.all() == [Note(2, "call Ada")]
+    assert second.add("water the plants")? == Note(3, "water the plants")
+    fs.remove(path)?
+}
+
+test "a new note can be read back" {
+    let router = makeRouter(NoteStore("target/test-read.json"))
+    let created = router.handle(Request("POST", "/notes", body = "{\"text\": \"buy milk\"}".bytes()))
+    assert created.status == 201
+    assert created.bodyText()? == "{\"id\":1,\"text\":\"buy milk\"}"
+    let read = router.handle(Request("GET", "/notes/1"))
+    assert read.status == 200
+    assert read.bodyText()? == "{\"id\":1,\"text\":\"buy milk\"}"
+}
+
+test "a note that cannot be saved is not kept" {
+    let router = makeRouter(NoteStore("target/no-such-folder/notes.json"))
+    let created = router.handle(Request("POST", "/notes", body = "{\"text\": \"buy milk\"}".bytes()))
+    assert created.status == 500
+    assert router.handle(Request("GET", "/notes")).bodyText()? == "[]"
+}
+
+test "a delete that cannot be saved keeps the note" {
+    let store = NoteStore("target/no-such-folder/notes.json", [Note(1, "buy milk")])
+    let router = makeRouter(store)
+    assert router.handle(Request("DELETE", "/notes/1")).status == 500
+    assert store.all() == [Note(1, "buy milk")]
+}

@@ -1,0 +1,4 @@
+fun main() {
+    let name: String = null
+}
+// This program does not compile on purpose: see the expected message.

@@ -1,0 +1,6 @@
+fun main() {
+    let title = "The Hobbit"
+    let author = "Tolkien"
+    let pages = 310
+    print("$title by $author, $pages pages")
+}

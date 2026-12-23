@@ -1,0 +1,11 @@
+value Book(title: String, author: String, pages: Int) {
+    pub fun describe(): String = "$title by $author"
+
+    pub fun readingDays(pagesPerDay: Int): Int = (pages + pagesPerDay - 1) / pagesPerDay
+}
+
+fun main() {
+    let b = Book("The Hobbit", "Tolkien", 310)
+    print(b.describe())
+    print("At 40 pages a day: ${b.readingDays(40)} days")
+}

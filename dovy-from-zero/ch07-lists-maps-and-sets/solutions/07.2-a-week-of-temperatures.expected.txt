@@ -1,0 +1,4 @@
+Warmest: 21
+Coldest: 9
+Average: 15.0
+Sorted: [9, 11, 14, 15, 17, 18, 21]

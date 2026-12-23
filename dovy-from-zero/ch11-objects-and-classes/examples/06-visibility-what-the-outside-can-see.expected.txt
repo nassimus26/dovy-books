@@ -1,0 +1,8 @@
+error: `balance` is private to `BankAccount`
+  --> src/main.dovy:12:13
+   |
+12 |     account.balance = 1000000
+   |             ^^^^^^^
+   |
+help: mark it `pub` or `internal` to use it outside `BankAccount`
+error: could not compile `hello`: 1 error

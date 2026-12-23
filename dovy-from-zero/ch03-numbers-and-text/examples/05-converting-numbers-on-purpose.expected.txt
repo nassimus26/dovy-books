@@ -1,0 +1,8 @@
+error: `*` cannot combine `Int` and `f64`
+ --> src/main.dovy:4:11
+  |
+4 |     print(count * price)
+  |           ^^^^^^^^^^^^^
+  |
+help: numbers are never converted implicitly; convert one, as in `f64(x)` or `Int(x)`
+error: could not compile `numbers`: 1 error

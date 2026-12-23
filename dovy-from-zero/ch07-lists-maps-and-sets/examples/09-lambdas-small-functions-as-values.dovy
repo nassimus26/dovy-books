@@ -1,0 +1,6 @@
+fun main() {
+    let double = { n: Int -> n * 2 }
+    let add = { a: Int, b: Int -> a + b }
+    print(double(21))
+    print(add(2, 3))
+}

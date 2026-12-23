@@ -1,0 +1,7 @@
+fun main() {
+    let guests = ["Ada", "Grace", "Linus"]
+    for name in guests {
+        print("Welcome, $name!")
+    }
+    print("${guests.count} guests are here.")
+}

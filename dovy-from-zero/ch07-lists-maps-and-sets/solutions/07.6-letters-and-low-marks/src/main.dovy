@@ -1,0 +1,30 @@
+fun average(marks: List<Int>): Float =
+    if marks.isEmpty then 0.0 else Float(marks.sum()) / Float(marks.count)
+
+fun letter(avg: Float): String = match {
+    avg >= 16.0 -> "A"
+    avg >= 12.0 -> "B"
+    else -> "C"
+}
+
+fun main() {
+    var grades = Map<String, List<Int>>()
+    grades["Ada"] = [18, 15, 19]
+    grades["Linus"] = [12, 9, 14]
+    grades["Grace"] = [16, 17, 15]
+    grades["Bo"] = [8, 11]
+
+    // Add a late mark for Bo.
+    var bo = grades["Bo"] ?? []
+    bo.add(13)
+    grades["Bo"] = bo
+
+    print("Averages:")
+    for (name, marks) in grades {
+        let avg = average(marks)
+        print("  $name: ${avg:.1} (${letter(avg)}) from $marks")
+    }
+
+    let struggling = grades.keys.filter { (grades[it] ?? []).any { it < 10 } }
+    print("A mark below 10: $struggling")
+}

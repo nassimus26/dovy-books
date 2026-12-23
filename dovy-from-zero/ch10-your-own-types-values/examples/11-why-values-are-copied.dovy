@@ -1,0 +1,8 @@
+value Point(x: Int, y: Int)
+
+fun main() {
+    let p = Point(1, 2)
+    p.x = 5
+    print(p)
+}
+// This program does not compile on purpose: see the expected message.

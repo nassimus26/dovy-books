@@ -1,0 +1,10 @@
+trait Speaker {
+    fun speak(): String
+}
+
+value Fish(name: String) : Speaker
+
+fun main() {
+    print(Fish("Nemo"))
+}
+// This program does not compile on purpose: see the expected message.

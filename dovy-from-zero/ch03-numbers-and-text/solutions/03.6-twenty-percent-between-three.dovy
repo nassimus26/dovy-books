@@ -1,0 +1,17 @@
+fun main() {
+    let bill = 84.60
+    let tipPercent = 20
+    let people = 3
+
+    let tip = bill * Float(tipPercent) / 100.0
+    let total = bill + tip
+    let each = total / Float(people)
+    let tipEach = tip / Float(people)
+
+    print("Bill:        \$${bill:.2}")
+    print("Tip ($tipPercent%):   \$${tip:.2}")
+    print("Total:       \$${total:.2}")
+    print("Each of $people:   \$${each:.2}")
+    print("Tip each:    \$${tipEach:.2}")
+    print("The $people of us pay \$${total:.2} in total.")
+}

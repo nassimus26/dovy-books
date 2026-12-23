@@ -1,0 +1,6 @@
+error: expected `}`
+ --> src/main.dovy:2:25
+  |
+2 |     print("Hello, Dovy")
+  |                         ^
+error: could not compile `hello`: 1 error

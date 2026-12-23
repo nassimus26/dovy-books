@@ -1,0 +1,25 @@
+fun main() {
+    let firstName = "Sam"
+    let lastName = "Okafor"
+    let memberSince: Int = 2019
+    let isCaptain = true
+
+    var matchesPlayed = 0
+    var goals = 0
+
+    // First match: two goals.
+    matchesPlayed += 1
+    goals += 2
+
+    // Second match: one goal.
+    matchesPlayed += 1
+    goals += 1
+
+    let average = Float(goals) / Float(matchesPlayed)
+    print("Member: $firstName $lastName")
+    print("Member since: $memberSince")
+    print("Captain: $isCaptain")
+    print("Matches played: $matchesPlayed")
+    print("Goals: $goals")
+    print("Goals per match: ${average:.2}")
+}

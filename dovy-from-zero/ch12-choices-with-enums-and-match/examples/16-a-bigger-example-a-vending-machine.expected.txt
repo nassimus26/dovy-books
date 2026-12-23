@@ -1,0 +1,6 @@
+credit: 100
+juice costs 250, insert 150 more
+credit: 300
+here is your juice, credit left: 50
+no such product: cola
+refunded 50

@@ -1,0 +1,30 @@
+import fs
+import json
+
+@Derive(Json)
+value Contact(name: String, age: Int, email: String? = null, tags: List<String> = [])
+
+fun save(path: String, contacts: List<Contact>): Result<Unit> {
+    fs.writeText(path, json.encode(contacts, pretty = true))?
+    return Ok(())
+}
+
+fun load(path: String): Result<List<Contact>> {
+    let text = fs.readText(path)?
+    return Ok(json.decode<List<Contact>>(text)?)
+}
+
+fun main(): Result<Unit> {
+    let contacts = [
+        Contact("Mum", 62, tags = ["family"]),
+        Contact("Bob", 4, "bob@example.com", ["family", "school"]),
+        Contact("Zoe", 30, tags = ["work"]),
+    ]
+    save("contacts.json", contacts)?
+    let loaded = load("contacts.json")?
+    let family = loaded.filter { it.tags.contains("family") }
+    for c in family {
+        print("${c.name}: ${c.tags.join(", ")}")
+    }
+    return Ok(())
+}

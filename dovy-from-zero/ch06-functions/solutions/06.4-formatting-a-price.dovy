@@ -1,0 +1,12 @@
+fun formatPrice(amount: Float, currency: String = "\$", decimals: Int = 2): String {
+    if decimals == 0 {
+        return "$currency${amount:.0}"
+    }
+    return "$currency${amount:.2}"
+}
+
+fun main() {
+    print(formatPrice(12.75))
+    print(formatPrice(12.75, currency = "EUR "))
+    print(formatPrice(12.75, decimals = 0))
+}

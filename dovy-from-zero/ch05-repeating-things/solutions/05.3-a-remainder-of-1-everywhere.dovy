@@ -1,0 +1,8 @@
+fun main() {
+    for n in 2..1000 {
+        if n % 2 == 1 and n % 3 == 1 and n % 4 == 1 and n % 5 == 1 and n % 6 == 1 {
+            print("The number is $n")
+            break
+        }
+    }
+}

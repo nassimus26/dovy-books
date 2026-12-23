@@ -1,0 +1,9 @@
+fun main() {
+    let x = 1
+    var doubled = 0
+    for i in 1..3 {
+        doubled = x * 2
+        print(doubled)
+    }
+    print(doubled)
+}

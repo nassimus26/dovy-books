@@ -1,0 +1,10 @@
+import json
+
+@Derive(Json)
+value Contact(name: String, age: Int, email: String? = null)
+
+fun main() {
+    print(json.decode<Contact>("{\"name\":\"Zoe\"}"))
+    print(json.decode<Contact>("{\"name\":\"Zoe\",\"age\":\"five\"}"))
+    print(json.decode<Contact>("not json"))
+}

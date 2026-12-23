@@ -1,0 +1,46 @@
+import fs
+
+value Score(player: String, points: Int)
+
+value BadLine(number: Int, text: String) : Error {
+    get message: String = "line $number is not 'name points': $text"
+}
+
+fun parseLine(number: Int, line: String): Result<Score, BadLine> {
+    let parts = line.trim().split(" ")
+    if parts.count != 2 {
+        return Err(BadLine(number, line))
+    }
+    let points = parts[1].toInt() ?? return Err(BadLine(number, line))
+    return Ok(Score(parts[0], points))
+}
+
+fun loadScores(path: String): Result<List<Score>> {
+    let lines = fs.readLines(path)?
+    var scores: List<Score> = []
+    for (i, line) in lines.indexed() {
+        let clean = line.trim()
+        if clean.isEmpty or clean.startsWith("#") {
+            continue
+        }
+        scores.add(parseLine(i + 1, line)?)
+    }
+    return Ok(scores)
+}
+
+fun saveScores(path: String, scores: List<Score>): Result<Unit> {
+    let lines = scores.map { "${it.player} ${it.points}" }
+    fs.writeText(path, lines.join("\n") + "\n")?
+    return Ok(())
+}
+
+fun main(): Result<Unit> {
+    fs.writeText("scores.txt", "# the scores of Friday\nada 12\n\n# late arrivals\nbob 7\nzoe 20\n")?
+    let scores = loadScores("scores.txt")?
+    print(scores)
+    saveScores("saved.txt", scores)?
+    print(fs.readText("saved.txt")?)
+    let again = loadScores("saved.txt")?
+    print("Same list: ${again == scores}")
+    return Ok(())
+}

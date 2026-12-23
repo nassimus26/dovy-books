@@ -1,0 +1,12 @@
+test "square multiplies a number by itself" {
+    assert square(3) == 9
+    assert square(0) == 0
+    assert square(-4) == 16
+}
+
+test "vowels and consonants" {
+    assert isVowel("a")
+    assert isVowel("E")
+    assert not isVowel("b")
+    assert not isVowel("")
+}

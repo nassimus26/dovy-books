@@ -1,0 +1,3 @@
+Green: Go
+Amber: Get ready
+Red: Stop

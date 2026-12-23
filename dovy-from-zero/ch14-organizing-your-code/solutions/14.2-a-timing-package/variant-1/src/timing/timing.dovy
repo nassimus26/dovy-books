@@ -1,0 +1,3 @@
+// Adding up the time a recipe takes.
+
+pub fun totalMinutes(steps: List<Int>): Int = steps.sum()

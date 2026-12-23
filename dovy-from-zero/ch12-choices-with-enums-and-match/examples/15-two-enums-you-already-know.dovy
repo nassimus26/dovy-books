@@ -1,0 +1,9 @@
+fun greet(nickname: String?): String = match nickname {
+    null -> "Hello, stranger"
+    name -> "Hello, $name"
+}
+
+fun main() {
+    print(greet(null))
+    print(greet("Ziggy"))
+}

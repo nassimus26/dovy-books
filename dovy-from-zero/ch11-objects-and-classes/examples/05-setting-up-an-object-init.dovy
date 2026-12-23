@@ -1,0 +1,28 @@
+class Thermostat(pub let room: String, start: Int) {
+    var target = 0
+    var log: List<String> = []
+
+    init {
+        require(start >= 5 and start <= 30, "a thermostat goes from 5 to 30, not $start")
+        target = start
+        log.add("set to $start")
+    }
+
+    pub fun warmer() {
+        if target < 30 {
+            target += 1
+            log.add("up to $target")
+        }
+    }
+
+    pub fun history(): List<String> = log
+}
+
+fun main() {
+    let t = Thermostat("office", 20)
+    t.warmer()
+    t.warmer()
+    print(t.history())
+    let broken = Thermostat("cellar", 90)
+}
+// This program stops with a failure on purpose: see the expected output.

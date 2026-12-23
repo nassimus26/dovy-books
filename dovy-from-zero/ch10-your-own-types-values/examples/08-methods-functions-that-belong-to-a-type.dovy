@@ -1,0 +1,8 @@
+value Book(title: String, pages: Int) {
+    fun describe(): String = "$title, $pages pages"
+}
+
+fun main() {
+    print(Book("Emma", 474).describe())
+}
+// This program does not compile on purpose: see the expected message.

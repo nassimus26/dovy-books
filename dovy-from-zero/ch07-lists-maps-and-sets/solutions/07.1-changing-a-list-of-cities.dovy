@@ -1,0 +1,12 @@
+fun main() {
+    var cities = ["Paris", "Rome", "Oslo"]
+    print("${cities} (${cities.count})")
+    cities.add("Lima")
+    print("${cities} (${cities.count})")
+    cities.insert(0, "Cairo")
+    print("${cities} (${cities.count})")
+    cities[1] = "Madrid"
+    print("${cities} (${cities.count})")
+    cities.removeAt(cities.count - 1)
+    print("${cities} (${cities.count})")
+}

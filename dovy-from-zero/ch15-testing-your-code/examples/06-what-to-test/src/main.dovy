@@ -1,0 +1,16 @@
+fun grade(score: Int): String = match score {
+    90..100 -> "A"
+    75..89 -> "B"
+    50..74 -> "C"
+    _ -> "fail"
+}
+
+test "grades, case by case" {
+    let cases = [(100, "A"), (90, "A"), (89, "B"), (75, "B"), (74, "C"), (50, "C"), (49, "fail"), (0, "fail")]
+    for (score, expected) in cases {
+        assert grade(score) == expected, "score $score should give $expected"
+    }
+}
+
+fun main() {
+}

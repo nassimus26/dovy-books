@@ -1,0 +1,26 @@
+trait Animal {
+    get name: String
+    fun sound(): String
+}
+
+value Dog(name: String) : Animal {
+    fun sound(): String = "woof"
+}
+
+value Cat(name: String) : Animal {
+    fun sound(): String = "meow"
+}
+
+value Cow(name: String) : Animal {
+    fun sound(): String = "moo"
+}
+
+fun chorus(animals: List<any Animal>): String = animals.map { it.sound() }.join(" ")
+
+fun main() {
+    let farm: List<any Animal> = [Dog("Rex"), Cat("Tom"), Cow("Daisy"), Dog("Fido")]
+    for a in farm {
+        print("${a.name}: ${a.sound()}")
+    }
+    print(chorus(farm))
+}

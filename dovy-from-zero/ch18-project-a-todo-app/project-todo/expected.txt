@@ -1,0 +1,32 @@
+$ dovy test
+
+test result: ok. 8 passed, 0 failed; 0.22 s
+
+$ dovy run
+nothing to do
+0 left to do
+
+$ dovy run -- add buy milk
+$ dovy run -- add call Ada
+$ dovy run -- add water the plants
+$ dovy run -- done 2
+$ dovy run
+added: [ ] 1. buy milk
+added: [ ] 2. call Ada
+added: [ ] 3. water the plants
+well done: [x] 2. call Ada
+[ ] 1. buy milk
+[x] 2. call Ada
+[ ] 3. water the plants
+2 left to do
+
+$ dovy run -- remove 1
+$ dovy run -- done 9
+$ dovy run -- fly
+removed: buy milk
+error: there is no task number 9
+  at TodoList.complete  src/todolist.dovy:25
+  at main               src/main.dovy:20
+error: unknown command 'fly', try 'help'
+  at parseCommand  src/command.dovy:22
+  at main          src/main.dovy:12

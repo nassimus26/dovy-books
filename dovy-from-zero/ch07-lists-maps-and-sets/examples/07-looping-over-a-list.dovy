@@ -1,0 +1,11 @@
+fun main() {
+    let numbers = [5, 3, 8, 1]
+    print(numbers.sorted())
+    print(numbers.sortedDescending())
+    print(numbers)
+
+    var names = ["Linus", "Ada", "Grace"]
+    names.sort()
+    print(names)
+    print(names.reversed())
+}

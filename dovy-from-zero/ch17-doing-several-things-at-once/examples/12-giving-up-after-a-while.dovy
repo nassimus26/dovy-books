@@ -1,0 +1,14 @@
+fun slowQuery(): String {
+    sleep(2s)
+    return "finished"
+}
+
+fun quickQuery(): String {
+    sleep(10ms)
+    return "quick answer"
+}
+
+fun main() {
+    print(timeout(100ms) { quickQuery() } ?? "gave up")
+    print(timeout(100ms) { slowQuery() } ?? "gave up after 100 ms")
+}

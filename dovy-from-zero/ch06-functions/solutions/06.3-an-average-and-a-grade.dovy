@@ -1,0 +1,22 @@
+fun average(a: Int, b: Int, c: Int): Float = Float(a + b + c) / 3.0
+
+fun grade(score: Int): String {
+    if score >= 90 {
+        return "A"
+    }
+    if score >= 75 {
+        return "B"
+    }
+    if score >= 50 {
+        return "C"
+    }
+    return "F"
+}
+
+fun main() {
+    print("Average: ${average(12, 15, 17):.2}")
+    print(grade(95))
+    print(grade(80))
+    print(grade(50))
+    print(grade(32))
+}

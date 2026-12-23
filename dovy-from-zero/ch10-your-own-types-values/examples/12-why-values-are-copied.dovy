@@ -1,0 +1,9 @@
+value Point(x: Int, y: Int)
+
+fun main() {
+    var a = Point(1, 2)
+    var b = a
+    b.x = 100
+    print("a = $a")
+    print("b = $b")
+}

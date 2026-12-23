@@ -1,0 +1,8 @@
+fun main() {
+    let age = 15
+    let ticket = if age < 16 then "child" else "adult"
+    print("Ticket: $ticket")
+
+    let price = if age < 16 then 6 else 10
+    print("Price: $price")
+}

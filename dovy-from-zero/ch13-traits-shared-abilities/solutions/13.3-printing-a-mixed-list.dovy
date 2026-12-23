@@ -1,0 +1,29 @@
+trait Describable {
+    fun describe(): String
+}
+
+value Planet(name: String, moons: Int) : Describable {
+    fun describe(): String = "$name is a planet with $moons moons"
+}
+
+value City(name: String, people: Int) : Describable {
+    fun describe(): String = "$name is a city of $people people"
+}
+
+fun printAll(items: List<any Describable>) {
+    var number = 1
+    for item in items {
+        print("$number. ${item.describe()}")
+        number += 1
+    }
+}
+
+fun main() {
+    let things: List<any Describable> = [
+        Planet("Mars", 2),
+        City("Lyon", 520000),
+        Planet("Jupiter", 95),
+        City("Oslo", 710000),
+    ]
+    printAll(things)
+}

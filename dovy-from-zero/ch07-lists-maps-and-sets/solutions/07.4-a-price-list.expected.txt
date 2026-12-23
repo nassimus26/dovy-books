@@ -1,0 +1,9 @@
+bread: 2.40
+milk: 1.10
+cheese: 6.50
+apples: 3.00
+[bread: 2.64, milk: 1.2100000000000002, cheese: 7.15, apples: 3.3000000000000003]
+bread: 2.64
+milk: 1.21
+cheese: 7.15
+apples: 3.30

@@ -1,0 +1,7 @@
+Ok(Book(id=1, title=The Hobbit))
+Ok(Book(id=3, title=Matilda))
+Err(Sam already holds two books)
+Sam has: [The Hobbit, Matilda]
+Ok(Book(id=2, title=Emma))
+Sam has: [Emma, Matilda]
+Lea has: []

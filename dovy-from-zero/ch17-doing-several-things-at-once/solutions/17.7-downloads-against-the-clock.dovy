@@ -1,0 +1,12 @@
+fun download(millis: Int): String {
+    sleep(millis * 1ms)
+    return "the $millis ms download"
+}
+
+fun main() {
+    let downloads = [50, 100, 150, 200, 250]
+    let results = downloads.parMap { timeout(120ms) { download(it) } }
+    for (i, result) in results.indexed() {
+        print("${downloads[i]} ms: ${result ?? "too slow, given up"}")
+    }
+}

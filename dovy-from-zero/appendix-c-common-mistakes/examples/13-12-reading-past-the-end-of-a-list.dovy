@@ -1,0 +1,5 @@
+fun main() {
+    let guests = ["Ada", "Bo", "Cy"]
+    print(guests[3])
+}
+// This program stops with a failure on purpose: see the expected output.

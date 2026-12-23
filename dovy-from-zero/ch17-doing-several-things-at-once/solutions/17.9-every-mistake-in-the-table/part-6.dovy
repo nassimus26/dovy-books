@@ -1,0 +1,7 @@
+fun main() {
+    var visits = 0
+    let t = async { visits += 1 }
+    await t
+    print(visits)
+}
+// This program does not compile on purpose: see the expected message.

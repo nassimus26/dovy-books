@@ -1,0 +1,21 @@
+fun main() {
+    let numbers = Channel<Int>(capacity = 3)
+
+    let producer = async {
+        for n in 1..10 {
+            numbers.send(n)
+        }
+        numbers.close()
+    }
+
+    let consumer = async {
+        var sum = 0
+        for n in numbers {
+            sum += n * n
+        }
+        sum
+    }
+
+    await producer
+    print("sum of the squares: ${await consumer}")
+}

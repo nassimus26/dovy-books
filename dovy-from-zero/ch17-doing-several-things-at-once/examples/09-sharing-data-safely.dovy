@@ -1,0 +1,21 @@
+shared class Tally {
+    var count = 0
+
+    pub fun add(n: Int) {
+        count += n
+    }
+
+    pub get total: Int = count
+}
+
+fun main() {
+    let tally = Tally()
+    var tasks: List<Task<Unit>> = []
+    for i in 1..100 {
+        tasks.add(async { tally.add(i) })
+    }
+    for t in tasks {
+        await t
+    }
+    print(tally.total)
+}

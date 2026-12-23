@@ -1,0 +1,86 @@
+// The list of tasks, and the rules for changing it.
+
+internal class TodoList(start: List<Task> = []) {
+    pub(read) var tasks: List<Task> = start
+
+    pub fun add(title: String): Result<Task, TodoError> {
+        let clean = title.trim()
+        if clean.isEmpty {
+            return Err(TodoError.EmptyTitle)
+        }
+        let nextId = (tasks.map { it.id }.max() ?? 0) + 1
+        let task = Task(nextId, clean)
+        tasks.add(task)
+        return Ok(task)
+    }
+
+    pub fun complete(id: Int): Result<Task, TodoError> {
+        for (i, t) in tasks.indexed() {
+            if t.id == id {
+                let finished = t.copy(done = true)
+                tasks[i] = finished
+                return Ok(finished)
+            }
+        }
+        return Err(TodoError.NoTask(id))
+    }
+
+    pub fun remove(id: Int): Result<Task, TodoError> {
+        let task = tasks.find { it.id == id } ?? return Err(TodoError.NoTask(id))
+        tasks = tasks.filter { it.id != id }
+        return Ok(task)
+    }
+
+    pub fun clearDone(): Int {
+        let before = tasks.count
+        tasks = tasks.filter { not it.done }
+        return before - tasks.count
+    }
+
+    pub get pending: Int = tasks.filter { not it.done }.count
+}
+
+test "adding gives increasing numbers" {
+    let list = TodoList()
+    assert list.add("buy milk") == Ok(Task(1, "buy milk"))
+    assert list.add("  call Ada ") == Ok(Task(2, "call Ada"))
+    assert list.pending == 2
+}
+
+test "an empty title is refused" {
+    let list = TodoList()
+    assert list.add("   ") == Err(TodoError.EmptyTitle)
+    assert list.tasks.isEmpty
+}
+
+test "completing marks one task done" {
+    let list = TodoList()
+    list.add("a")?
+    list.add("b")?
+    assert list.complete(2) == Ok(Task(2, "b", done = true))
+    assert list.pending == 1
+    assert list.complete(9) == Err(TodoError.NoTask(9))
+}
+
+test "removing takes one task out" {
+    let list = TodoList()
+    list.add("buy milk")?
+    list.add("call Ada")?
+    list.add("water the plants")?
+    assert list.remove(2) == Ok(Task(2, "call Ada"))
+    assert list.tasks.map { it.title } == ["buy milk", "water the plants"]
+    assert list.remove(2) == Err(TodoError.NoTask(2))
+    assert list.remove(9) == Err(TodoError.NoTask(9))
+}
+
+test "clearing removes the done tasks" {
+    let list = TodoList()
+    list.add("buy milk")?
+    list.add("call Ada")?
+    list.add("water the plants")?
+    list.complete(1)?
+    list.complete(3)?
+    assert list.clearDone() == 2
+    assert list.tasks == [Task(2, "call Ada")]
+    assert list.clearDone() == 0
+}

@@ -1,0 +1,6 @@
+[Score(player=ada, points=12), Score(player=bob, points=7), Score(player=zoe, points=20)]
+ada 12
+bob 7
+zoe 20
+
+Same list: true

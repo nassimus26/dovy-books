@@ -1,0 +1,11 @@
+error: invalid number literal
+ --> src/main.dovy:2:9
+  |
+2 |     let 2cats = 2
+  |         ^^^^^
+error: expected a pattern
+ --> src/main.dovy:2:9
+  |
+2 |     let 2cats = 2
+  |         ^
+error: could not compile `values`: 2 errors

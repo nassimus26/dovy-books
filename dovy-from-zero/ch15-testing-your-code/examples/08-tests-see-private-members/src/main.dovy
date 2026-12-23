@@ -1,0 +1,22 @@
+class Counter {
+    var count = 0
+
+    fun step(): Int = 1
+
+    pub fun tick() {
+        count += step()
+    }
+}
+
+test "a test sees private members" {
+    let c = Counter()
+    c.tick()
+    assert c.count == 1
+    assert c.step() == 1
+    c.count = 41
+    c.tick()
+    assert c.count == 42
+}
+
+fun main() {
+}

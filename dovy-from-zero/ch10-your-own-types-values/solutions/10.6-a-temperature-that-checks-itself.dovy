@@ -1,0 +1,17 @@
+value Temperature(celsius: Int) {
+    init {
+        require(celsius >= -273, "nothing is colder than -273 degrees, not $celsius")
+    }
+
+    pub get fahrenheit: Int = celsius * 9 / 5 + 32
+}
+
+fun main() {
+    let warm = Temperature(25)
+    print("25 C is ${warm.fahrenheit} F")
+    let boiling = Temperature(100)
+    print("100 C is ${boiling.fahrenheit} F")
+    let impossible = Temperature(-300)
+    print("never printed")
+}
+// This program stops with a failure on purpose: see the expected output.

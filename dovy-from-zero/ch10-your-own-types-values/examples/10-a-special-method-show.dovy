@@ -1,0 +1,12 @@
+value Price(cents: Int) {
+    pub fun show(): String = "${cents / 100}.${cents % 100:02} EUR"
+
+    pub fun plus(other: Price): Price = Price(cents + other.cents)
+}
+
+fun main() {
+    let coffee = Price(250)
+    let cake = Price(305)
+    print(coffee)
+    print("Together: ${coffee.plus(cake)}")
+}

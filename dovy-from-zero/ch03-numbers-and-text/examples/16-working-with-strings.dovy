@@ -1,0 +1,12 @@
+fun main() {
+    let city = "  New York  "
+    let clean = city.trim()
+    print("[$clean]")
+    print(clean.upper())
+    print(clean.lower())
+    print(clean.contains("York"))
+    print(clean.startsWith("New"))
+    print(clean.endsWith("City"))
+    print(clean.replace("New", "Old"))
+    print("ha".repeat(3))
+}

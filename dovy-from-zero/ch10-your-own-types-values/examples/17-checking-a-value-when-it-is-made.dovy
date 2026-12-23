@@ -1,0 +1,15 @@
+value Percent(amount: Int) {
+    init {
+        require(amount >= 0 and amount <= 100, "a percent is between 0 and 100, not $amount")
+    }
+
+    pub fun of(total: Int): Int = total * amount / 100
+}
+
+fun main() {
+    let discount = Percent(20)
+    print("20% of 450 is ${discount.of(450)}")
+    let wrong = Percent(150)
+    print("never printed")
+}
+// This program stops with a failure on purpose: see the expected output.

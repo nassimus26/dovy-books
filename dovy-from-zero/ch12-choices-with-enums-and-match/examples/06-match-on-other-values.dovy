@@ -1,0 +1,21 @@
+fun describe(n: Int): String = match n {
+    0 -> "zero"
+    1..9 -> "a single digit"
+    10 | 20 | 30 -> "a round number"
+    _ -> "something bigger"
+}
+
+fun command(word: String): String = match word {
+    "start" | "go" -> "starting"
+    "stop" -> "stopping"
+    else -> "unknown command: $word"
+}
+
+fun main() {
+    print(describe(0))
+    print(describe(7))
+    print(describe(20))
+    print(describe(512))
+    print(command("go"))
+    print(command("jump"))
+}

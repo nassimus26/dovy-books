@@ -1,0 +1,40 @@
+value Book(id: Int, title: String)
+
+class Library {
+    var books: List<Book> = []
+    var onLoan: Map<Int, String> = [:]
+
+    pub fun addBook(book: Book) {
+        books.add(book)
+    }
+
+    pub fun lend(id: Int, reader: String): Result<Book, String> {
+        let book = books.find { it.id == id } ?? return Err("no book with id $id")
+        let who = onLoan[id]
+        if who != null {
+            return Err("'${book.title}' is already lent to $who")
+        }
+        onLoan[id] = reader
+        return Ok(book)
+    }
+
+    pub fun giveBack(id: Int) {
+        onLoan.remove(id)
+    }
+
+    pub fun available(): List<String> = books.filter { onLoan[it.id] == null }.map { it.title }
+}
+
+fun main() {
+    let library = Library()
+    library.addBook(Book(1, "The Hobbit"))
+    library.addBook(Book(2, "Emma"))
+    library.addBook(Book(3, "Matilda"))
+
+    print(library.lend(1, "Sam"))
+    print(library.lend(1, "Lea"))
+    print(library.lend(9, "Lea"))
+    print("On the shelf: ${library.available()}")
+    library.giveBack(1)
+    print("On the shelf: ${library.available()}")
+}

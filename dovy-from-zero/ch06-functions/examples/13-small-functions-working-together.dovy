@@ -1,0 +1,6 @@
+fun factorial(n: Int): Int = if n <= 1 then 1 else n * factorial(n - 1)
+
+fun main() {
+    print(factorial(5))
+    print(factorial(10))
+}

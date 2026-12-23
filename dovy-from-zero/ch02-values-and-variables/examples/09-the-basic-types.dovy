@@ -1,0 +1,10 @@
+fun main() {
+    let age: Int = 36
+    let height: Float = 1.68
+    let city: String = "Paris"
+    let likesTea: Bool = true
+    print(age)
+    print(height)
+    print(city)
+    print(likesTea)
+}

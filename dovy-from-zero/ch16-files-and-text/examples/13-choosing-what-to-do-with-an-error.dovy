@@ -1,0 +1,17 @@
+import fs
+import fs.{IoError, IoErrorKind}
+
+fun readSettings(path: String): Result<String, IoError> {
+    return match fs.readText(path) {
+        Ok(text) -> Ok(text)
+        Err(e) if e.kind == IoErrorKind.NotFound -> Ok("theme=light")
+        Err(e) -> Err(e)
+    }
+}
+
+fun main(): Result<Unit> {
+    fs.writeText("settings.txt", "theme=dark")?
+    print(readSettings("settings.txt")?)
+    print(readSettings("no-settings.txt")?)
+    return Ok(())
+}

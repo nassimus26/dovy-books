@@ -1,0 +1,3 @@
+$ dovy run
+Pancakes for 4
+To buy: [flour, milk, eggs, butter]

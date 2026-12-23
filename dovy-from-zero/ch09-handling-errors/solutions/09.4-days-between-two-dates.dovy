@@ -1,0 +1,31 @@
+fun parsePart(text: String, what: String, max: Int): Result<Int, String> {
+    let n = text.toInt() ?? return Err("$what '$text' is not a number")
+    if n < 0 or n > max {
+        return Err("$what $n is not between 0 and $max")
+    }
+    return Ok(n)
+}
+
+fun parseDate(text: String): Result<Int, String> {
+    let parts = text.split("/")
+    if parts.count != 2 {
+        return Err("'$text' is not written DD/MM")
+    }
+    let day = parsePart(parts[0], "day", 31)?
+    let month = parsePart(parts[1], "month", 12)?
+    return Ok((month - 1) * 31 + day)
+}
+
+fun daysBetween(a: String, b: String): Result<Int, String> {
+    let from = parseDate(a)?
+    let to = parseDate(b)?
+    return Ok(to - from)
+}
+
+fun main() {
+    print(parseDate("14/07"))
+    print(daysBetween("01/01", "14/07"))
+    print(daysBetween("01/01", "14-07"))
+    print(daysBetween("01/13", "14/07"))
+    print(daysBetween("xx/01", "14/07"))
+}

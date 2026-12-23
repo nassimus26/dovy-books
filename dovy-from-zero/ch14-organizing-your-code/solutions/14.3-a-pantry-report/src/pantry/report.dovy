@@ -1,0 +1,9 @@
+// Turning the contents of the pantry into lines of text.
+
+internal fun reportLines(items: Map<String, Int>): List<String> {
+    var lines: List<String> = []
+    for (name, grams) in items {
+        lines.add("$name: $grams g")
+    }
+    return lines
+}

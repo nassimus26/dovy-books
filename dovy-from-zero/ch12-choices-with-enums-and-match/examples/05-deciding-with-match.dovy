@@ -1,0 +1,19 @@
+enum Coin {
+    Cent
+    Euro
+}
+
+fun main() {
+    let coins = [Coin.Euro, Coin.Cent, Coin.Euro]
+    var cents = 0
+    for coin in coins {
+        cents += match coin {
+            Cent -> 1
+            Euro -> {
+                print("a euro!")
+                100
+            }
+        }
+    }
+    print("Total: $cents cents")
+}

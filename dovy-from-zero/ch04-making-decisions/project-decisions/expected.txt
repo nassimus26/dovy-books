@@ -1,0 +1,8 @@
+Welcome to the Dovy quiz!
+What is the capital of France? paris
+Correct!
+How many legs does a spider have? 6
+Close, but that is an insect. A spider has 8.
+Is a tomato a fruit? (yes/no) Y
+Correct! Botanically, it is a fruit.
+You scored 2 out of 3. Well done.

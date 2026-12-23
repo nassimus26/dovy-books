@@ -1,0 +1,31 @@
+value Song(title: String, seconds: Int)
+
+class Playlist(pub let name: String) {
+    var songs: List<Song> = []
+
+    pub fun add(song: Song) {
+        songs.add(song)
+    }
+
+    pub fun remove(title: String) {
+        songs = songs.filter { it.title != title }
+    }
+
+    pub get totalSeconds: Int = songs.sumOf { it.seconds }
+
+    pub fun describe(): String {
+        let minutes = totalSeconds / 60
+        let seconds = totalSeconds % 60
+        return "$name: ${songs.count} songs, ${minutes}m ${seconds}s"
+    }
+}
+
+fun main() {
+    let party = Playlist("Party")
+    party.add(Song("Happy", 233))
+    party.add(Song("Dancing Queen", 231))
+    party.add(Song("Yesterday", 125))
+    print(party.describe())
+    party.remove("Yesterday")
+    print(party.describe())
+}

@@ -1,0 +1,10 @@
+import units.{cupsToMl}
+import measures
+
+fun main() {
+    let r = Recipe("Pancakes", 4)
+    print(describe(r))
+    print("Milk: ${cupsToMl(1.5)} ml")
+    print("Oven: ${measures.celsiusToFahrenheit(180.0)} F")
+    print("Total time: ${measures.minutes(1, 15)} minutes")
+}

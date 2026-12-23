@@ -1,0 +1,4 @@
+42
+19.99
+Ada Lovelace
+true

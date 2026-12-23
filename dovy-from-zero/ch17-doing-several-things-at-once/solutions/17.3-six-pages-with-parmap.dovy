@@ -1,0 +1,11 @@
+fun download(page: String): Int {
+    sleep(100ms)
+    return page.byteCount
+}
+
+fun main() {
+    let pages = ["home", "about", "contact", "blog", "shop", "faq"]
+    let sizes = pages.parMap { download(it) }
+    print(sizes)
+    print("total: ${sizes.sum()}")
+}

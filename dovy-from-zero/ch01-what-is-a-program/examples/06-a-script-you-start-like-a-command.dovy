@@ -1,0 +1,2 @@
+#!/usr/bin/env dovy
+print("Hello from a script")

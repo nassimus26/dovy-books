@@ -1,0 +1,20 @@
+enum Payment {
+    Card(lastDigits: String)
+    Cash(given: Int)
+    Unpaid
+}
+
+fun receipt(p: Payment, price: Int): String = match p {
+    Card(digits) -> "Paid $price by card ending in $digits"
+    Cash(given) if given >= price -> "Paid in cash, change: ${given - price}"
+    Cash(given) -> "Not enough cash: ${price - given} missing"
+    Unpaid -> "Waiting for payment of $price"
+}
+
+fun main() {
+    let price = 35
+    let payments = [Payment.Card("4242"), Payment.Cash(50), Payment.Cash(20), Payment.Unpaid]
+    for p in payments {
+        print(receipt(p, price))
+    }
+}

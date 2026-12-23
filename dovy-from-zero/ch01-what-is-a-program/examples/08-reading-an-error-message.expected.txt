@@ -1,0 +1,6 @@
+error: expected `)`
+ --> src/main.dovy:2:18
+  |
+2 |     print("Hello"
+  |                  ^
+error: could not compile `hello`: 1 error

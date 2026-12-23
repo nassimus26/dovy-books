@@ -1,0 +1,26 @@
+fun main() {
+    // Facts that do not change.
+    let firstName = "Sam"
+    let lastName = "Okafor"
+    let memberSince: Int = 2019
+    let isCaptain = true
+
+    // Facts that change during the season.
+    var matchesPlayed = 0
+    var goals = 0
+
+    print("Member: " + firstName + " " + lastName)
+    print(memberSince)
+    print(isCaptain)
+
+    // First match: two goals.
+    matchesPlayed = matchesPlayed + 1
+    goals = goals + 2
+
+    // Second match: one goal.
+    matchesPlayed = matchesPlayed + 1
+    goals = goals + 1
+
+    print(matchesPlayed)
+    print(goals)
+}

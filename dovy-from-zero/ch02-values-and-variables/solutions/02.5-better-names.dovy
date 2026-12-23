@@ -1,0 +1,10 @@
+fun main() {
+    let studentCount = 28
+    let totalPrice = 42.5
+    let isShopOpen = true
+    let customerName = "Grace Hopper"
+    print(studentCount)
+    print(totalPrice)
+    print(isShopOpen)
+    print(customerName)
+}

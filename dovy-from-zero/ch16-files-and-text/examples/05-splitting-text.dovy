@@ -1,0 +1,10 @@
+fun main() {
+    let line = "Ada Lovelace , 1815 , London"
+    let parts = line.split(",")
+    print(parts)
+    let clean = parts.map { it.trim() }
+    print(clean)
+    print(clean.join(" | "))
+    let words = "the quick  brown fox".split(" ").filter { not it.isEmpty }
+    print("${words.count} words: $words")
+}

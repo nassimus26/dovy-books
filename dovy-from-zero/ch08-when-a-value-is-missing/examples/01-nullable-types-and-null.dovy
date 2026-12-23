@@ -1,0 +1,10 @@
+fun main() {
+    let nickname: String? = null
+    let middleName: String? = "Ann"
+    print(nickname)
+    print(middleName)
+    let parsed = "42".toInt()
+    let failed = "forty".toInt()
+    print(parsed)
+    print(failed)
+}

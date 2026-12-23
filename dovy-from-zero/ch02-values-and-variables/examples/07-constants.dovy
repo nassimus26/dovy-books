@@ -1,0 +1,9 @@
+const DAYS_PER_WEEK = 7
+const CLUB = "Riverside FC"
+const MAX_PLAYERS = 11
+
+fun main() {
+    print(DAYS_PER_WEEK * 4)
+    print(CLUB)
+    print(MAX_PLAYERS)
+}

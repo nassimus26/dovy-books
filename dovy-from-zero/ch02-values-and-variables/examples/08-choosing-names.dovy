@@ -1,0 +1,4 @@
+fun main() {
+    let 2cats = 2
+}
+// This program does not compile on purpose: see the expected message.

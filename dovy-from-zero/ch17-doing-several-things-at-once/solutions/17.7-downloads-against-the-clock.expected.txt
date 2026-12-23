@@ -1,0 +1,5 @@
+50 ms: the 50 ms download
+100 ms: the 100 ms download
+150 ms: too slow, given up
+200 ms: too slow, given up
+250 ms: too slow, given up

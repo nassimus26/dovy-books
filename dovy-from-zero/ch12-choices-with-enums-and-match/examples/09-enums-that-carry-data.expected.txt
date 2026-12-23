@@ -1,0 +1,4 @@
+Paid 35 by card ending in 4242
+Paid in cash, change: 15
+Not enough cash: 15 missing
+Waiting for payment of 35

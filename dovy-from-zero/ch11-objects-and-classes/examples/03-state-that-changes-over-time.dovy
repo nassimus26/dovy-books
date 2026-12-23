@@ -1,0 +1,25 @@
+class Lamp(pub let room: String) {
+    var on = false
+    var switches = 0
+
+    pub fun toggle() {
+        on = not on
+        switches += 1
+    }
+
+    pub fun describe(): String {
+        let state = if on then "on" else "off"
+        return "The $room lamp is $state (switches: $switches)"
+    }
+}
+
+fun main() {
+    let lamp = Lamp("kitchen")
+    print(lamp.describe())
+    lamp.toggle()
+    print(lamp.describe())
+    lamp.toggle()
+    lamp.toggle()
+    print(lamp.describe())
+    print(lamp.room)
+}

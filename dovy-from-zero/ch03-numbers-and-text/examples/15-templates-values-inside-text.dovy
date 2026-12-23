@@ -1,0 +1,7 @@
+fun main() {
+    let total = 10.0 / 3.0
+    print("Raw: $total")
+    print("Two decimals: ${total:.2}")
+    print("Big number: ${1234567:,}")
+    print("Padded: ${7:03}")
+}

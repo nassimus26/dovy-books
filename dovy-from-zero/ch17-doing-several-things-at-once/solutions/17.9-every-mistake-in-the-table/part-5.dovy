@@ -1,0 +1,17 @@
+enum Light {
+    Red
+    Amber
+    Green
+}
+
+fun advice(light: Light): String {
+    return match light {
+        Red -> "stop"
+        Green -> "go"
+    }
+}
+
+fun main() {
+    print(advice(Light.Amber))
+}
+// This program does not compile on purpose: see the expected message.

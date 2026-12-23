@@ -1,0 +1,10 @@
+fun download(name: String): String {
+    sleep(200ms)
+    return "$name downloaded"
+}
+
+fun main() {
+    print(download("photos"))
+    print(download("music"))
+    print(download("videos"))
+}

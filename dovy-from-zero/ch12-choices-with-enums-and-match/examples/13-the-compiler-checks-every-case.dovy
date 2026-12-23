@@ -1,0 +1,9 @@
+fun size(n: Int): String = match n {
+    _ -> "any"
+    0 -> "zero"
+}
+
+fun main() {
+    print(size(0))
+}
+// This program does not compile on purpose: see the expected message.

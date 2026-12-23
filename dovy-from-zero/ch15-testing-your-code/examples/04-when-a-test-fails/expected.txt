@@ -1,0 +1,7 @@
+
+FAIL test "average of nothing" (src/main.dovy, 0 ms)
+  failure: division by zero
+    at average                    src/main.dovy:1
+    at test "average of nothing"  src/main.dovy:4
+
+test result: FAILED. 0 passed, 1 failed; 0.25 s

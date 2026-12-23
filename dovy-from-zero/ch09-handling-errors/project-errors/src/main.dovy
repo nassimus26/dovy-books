@@ -1,0 +1,43 @@
+import term
+
+fun readNumber(text: String): Result<Float, String> {
+    let n = text.replace(",", ".").toFloat() ?? return Err("'$text' is not a number")
+    return Ok(n)
+}
+
+fun calculate(line: String): Result<Float, String> {
+    let parts = line.split(" ").filter { it != "" }
+    if parts.count != 3 {
+        return Err("write a number, an operator and a number, with spaces between them")
+    }
+    let a = readNumber(parts[0])?
+    let b = readNumber(parts[2])?
+    return match parts[1] {
+        "+" -> Ok(a + b)
+        "-" -> Ok(a - b)
+        "*" -> Ok(a * b)
+        "/" -> if b == 0.0 { Err("cannot divide by zero") } else { Ok(a / b) }
+        else -> Err("'${parts[1]}' is not one of + - * /")
+    }
+}
+
+fun main() {
+    print("Type a calculation, such as 12 * 3. An empty line ends.")
+    var answered = 0
+    var mistakes = 0
+    while true {
+        let line = term.prompt(">") ?? break
+        if line.trim() == "" then break
+        match calculate(line) {
+            Ok(result) -> {
+                print("  = $result")
+                answered += 1
+            }
+            Err(message) -> {
+                print("  Error: $message.")
+                mistakes += 1
+            }
+        }
+    }
+    print("$answered answered, $mistakes refused.")
+}

@@ -1,0 +1,78 @@
+import http.{Server, Router, Request, Response, HttpError}
+
+@Derive(Json)
+value Note(id: Int, text: String)
+
+@Derive(Json)
+value NewNote(text: String)
+
+shared class NoteStore {
+    var notes: List<Note> = []
+    var lastId = 0
+
+    pub fun all(): List<Note> = notes
+
+    pub fun find(id: Int): Note? = notes.find { it.id == id }
+
+    pub fun add(text: String): Note {
+        lastId += 1
+        let note = Note(lastId, text)
+        notes.add(note)
+        return note
+    }
+
+    pub fun remove(id: Int): Bool {
+        let before = notes.count
+        notes = notes.filter { it.id != id }
+        return notes.count < before
+    }
+}
+
+fun idOf(req: Request): Int? = req.param("id")?.toInt()
+
+fun makeRouter(store: NoteStore): Router = Router()
+    .get("/notes") { req -> Response.json(store.all()) }
+    .get("/notes/count") { req -> Response.text("${store.all().count}\n") }
+    .get("/notes/{id}") { req ->
+        let id = idOf(req) ?? return Response.badRequest("the id must be a number\n")
+        let note = store.find(id) ?? return Response.notFound("no note $id\n")
+        Response.json(note)
+    }
+    .post("/notes") { req ->
+        match req.json<NewNote>() {
+            Ok(n) if n.text.trim().isEmpty -> Response.badRequest("a note needs some text\n")
+            Ok(n) -> Response.json(store.add(n.text.trim()), 201)
+            Err(e) -> Response.badRequest("invalid note: ${e.message}\n")
+        }
+    }
+    .delete("/notes/{id}") { req ->
+        let id = idOf(req) ?? return Response.badRequest("the id must be a number\n")
+        if store.remove(id) then Response.empty() else Response.notFound("no note $id\n")
+    }
+
+fun main(): Result<Unit, HttpError> {
+    let store = NoteStore()
+    store.add("Welcome to the notes service")
+    print("listening on http://localhost:8080")
+    Server(port = 8080).serveUntilShutdown(makeRouter(store))?
+    print("stopped")
+    return Ok(())
+}
+
+test "a new note can be read back" {
+    let router = makeRouter(NoteStore())
+    let created = router.handle(Request("POST", "/notes", body = "{\"text\": \"buy milk\"}".bytes()))
+    assert created.status == 201
+    assert created.bodyText()? == "{\"id\":1,\"text\":\"buy milk\"}"
+    let read = router.handle(Request("GET", "/notes/1"))
+    assert read.status == 200
+    assert read.bodyText()? == "{\"id\":1,\"text\":\"buy milk\"}"
+}
+
+test "bad requests are refused" {
+    let router = makeRouter(NoteStore())
+    assert router.handle(Request("GET", "/notes/abc")).status == 400
+    assert router.handle(Request("GET", "/notes/7")).status == 404
+    assert router.handle(Request("POST", "/notes", body = "{\"text\": \"  \"}".bytes())).status == 400
+    assert router.handle(Request("POST", "/notes", body = "nonsense".bytes())).status == 400
+}

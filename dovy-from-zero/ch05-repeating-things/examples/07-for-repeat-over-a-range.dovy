@@ -1,0 +1,9 @@
+fun main() {
+    var evens = 0
+    for n in 1..20 {
+        if n % 2 == 0 {
+            evens += 1
+        }
+    }
+    print("There are $evens even numbers from 1 to 20.")
+}

@@ -1,0 +1,7 @@
+fun main() {
+    let ages = ["Ada": 36]
+    let a = ages["Ada"]
+    let b = ages["Bob"]
+    print(a)
+    print(b)
+}

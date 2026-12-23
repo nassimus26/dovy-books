@@ -1,0 +1,13 @@
+// What can go wrong when changing the list.
+
+internal enum TodoError : Error {
+    EmptyTitle
+    NoTask(id: Int)
+    BadCommand(text: String)
+
+    pub get message: String = match self {
+        EmptyTitle -> "a task needs a title"
+        NoTask(id) -> "there is no task number $id"
+        BadCommand(text) -> text
+    }
+}

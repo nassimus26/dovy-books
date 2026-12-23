@@ -1,0 +1,25 @@
+value Price(cents: Int) {
+    pub fun show(): String = "${cents / 100}.${cents % 100:02}"
+
+    pub fun times(n: Int): Price = Price(cents * n)
+}
+
+value Line(name: String, unit: Price, quantity: Int = 1, discountPercent: Int = 0) {
+    pub get total: Price = Price(unit.times(quantity).cents * (100 - discountPercent) / 100)
+
+    pub fun show(): String = "${name.padEnd(12)} ${quantity} x ${unit} = ${total}"
+}
+
+fun receiptTotal(lines: List<Line>): Price = Price(lines.sumOf { it.total.cents })
+
+fun main() {
+    let lines = [
+        Line("Bread", Price(220)),
+        Line("Apples", Price(45), 6),
+        Line("Cheese", Price(675), discountPercent = 10),
+    ]
+    for line in lines {
+        print(line)
+    }
+    print("Total: ${receiptTotal(lines)} EUR")
+}

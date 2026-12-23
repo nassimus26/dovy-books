@@ -1,0 +1,8 @@
+error: `first` may be null (its type is `String?`)
+ --> src/main.dovy:4:17
+  |
+4 |     print(first.upper())
+  |                 ^^^^^
+  |
+help: check it first (`if x != null`), or use `?.` or `??`
+error: could not compile `hello`: 1 error

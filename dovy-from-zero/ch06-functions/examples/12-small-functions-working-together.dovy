@@ -1,0 +1,20 @@
+fun toFahrenheit(celsius: Float): Float = celsius * 9.0 / 5.0 + 32.0
+
+fun feeling(celsius: Float): String = match {
+    celsius < 0.0 -> "freezing"
+    celsius < 15.0 -> "cold"
+    celsius < 25.0 -> "pleasant"
+    else -> "hot"
+}
+
+fun reportLine(day: String, celsius: Float): String {
+    let f = toFahrenheit(celsius)
+    return "$day: ${celsius:.1} C / ${f:.1} F, ${feeling(celsius)}"
+}
+
+fun main() {
+    print(reportLine("Monday", -2.0))
+    print(reportLine("Tuesday", 12.5))
+    print(reportLine("Wednesday", 21.0))
+    print(reportLine("Thursday", 30.0))
+}

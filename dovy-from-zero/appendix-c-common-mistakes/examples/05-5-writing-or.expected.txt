@@ -1,0 +1,21 @@
+error: there is no `!` operator; write `not`
+ --> src/main.dovy:3:8
+  |
+3 |     if !warm {
+  |        ^
+error: expected an expression
+ --> src/main.dovy:3:8
+  |
+3 |     if !warm {
+  |        ^
+error: expected `{` and the body
+ --> src/main.dovy:3:9
+  |
+3 |     if !warm {
+  |         ^
+error: expected the end of the line; write one statement per line
+ --> src/main.dovy:3:9
+  |
+3 |     if !warm {
+  |         ^
+error: could not compile `hello`: 4 errors

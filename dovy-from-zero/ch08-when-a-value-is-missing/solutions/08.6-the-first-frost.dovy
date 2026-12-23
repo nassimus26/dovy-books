@@ -1,0 +1,15 @@
+fun main() {
+    let temps = [12, -3, 7, -8, 4]
+    var firstNegative: Int? = null
+    for t in temps {
+        if t < 0 {
+            firstNegative ??= t
+        }
+    }
+    let found = firstNegative
+    if found != null {
+        print("First negative temperature: $found")
+    } else {
+        print("No negative temperature.")
+    }
+}

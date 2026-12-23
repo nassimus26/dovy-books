@@ -1,0 +1,9 @@
+fun main() {
+    let typed = "42"
+    let n = typed.toInt() ?? 0
+    print(n + 1)
+    let wrong = "hello".toInt() ?? 0
+    print(wrong)
+    let price = "3.5".toFloat() ?? 0.0
+    print(price * 2.0)
+}

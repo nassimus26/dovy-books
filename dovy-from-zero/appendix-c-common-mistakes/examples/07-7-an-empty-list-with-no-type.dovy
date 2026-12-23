@@ -1,0 +1,6 @@
+fun main() {
+    var names = []
+    names.add("Ada")
+    print(names)
+}
+// This program does not compile on purpose: see the expected message.

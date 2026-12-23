@@ -1,0 +1,10 @@
+fun average(numbers: List<Int>): Int = numbers.sum() / numbers.count
+
+test "average of a few numbers" {
+    assert average([2, 4]) == 3
+    assert average([1, 2]) == 2
+}
+
+fun main() {
+}
+// A test of this program fails on purpose: see the expected output.

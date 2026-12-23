@@ -1,0 +1,15 @@
+fun greet(name: String) {
+    print("Hello, $name!")
+}
+
+fun printBox(width: Int, height: Int) {
+    for row in 1..height {
+        print("#".repeat(width))
+    }
+}
+
+fun main() {
+    greet("Ada")
+    greet("Linus")
+    printBox(6, 2)
+}

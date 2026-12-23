@@ -1,0 +1,6 @@
+fun main() {
+    // Greet the reader first.
+    print("Welcome!")
+    print("Comments are not printed.") // A note at the end of a line.
+    // print("This line is switched off.")
+}

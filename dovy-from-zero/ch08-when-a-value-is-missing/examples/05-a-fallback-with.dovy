@@ -1,0 +1,5 @@
+fun main() {
+    let count = 5
+    print(count ?? 0)
+}
+// This program does not compile on purpose: see the expected message.

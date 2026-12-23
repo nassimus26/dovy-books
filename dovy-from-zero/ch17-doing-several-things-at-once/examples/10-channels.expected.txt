@@ -1,0 +1,9 @@
+waiter: order for soup
+waiter: order for pasta
+waiter: order for salad
+waiter: order for pie
+cook: soup is ready
+cook: pasta is ready
+cook: salad is ready
+cook: pie is ready
+kitchen closed

@@ -1,0 +1,6 @@
+Bread        1 x 2.20 = 2.20
+Apples       6 x 0.45 = 2.70
+Cheese       1 x 6.75 = 6.75
+Total: 11.65 EUR
+Changed: Apples       4 x 0.45 = 1.80
+The receipt still says: Apples       6 x 0.45 = 2.70

@@ -1,0 +1,13 @@
+fun parsePercent(text: String): Result<Int, String> {
+    let n = text.trim().toInt() ?? return Err("'$text' is not a whole number")
+    if n < 0 or n > 100 {
+        return Err("$n is not between 0 and 100")
+    }
+    return Ok(n)
+}
+
+fun main() {
+    print(parsePercent("42"))
+    print(parsePercent("x"))
+    print(parsePercent("250"))
+}

@@ -1,0 +1,10 @@
+fun parseAge(text: String): Result<Int, String> {
+    let n = text.trim().toInt() ?? return Err("'$text' is not a whole number")
+    return Ok(n)
+}
+
+fun main() {
+    parseAge("abc")
+    print("done")
+}
+// This program does not compile on purpose: see the expected message.

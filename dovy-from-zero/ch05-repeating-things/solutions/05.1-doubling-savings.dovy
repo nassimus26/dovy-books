@@ -1,0 +1,9 @@
+fun main() {
+    var balance = 1000.0
+    var years = 0
+    while balance < 2000.0 {
+        balance *= 1.05
+        years += 1
+    }
+    print("After $years years the balance is ${balance:.2}")
+}

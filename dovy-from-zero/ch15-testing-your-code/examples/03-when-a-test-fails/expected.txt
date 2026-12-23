@@ -1,0 +1,8 @@
+
+FAIL test "average of a few numbers" (src/main.dovy, 0 ms)
+  assertion failed: average([1, 2]) == 2
+    left:  1
+    right: 2
+    at test "average of a few numbers"  src/main.dovy:5
+
+test result: FAILED. 0 passed, 1 failed; 0.22 s

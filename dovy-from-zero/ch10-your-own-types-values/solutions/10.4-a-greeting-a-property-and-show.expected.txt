@@ -1,0 +1,4 @@
+Hello, I am Tom the cat
+Is Tom young? false
+Is Nemo young? true
+Tom (cat, 3 years)

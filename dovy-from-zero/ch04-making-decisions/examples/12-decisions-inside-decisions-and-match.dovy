@@ -1,0 +1,10 @@
+fun main() {
+    let windSpeed = 55
+    let warning = match {
+        windSpeed >= 90 -> "Storm: stay inside"
+        windSpeed >= 50 -> "Strong wind: be careful"
+        windSpeed >= 20 -> "Breezy"
+        else -> "Calm"
+    }
+    print(warning)
+}

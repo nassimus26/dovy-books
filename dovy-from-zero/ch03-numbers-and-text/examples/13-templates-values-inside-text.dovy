@@ -1,0 +1,6 @@
+fun main() {
+    print("She said \"hello\" and left.")
+    print("First line\nSecond line")
+    print("Name:\tAda")
+    print("A backslash: \\")
+}

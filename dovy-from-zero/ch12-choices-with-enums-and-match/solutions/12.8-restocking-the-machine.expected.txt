@@ -1,0 +1,8 @@
+credit: 100
+no such product: cola
+cola now costs 90
+here is your cola, credit left: 10
+water now costs 100
+credit: 110
+here is your water, credit left: 10
+refunded 10

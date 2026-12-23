@@ -1,0 +1,13 @@
+enum Light {
+    Red
+    Amber
+    Green
+}
+
+fun main() {
+    let now = Light.Red
+    print(now)
+    print(now == Light.Green)
+    let later: Light = Green
+    print(later)
+}

@@ -1,0 +1,12 @@
+fun describe(score: Int?): String {
+    if score != null {
+        return if score >= 10 then "passed" else "failed"
+    }
+    return "no score yet"
+}
+
+fun main() {
+    print(describe(null))
+    print(describe(7))
+    print(describe(15))
+}

@@ -1,0 +1,11 @@
+value Money(cents: Int) : Add {
+    fun add(other: Money): Money = Money(cents + other.cents)
+
+    pub fun show(): String = "${cents / 100}.${cents % 100:02} EUR"
+}
+
+fun main() {
+    let lunch = Money(1250)
+    let tip = Money(175)
+    print(lunch + tip)
+}

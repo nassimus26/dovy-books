@@ -1,0 +1,9 @@
+fun main() {
+    let hour = 20
+    let greeting: String
+    if hour < 12 {
+        greeting = "Good morning"
+    }
+    print(greeting)
+}
+// This program does not compile on purpose: see the expected message.

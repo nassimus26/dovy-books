@@ -1,0 +1,11 @@
+fun main() {
+    var tasks = ["shop", "cook"]
+    tasks.add("clean")
+    tasks.insert(0, "wake up")
+    print(tasks)
+    tasks[2] = "cook dinner"
+    let done = tasks.removeAt(0)
+    print("Done: $done")
+    print(tasks)
+    print("${tasks.count} left, empty: ${tasks.isEmpty}")
+}

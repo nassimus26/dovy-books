@@ -1,0 +1,6 @@
+fun main() {
+    let score = 0
+    score = 10
+    print(score)
+}
+// This program does not compile on purpose: see the expected message.

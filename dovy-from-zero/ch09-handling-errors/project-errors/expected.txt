@@ -1,0 +1,17 @@
+Type a calculation, such as 12 * 3. An empty line ends.
+> 12 * 3
+  = 36
+> 7,5 + 2.25
+  = 9.75
+> 10 / 0
+  Error: cannot divide by zero.
+> 10 x 2
+  Error: 'x' is not one of + - * /.
+> ten - 1
+  Error: 'ten' is not a number.
+> 12*3
+  Error: write a number, an operator and a number, with spaces between them.
+> 100 / 8
+  = 12.5
+>
+3 answered, 4 refused.

@@ -1,0 +1,6 @@
+fun main() {
+    let ages = ["Ada": 36]
+    let a = ages["Ada"]
+    print(a + 1)
+}
+// This program does not compile on purpose: see the expected message.

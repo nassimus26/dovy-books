@@ -1,0 +1,4 @@
+Monday: -2.0 C / 28.4 F, freezing
+Tuesday: 12.5 C / 54.5 F, cold
+Wednesday: 21.0 C / 69.8 F, pleasant
+Thursday: 30.0 C / 86.0 F, hot

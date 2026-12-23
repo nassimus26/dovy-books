@@ -1,0 +1,15 @@
+class BankAccount(pub let owner: String) {
+    pub(read) var balance = 0
+
+    pub fun deposit(amount: Int) {
+        balance += amount
+    }
+}
+
+fun main() {
+    let account = BankAccount("Ada")
+    account.deposit(10)
+    print(account.balance)
+    account.balance = 1000000
+}
+// This program does not compile on purpose: see the expected message.

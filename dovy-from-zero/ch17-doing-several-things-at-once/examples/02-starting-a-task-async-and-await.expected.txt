@@ -1,0 +1,4 @@
+photos downloaded
+music downloaded
+videos downloaded
+faster than 400 ms: true

@@ -1,0 +1,4 @@
+[set to 20, up to 21, up to 22]
+failure: a thermostat goes from 5 to 30, not 90
+  at Thermostat  src/main.dovy:6
+  at main        src/main.dovy:26

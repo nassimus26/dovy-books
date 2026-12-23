@@ -1,0 +1,26 @@
+fun initials(name: String): String {
+    var result = ""
+    for word in name.split(" ") {
+        if not word.isEmpty {
+            result += word.take(1).upper()
+        }
+    }
+    return result
+}
+
+test "initials, case by case" {
+    let cases = [
+        ("ada lovelace", "AL"),
+        ("Grace Murray Hopper", "GMH"),
+        ("plato", "P"),
+        ("", ""),
+        ("  alan   turing ", "AT"),
+    ]
+    for (name, expected) in cases {
+        assert initials(name) == expected, "'$name' should give '$expected'"
+    }
+}
+
+fun main() {
+    print(initials("ada lovelace"))
+}

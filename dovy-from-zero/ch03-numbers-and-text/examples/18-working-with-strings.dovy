@@ -1,0 +1,6 @@
+fun main() {
+    let line = "red,green,blue"
+    let colours = line.split(",")
+    print(colours)
+    print(colours.count)
+}

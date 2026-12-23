@@ -1,0 +1,5 @@
+Ok(570)
+Ok(105)
+Err('11h15' is not written HH:MM)
+Err(minutes 75 is not between 0 and 59)
+Err(hours 'ab' is not a number)

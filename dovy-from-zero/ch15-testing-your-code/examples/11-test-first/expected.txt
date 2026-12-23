@@ -1,0 +1,14 @@
+
+FAIL test "eight characters with a digit are medium" (src/main.dovy, 0 ms)
+  assertion failed: strength("sunshine7") == Strength.Medium
+    left:  Weak
+    right: Medium
+    at test "eight characters with a digit are medium"  src/main.dovy:15
+
+FAIL test "long passwords with a digit and a capital are strong" (src/main.dovy, 0 ms)
+  assertion failed: strength("CorrectHorse42") == Strength.Strong
+    left:  Weak
+    right: Strong
+    at test "long passwords with a digit and a capital are strong"  src/main.dovy:20
+
+test result: FAILED. 1 passed, 2 failed; 0.23 s

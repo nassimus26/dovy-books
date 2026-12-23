@@ -1,0 +1,9 @@
+$ dovy run
+12.50 -> Ok(1250)
+3.05 -> Ok(305)
+7 -> Err('7' is not a price like 12.50)
+a.b -> Err('a.b' is not a price like 12.50)
+
+$ dovy test
+
+test result: ok. 1 passed, 0 failed; 0.20 s

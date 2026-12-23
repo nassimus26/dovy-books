@@ -1,0 +1,6 @@
+fun main() {
+    let words = ["fig", "kiwi"]
+    let first: String? = words.first
+    print(first.upper())
+}
+// This program does not compile on purpose: see the expected message.

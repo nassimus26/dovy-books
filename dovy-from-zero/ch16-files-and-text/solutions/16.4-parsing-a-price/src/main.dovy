@@ -1,0 +1,22 @@
+fun parsePrice(text: String): Result<Int, String> {
+    let parts = text.split(".")
+    if parts.count != 2 or parts[1].charCount() != 2 {
+        return Err("'$text' is not a price like 12.50")
+    }
+    let euros = parts[0].toInt() ?? return Err("'$text' is not a price like 12.50")
+    let cents = parts[1].toInt() ?? return Err("'$text' is not a price like 12.50")
+    return Ok(euros * 100 + cents)
+}
+
+test "prices" {
+    assert parsePrice("12.50") == Ok(1250)
+    assert parsePrice("3.05") == Ok(305)
+    assert parsePrice("7") == Err("'7' is not a price like 12.50")
+    assert parsePrice("a.b") == Err("'a.b' is not a price like 12.50")
+}
+
+fun main() {
+    for text in ["12.50", "3.05", "7", "a.b"] {
+        print("$text -> ${parsePrice(text)}")
+    }
+}

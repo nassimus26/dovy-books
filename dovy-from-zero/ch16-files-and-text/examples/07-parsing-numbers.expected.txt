@@ -1,0 +1,3 @@
+Ok(Score(player=ada, points=12))
+Err(BadLine(number=2, text=bob seven))
+Err(BadLine(number=3, text=just-a-name))

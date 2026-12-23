@@ -1,0 +1,5 @@
+fun main() {
+    let guests = 0
+    print(100 / guests)
+}
+// This program stops with a failure on purpose: see the expected output.

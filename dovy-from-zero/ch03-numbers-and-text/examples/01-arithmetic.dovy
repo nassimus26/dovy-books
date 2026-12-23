@@ -1,0 +1,10 @@
+fun main() {
+    let apples = 12
+    let friends = 5
+    print(apples + friends)
+    print(apples * 3)
+    print(apples % friends)
+    print(2 ** 10)
+    let perFriend = apples / friends
+    print(perFriend)
+}

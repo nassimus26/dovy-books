@@ -1,0 +1,8 @@
+error: `match` does not handle every case: `Voucher(_)` is missing
+ --> src/main.dovy:8:53
+  |
+8 | fun receipt(p: Payment, price: Int): String = match p {
+  |                                                     ^
+  |
+help: add an arm for it, or end with `else -> ...`
+error: could not compile `hello`: 1 error

@@ -1,0 +1,31 @@
+import term
+
+fun readNumber(text: String): Float? {
+    let cleaned = text.trim().replace(",", ".")
+    return cleaned.toFloat()
+}
+
+fun main() {
+    print("Type numbers, one per line. An empty line ends.")
+    var total = 0.0
+    var count = 0
+    var rejected = 0
+    while true {
+        let line = term.prompt(">") ?? break
+        if line == "" then break
+        let value = readNumber(line)
+        if value == null {
+            print("  '$line' is not a number, skipped.")
+            rejected += 1
+            continue
+        }
+        total += value
+        count += 1
+    }
+    if count == 0 {
+        print("No numbers given.")
+        return
+    }
+    print("$count numbers, total ${total:.2}, average ${total / Float(count):.2}")
+    if rejected > 0 then print("Lines skipped: $rejected")
+}

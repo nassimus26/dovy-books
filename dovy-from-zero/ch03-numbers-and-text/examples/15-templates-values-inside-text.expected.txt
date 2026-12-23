@@ -1,0 +1,4 @@
+Raw: 3.3333333333333335
+Two decimals: 3.33
+Big number: 1,234,567
+Padded: 007

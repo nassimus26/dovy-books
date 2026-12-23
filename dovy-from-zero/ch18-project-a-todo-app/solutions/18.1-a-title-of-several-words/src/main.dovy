@@ -1,0 +1,40 @@
+const FILE: String = "tasks.json"
+
+const HELP: String = """
+    todo                 show every task
+    todo add TITLE       add a task
+    todo done NUMBER     mark a task as done
+    todo remove NUMBER   delete a task
+    todo help            show this help
+    """
+
+fun main(args: List<String>): Result<Unit> {
+    let command = parseCommand(args)?
+    let list = TodoList(load(FILE)?)
+    match command {
+        Add(title) -> {
+            let task = list.add(title)?
+            print("added: ${task.show()}")
+        }
+        Done(id) -> {
+            let task = list.complete(id)?
+            print("well done: ${task.show()}")
+        }
+        Remove(id) -> {
+            let task = list.remove(id)?
+            print("removed: ${task.title}")
+        }
+        ShowAll -> {
+            if list.tasks.isEmpty {
+                print("nothing to do")
+            }
+            for t in list.tasks {
+                print(t.show())
+            }
+            print("${list.pending} left to do")
+        }
+        Help -> print(HELP)
+    }
+    save(FILE, list.tasks)?
+    return Ok(())
+}

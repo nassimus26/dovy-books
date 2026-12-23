@@ -1,0 +1,4 @@
+1. Mars is a planet with 2 moons
+2. Lyon is a city of 520000 people
+3. Jupiter is a planet with 95 moons
+4. Oslo is a city of 710000 people

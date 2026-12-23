@@ -1,0 +1,9 @@
+fun main() {
+    let guests = ["Ada", "Grace", "Linus"]
+    let scores = [12, 7, 19, 3]
+    print(guests)
+    print(guests.count)
+    print(guests[0])
+    print(guests[2])
+    print(scores[1] + scores[3])
+}

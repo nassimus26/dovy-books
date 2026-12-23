@@ -1,0 +1,9 @@
+class Marker(pub var x: Int, pub var y: Int)
+
+fun main() {
+    let a = Marker(1, 1)
+    let b = a
+    let c = Marker(1, 1)
+    print(a === b)
+    print(a === c)
+}

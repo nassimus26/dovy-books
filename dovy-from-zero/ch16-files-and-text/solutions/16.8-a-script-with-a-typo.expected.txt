@@ -1,0 +1,2 @@
+Hello from a script
+greet.dovy:1: error: unknown name `prnt`: did you mean `print`?

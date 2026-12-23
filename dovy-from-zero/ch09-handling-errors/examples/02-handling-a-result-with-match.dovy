@@ -1,0 +1,16 @@
+fun parseAge(text: String): Result<Int, String> {
+    let n = text.trim().toInt() ?? return Err("'$text' is not a whole number")
+    if n < 0 or n > 150 {
+        return Err("$n is not a believable age")
+    }
+    return Ok(n)
+}
+
+fun main() {
+    for typed in ["36", "abc", "200"] {
+        match parseAge(typed) {
+            Ok(age) -> print("In ten years you will be ${age + 10}.")
+            Err(message) -> print("Sorry: $message.")
+        }
+    }
+}

@@ -1,0 +1,7 @@
+fun main() {
+    let word = "café"
+    print(word.charCount())
+    print(word.byteCount)
+    print(word.isEmpty)
+    print("".isEmpty)
+}

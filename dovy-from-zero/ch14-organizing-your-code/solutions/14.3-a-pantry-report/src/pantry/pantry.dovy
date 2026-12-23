@@ -1,0 +1,22 @@
+// What is in the kitchen cupboard.
+
+pub value Item(name: String, grams: Int)
+
+pub class Pantry {
+    var items: Map<String, Int> = [:]
+
+    pub fun store(item: Item) {
+        items[item.name] = (items[item.name] ?? 0) + item.grams
+    }
+
+    pub fun take(item: Item): Result<Int, String> {
+        let have = items[item.name] ?? 0
+        if have < item.grams {
+            return Err(shortage(item, have))
+        }
+        items[item.name] = have - item.grams
+        return Ok(have - item.grams)
+    }
+
+    pub fun report(): List<String> = reportLines(items)
+}

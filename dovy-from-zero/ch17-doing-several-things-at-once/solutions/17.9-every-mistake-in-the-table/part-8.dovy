@@ -1,0 +1,6 @@
+fun main() {
+    var big = 9223372036854775807
+    big += 1
+    print(big)
+}
+// This program stops with a failure on purpose: see the expected output.

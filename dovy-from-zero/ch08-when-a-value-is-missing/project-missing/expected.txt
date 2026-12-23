@@ -1,0 +1,9 @@
+Type numbers, one per line. An empty line ends.
+> 12.5
+> abc
+  'abc' is not a number, skipped.
+> 7,25
+> 20
+>
+3 numbers, total 39.75, average 13.25
+Lines skipped: 1

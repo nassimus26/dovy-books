@@ -1,0 +1,3 @@
+apples: 3
+pears: 0
+kiwis: 12

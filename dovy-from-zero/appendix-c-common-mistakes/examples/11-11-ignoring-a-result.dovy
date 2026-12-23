@@ -1,0 +1,6 @@
+import fs
+
+fun main() {
+    fs.writeText("notes.txt", "hello")
+}
+// This program does not compile on purpose: see the expected message.

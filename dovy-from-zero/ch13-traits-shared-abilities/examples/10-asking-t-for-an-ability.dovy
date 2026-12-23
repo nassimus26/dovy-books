@@ -1,0 +1,14 @@
+trait Animal {
+    get name: String
+    fun sound(): String
+}
+
+value Dog(name: String) : Animal {
+    fun sound(): String = "woof"
+}
+
+fun rollCall<T: Animal>(animals: List<T>): String = animals.map { it.name }.join(", ")
+
+fun main() {
+    print(rollCall([Dog("Rex"), Dog("Fido")]))
+}

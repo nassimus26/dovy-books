@@ -1,0 +1,5 @@
+fun main() {
+    let price = 5
+    print("The ticket costs \$$price.")
+    print("Our motto: \$ saved is \$ earned.")
+}

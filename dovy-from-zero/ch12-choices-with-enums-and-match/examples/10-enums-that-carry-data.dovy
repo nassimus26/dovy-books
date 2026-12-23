@@ -1,0 +1,20 @@
+enum Shape {
+    Circle(radius: Float)
+    Rectangle(width: Float, height: Float)
+    Triangle(base: Float, height: Float)
+}
+
+fun area(s: Shape): Float = match s {
+    Circle(r) -> 3.14159 * r * r
+    Rectangle(w, h) -> w * h
+    Triangle(b, h) -> b * h / 2.0
+}
+
+fun main() {
+    let shapes = [Shape.Circle(1.0), Shape.Rectangle(2.0, 3.0), Shape.Triangle(4.0, 5.0)]
+    for s in shapes {
+        print("$s has an area of ${area(s)}")
+    }
+    let total = shapes.map { area(it) }.sum()
+    print("Total area: $total")
+}

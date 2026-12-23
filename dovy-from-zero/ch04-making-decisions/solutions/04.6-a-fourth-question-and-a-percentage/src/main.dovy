@@ -1,0 +1,55 @@
+import term
+
+fun main() {
+    print("Welcome to the Dovy quiz!")
+    var score = 0
+
+    // Question 1: a word answer, accepted in any case.
+    let a1 = term.prompt("What is the capital of France?") ?? ""
+    if a1.lower() == "paris" {
+        print("Correct!")
+        score += 1
+    } else {
+        print("Sorry, it is Paris.")
+    }
+
+    // Question 2: a number answer.
+    let a2 = term.prompt("How many legs does a spider have?") ?? ""
+    let legs = a2.toInt() ?? 0
+    if legs == 8 {
+        print("Correct!")
+        score += 1
+    } else if legs == 6 {
+        print("Close, but that is an insect. A spider has 8.")
+    } else {
+        print("No, a spider has 8 legs.")
+    }
+
+    // Question 3: yes or no.
+    let a3 = term.prompt("Is a tomato a fruit? (yes/no)") ?? ""
+    let answer = a3.lower()
+    if answer == "yes" or answer == "y" {
+        print("Correct! Botanically, it is a fruit.")
+        score += 1
+    } else {
+        print("Surprise: it is a fruit.")
+    }
+
+    // Question 4: a number answer.
+    let a4 = term.prompt("How many minutes are there in an hour?") ?? ""
+    if (a4.toInt() ?? 0) == 60 {
+        print("Correct!")
+        score += 1
+    } else {
+        print("No, an hour has 60 minutes.")
+    }
+
+    let percent = score * 100 / 4
+    let verdict = match {
+        percent == 100 -> "Perfect score!"
+        percent >= 75 -> "Well done."
+        percent >= 50 -> "Not bad."
+        else -> "Better luck next time."
+    }
+    print("You scored $score out of 4 ($percent%). $verdict")
+}

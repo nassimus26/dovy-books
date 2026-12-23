@@ -1,0 +1,11 @@
+fun isLeapYear(year: Int): Bool = year % 4 == 0
+
+test "leap years" {
+    assert isLeapYear(2024)
+    assert not isLeapYear(2023)
+    assert not isLeapYear(1900), "1900 was not a leap year: divisible by 100 but not by 400"
+}
+
+fun main() {
+}
+// A test of this program fails on purpose: see the expected output.

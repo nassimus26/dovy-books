@@ -1,0 +1,12 @@
+fun main() {
+    let nickname: String? = null
+    let shown = nickname ?? "no nickname"
+    print(shown)
+
+    let stock = ["apples": 12]
+    let pears = stock["pears"] ?? 0
+    print(pears + 5)
+
+    let n: Int? = 5
+    print(n ?? 0 + 1)
+}

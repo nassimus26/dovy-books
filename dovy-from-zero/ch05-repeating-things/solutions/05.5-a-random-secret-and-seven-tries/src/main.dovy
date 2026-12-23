@@ -1,0 +1,32 @@
+import math.{Random}
+import term
+
+fun main() {
+    let random = Random()
+    let secret = random.between(1, 101)
+    var tries = 0
+    print("I am thinking of a number between 1 and 100.")
+
+    while true {
+        let text = term.prompt("Your guess?") ?? ""
+        let guess = text.toInt() ?? 0
+        if guess < 1 or guess > 100 {
+            print("Please type a number from 1 to 100.")
+            continue
+        }
+        tries += 1
+        if guess == secret {
+            print("Yes! It was $secret. You found it in $tries tries.")
+            break
+        }
+        if tries == 7 {
+            print("Out of tries! It was $secret.")
+            break
+        }
+        if guess < secret {
+            print("Higher!")
+        } else {
+            print("Lower!")
+        }
+    }
+}

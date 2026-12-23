@@ -1,0 +1,5 @@
+fun main() {
+    let average = 7.5
+    print(Int(average))
+}
+// This program stops with a failure on purpose: see the expected output.

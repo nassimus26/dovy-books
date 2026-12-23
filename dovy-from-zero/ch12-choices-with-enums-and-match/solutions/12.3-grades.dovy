@@ -1,0 +1,12 @@
+fun grade(score: Int): String = match score {
+    90..100 -> "A"
+    75..89 -> "B"
+    50..74 -> "C"
+    _ -> "fail"
+}
+
+fun main() {
+    for score in [100, 90, 82, 50, 31] {
+        print("$score: ${grade(score)}")
+    }
+}

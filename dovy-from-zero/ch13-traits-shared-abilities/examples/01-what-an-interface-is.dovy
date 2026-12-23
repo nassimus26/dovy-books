@@ -1,0 +1,18 @@
+trait Speaker {
+    fun speak(): String
+}
+
+value Dog(name: String) : Speaker {
+    fun speak(): String = "$name says woof"
+}
+
+value Robot(model: Int) : Speaker {
+    fun speak(): String = "Unit $model says beep"
+}
+
+fun main() {
+    let rex = Dog("Rex")
+    let r2 = Robot(2)
+    print(rex.speak())
+    print(r2.speak())
+}

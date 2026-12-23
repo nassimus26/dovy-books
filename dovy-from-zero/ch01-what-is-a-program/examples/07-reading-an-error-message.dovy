@@ -1,0 +1,4 @@
+fun main() {
+    prnt("Hello")
+}
+// This program does not compile on purpose: see the expected message.

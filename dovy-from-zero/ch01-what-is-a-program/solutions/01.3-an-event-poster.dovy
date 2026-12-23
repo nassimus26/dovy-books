@@ -1,0 +1,8 @@
+fun main() {
+    // Prints a poster for the club's summer party.
+    print("SUMMER PARTY")
+    print("")
+    print("Date: Saturday 4 July, from 7 pm")
+    print("Place: Riverside Park, by the lake")
+    print("Bring a friend and a smile!")
+}

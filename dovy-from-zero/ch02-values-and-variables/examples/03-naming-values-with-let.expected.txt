@@ -1,0 +1,8 @@
+error: `name` is declared with `let`, so it cannot be assigned
+ --> src/main.dovy:3:5
+  |
+3 |     name = "Grace"
+  |     ^^^^
+  |
+help: declare it with `var name`
+error: could not compile `values`: 1 error

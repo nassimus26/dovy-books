@@ -1,0 +1,11 @@
+fun main() {
+    let points = 1250
+    let level = if points >= 1000 {
+        "gold"
+    } else if points >= 500 {
+        "silver"
+    } else {
+        "bronze"
+    }
+    print("Level: $level")
+}

@@ -1,0 +1,12 @@
+fun fetchPrice(product: String): Int {
+    sleep(100ms)
+    return product.byteCount * 100
+}
+
+fun main() {
+    let products = ["pen", "lamp", "notebook", "desk"]
+    let prices = products.parMap { fetchPrice(it) }
+    print(prices)
+    let limited = products.parMap(limit = 2) { fetchPrice(it) }
+    print(limited)
+}

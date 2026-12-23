@@ -1,0 +1,3 @@
+apples: 12 left
+pears: sold out
+plums: 4 left

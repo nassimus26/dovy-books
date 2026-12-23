@@ -1,0 +1,4 @@
+pass
+fail
+invalid: 'abc' is not a whole number
+invalid: 120 is not between 0 and 100

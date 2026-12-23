@@ -1,0 +1,10 @@
+fun main() {
+    let age: Int = 4
+    let weight: Float = 5.2
+    let name: String = "Biscuit"
+    let isAsleep: Bool = true
+    print(age)
+    print(weight)
+    print(name)
+    print(isAsleep)
+}

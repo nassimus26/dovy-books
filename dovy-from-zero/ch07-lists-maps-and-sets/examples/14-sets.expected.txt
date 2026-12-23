@@ -1,0 +1,6 @@
+[Paris, Rome]
+2
+true
+false
+[Paris]
+7 rolls, 4 different values: [3, 6, 1, 2]

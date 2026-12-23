@@ -1,0 +1,12 @@
+fun main() {
+    let score = 72
+    if score >= 90 {
+        print("Excellent")
+    } else if score >= 70 {
+        print("Good")
+    } else if score >= 50 {
+        print("Pass")
+    } else {
+        print("Try again")
+    }
+}

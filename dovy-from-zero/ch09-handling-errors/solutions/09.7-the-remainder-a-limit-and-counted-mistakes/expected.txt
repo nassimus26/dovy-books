@@ -1,0 +1,20 @@
+Type a calculation, such as 12 * 3. An empty line ends.
+> 17 % 5
+  = 2
+> 7,5 + 2.25
+  = 9.75
+> 10 % 0
+  Error: cannot divide by zero.
+> 2000 * 1000
+  Error: the result is too large.
+> 10 x 2
+  Error: 'x' is not one of + - * / %.
+> ten - 1
+  Error: 'ten' is not a number.
+> 12*3
+  Error: write a number, an operator and a number, with spaces between them.
+> 1000 * 1000
+  = 1000000
+> 
+3 answered.
+Refused: badly written 1, not a number 1, unknown operator 1, division by zero 1, too large 1.

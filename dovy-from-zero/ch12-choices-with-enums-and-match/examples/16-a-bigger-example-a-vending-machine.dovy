@@ -1,0 +1,48 @@
+enum Event {
+    Coin(cents: Int)
+    Choose(product: String)
+    Refund
+}
+
+class VendingMachine {
+    var credit = 0
+    let prices = ["water": 120, "juice": 250]
+
+    pub fun handle(event: Event): String = match event {
+        Coin(c) -> {
+            credit += c
+            "credit: $credit"
+        }
+        Choose(product) -> {
+            let price = prices[product]
+            if price == null {
+                "no such product: $product"
+            } else if price > credit {
+                "$product costs $price, insert ${price - credit} more"
+            } else {
+                credit -= price
+                "here is your $product, credit left: $credit"
+            }
+        }
+        Refund -> {
+            let back = credit
+            credit = 0
+            "refunded $back"
+        }
+    }
+}
+
+fun main() {
+    let machine = VendingMachine()
+    let events = [
+        Event.Coin(100),
+        Event.Choose("juice"),
+        Event.Coin(200),
+        Event.Choose("juice"),
+        Event.Choose("cola"),
+        Event.Refund,
+    ]
+    for e in events {
+        print(machine.handle(e))
+    }
+}

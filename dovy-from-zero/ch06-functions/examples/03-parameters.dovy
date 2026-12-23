@@ -1,0 +1,7 @@
+fun area(width: Int, height: Int): Int = width * height
+
+fun main() {
+    print(area(3))
+    print(area(3, "4"))
+}
+// This program does not compile on purpose: see the expected message.

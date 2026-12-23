@@ -1,0 +1,8 @@
+Monday
+Tuesday
+Wednesday
+Thursday
+Friday
+Saturday
+Sunday
+A week has 7 days

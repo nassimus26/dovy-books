@@ -1,0 +1,18 @@
+fun fetchPage(n: Int): String {
+    sleep(50ms)
+    if n == 3 {
+        fail("page 3 is broken")
+    }
+    return "page $n"
+}
+
+fun main() {
+    let outcome = catchFailure {
+        let pages = [1, 2, 3, 4].parMap { fetchPage(it) }
+        pages.join(", ")
+    }
+    match outcome {
+        Ok(text) -> print(text)
+        Err(f) -> print("failed: ${f.message}")
+    }
+}

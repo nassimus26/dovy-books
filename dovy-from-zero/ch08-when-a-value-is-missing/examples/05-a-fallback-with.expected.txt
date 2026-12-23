@@ -1,0 +1,8 @@
+error: `??` needs a value that may be null on its left, and an `Int` never is
+ --> src/main.dovy:3:11
+  |
+3 |     print(count ?? 0)
+  |           ^^^^^
+  |
+help: remove `??` and what follows it
+error: could not compile `missing`: 1 error

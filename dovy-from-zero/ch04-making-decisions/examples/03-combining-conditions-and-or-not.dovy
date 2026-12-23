@@ -1,0 +1,14 @@
+fun main() {
+    let height = 135
+    let age = 9
+    let tallEnough = height >= 130
+    let oldEnough = age >= 10
+    print("Can ride: ${tallEnough and oldEnough}")
+    print("Meets one rule: ${tallEnough or oldEnough}")
+    print("Too young: ${not oldEnough}")
+
+    let isWeekend = true
+    let isHoliday = false
+    let sleepIn = isWeekend or isHoliday
+    print("Sleep in: $sleepIn")
+}

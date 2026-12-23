@@ -1,0 +1,8 @@
+error: `nickname` may be null (its type is `String?`)
+ --> src/main.dovy:3:20
+  |
+3 |     print(nickname.upper())
+  |                    ^^^^^
+  |
+help: check it first (`if x != null`), or use `?.` or `??`
+error: could not compile `missing`: 1 error

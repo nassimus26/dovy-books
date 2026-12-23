@@ -1,0 +1,18 @@
+enum Delivery {
+    Pickup
+    Post(days: Int)
+    Courier(company: String, hours: Int)
+}
+
+fun describe(d: Delivery): String = match d {
+    Pickup -> "Collect it from the shop"
+    Post(days) -> "Arrives by post in $days days"
+    Courier(company, hours) -> "$company brings it within $hours hours"
+}
+
+fun main() {
+    let deliveries = [Delivery.Pickup, Delivery.Post(3), Delivery.Courier("Speedy", 4)]
+    for d in deliveries {
+        print(describe(d))
+    }
+}

@@ -1,0 +1,9 @@
+fun main() {
+    let age = 17
+    print(age >= 18)
+    print(age == 17)
+    print(age != 17)
+    let password = "tulip"
+    print(password == "tulip")
+    print(password == "Tulip")
+}

@@ -1,0 +1,4 @@
+Can ride: false
+Meets one rule: true
+Too young: true
+Sleep in: true

@@ -1,0 +1,1 @@
+The first multiple of 7 above 100 is 105

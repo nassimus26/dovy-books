@@ -1,0 +1,6 @@
+fun main() {
+    let name = "Ada"
+    let age = 36
+    print(name)
+    print(age)
+}

@@ -1,0 +1,8 @@
+fun main() {
+    for n in 101..200 {
+        if n % 7 == 0 {
+            print("The first multiple of 7 above 100 is $n")
+            break
+        }
+    }
+}

@@ -1,0 +1,33 @@
+fun average(marks: List<Int>): Float =
+    if marks.isEmpty then 0.0 else Float(marks.sum()) / Float(marks.count)
+
+fun main() {
+    var grades = Map<String, List<Int>>()
+    grades["Ada"] = [18, 15, 19]
+    grades["Linus"] = [12, 9, 14]
+    grades["Grace"] = [16, 17, 15]
+    grades["Bo"] = [8, 11]
+
+    // Add a late mark for Bo.
+    var bo = grades["Bo"] ?? []
+    bo.add(13)
+    grades["Bo"] = bo
+
+    print("Averages:")
+    for (name, marks) in grades {
+        print("  $name: ${average(marks):.1} from $marks")
+    }
+
+    let names = grades.keys
+    let ranked = names.sortedBy { average(grades[it] ?? []) }.reversed()
+    print("Ranking: $ranked")
+
+    let best = ranked.first ?? "nobody"
+    print("Best student: $best")
+
+    let passing = names.filter { average(grades[it] ?? []) >= 12.0 }
+    print("Passing: ${passing.sorted()}")
+
+    let allMarks = grades.values.map { it.count }.sum()
+    print("$allMarks marks recorded for ${grades.count} students.")
+}

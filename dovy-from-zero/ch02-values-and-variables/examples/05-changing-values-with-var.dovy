@@ -1,0 +1,8 @@
+fun main() {
+    var coins = 5
+    print(coins)
+    coins = coins + 3
+    print(coins)
+    coins = coins + 3
+    print(coins)
+}

@@ -1,0 +1,4 @@
+Taking out: Ok(0)
+Account afterwards: 0
+Inside the function: Purse(balance=0)
+Purse afterwards: Purse(balance=150)

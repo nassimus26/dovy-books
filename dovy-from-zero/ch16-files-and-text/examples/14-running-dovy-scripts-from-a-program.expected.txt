@@ -1,0 +1,2 @@
+49
+sneaky.dovy:1: error: the package `os` is not available to this script: processes and the environment are never available to scripts

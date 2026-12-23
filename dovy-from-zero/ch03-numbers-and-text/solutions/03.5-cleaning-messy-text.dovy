@@ -1,0 +1,6 @@
+fun main() {
+    let messy = "   dovy IS fun   "
+    print(messy.trim().lower())
+    print(messy.trim().charCount())
+    print(messy.contains("fun"))
+}

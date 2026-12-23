@@ -1,0 +1,18 @@
+import time.{Instant}
+
+fun boil(minutes: Int): String {
+    sleep(minutes * 100ms)
+    return "boiled for $minutes minutes"
+}
+
+fun main() {
+    let start = Instant.now()
+    let a = async { boil(3) }
+    let b = async { boil(5) }
+    let c = async { boil(2) }
+    print(await a)
+    print(await b)
+    print(await c)
+    let took = Instant.now() - start
+    print("close to the longest (500 ms): ${took >= 500ms and took < 600ms}")
+}

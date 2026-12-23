@@ -1,0 +1,10 @@
+Welcome to the Dovy quiz!
+What is the capital of France? Paris
+Correct!
+How many legs does a spider have? 8
+Correct!
+Is a tomato a fruit? (yes/no) no
+Surprise: it is a fruit.
+How many minutes are there in an hour? 60
+Correct!
+You scored 3 out of 4 (75%). Well done.

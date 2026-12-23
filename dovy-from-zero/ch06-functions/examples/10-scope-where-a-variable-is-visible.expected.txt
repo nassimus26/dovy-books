@@ -1,0 +1,6 @@
+error: cannot find `message`
+ --> src/main.dovy:7:11
+  |
+7 |     print(message)
+  |           ^^^^^^^
+error: could not compile `functions`: 1 error

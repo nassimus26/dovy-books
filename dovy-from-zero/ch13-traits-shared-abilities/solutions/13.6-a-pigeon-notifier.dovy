@@ -1,0 +1,57 @@
+trait Notifier {
+    get channel: String
+    fun send(message: String): Result<String, String>
+
+    fun sendAll(messages: List<String>): Int {
+        var sent = 0
+        for m in messages {
+            match send(m) {
+                Ok(info) -> {
+                    print("  [$channel] $info")
+                    sent += 1
+                }
+                Err(why) -> print("  [$channel] failed: $why")
+            }
+        }
+        return sent
+    }
+}
+
+value Email(address: String) : Notifier {
+    get channel: String = "email"
+
+    fun send(message: String): Result<String, String> {
+        if not address.contains("@") {
+            return Err("bad address $address")
+        }
+        return Ok("to $address: $message")
+    }
+}
+
+value Sms(phone: String) : Notifier {
+    get channel: String = "sms"
+
+    fun send(message: String): Result<String, String> {
+        if message.byteCount > 20 {
+            return Err("too long for a text message")
+        }
+        return Ok("to $phone: $message")
+    }
+}
+
+value Pigeon(name: String) : Notifier {
+    get channel: String = "pigeon"
+
+    fun send(message: String): Result<String, String> = Ok("$name flies off with: $message")
+}
+
+fun main() {
+    let notifiers: List<any Notifier> = [Email("ada@example.com"), Sms("555-0101"), Email("nobody"), Pigeon("Percy")]
+    let messages = ["Lunch at noon", "The meeting moved to Thursday afternoon"]
+    var total = 0
+    for n in notifiers {
+        print("Sending by ${n.channel}:")
+        total += n.sendAll(messages)
+    }
+    print("$total messages sent")
+}

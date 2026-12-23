@@ -1,0 +1,5 @@
+$ dovy run
+Pancakes for 4
+Milk: 360 ml
+Oven: 356 F
+Total time: 75 minutes

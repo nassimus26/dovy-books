@@ -1,0 +1,33 @@
+fun parsePart(text: String, what: String, max: Int): Result<Int, String> {
+    let n = text.toInt() ?? return Err("$what '$text' is not a number")
+    if n < 0 or n > max {
+        return Err("$what $n is not between 0 and $max")
+    }
+    return Ok(n)
+}
+
+fun minutesOf(time: String): Result<Int, String> {
+    let parts = time.split(":")
+    if parts.count != 2 {
+        return Err("'$time' is not written HH:MM")
+    }
+    let hours = parsePart(parts[0], "hours", 23)?
+    let minutes = parsePart(parts[1], "minutes", 59)?
+    return Ok(hours * 60 + minutes)
+}
+
+fun duration(start: String, end: String): Result<Int, String> {
+    let from = minutesOf(start)?
+    let to = minutesOf(end)?
+    return Ok(to - from)
+}
+
+fun main() {
+    print(duration("0930", "11:15"))
+    print(duration("ab:30", "11:15"))
+    print(duration("25:30", "11:15"))
+    print(duration("09:xy", "11:15"))
+    print(duration("09:75", "11:15"))
+    print(duration("09:30", "11:15:00"))
+    print(duration("09:30", "-1:15"))
+}

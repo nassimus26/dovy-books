@@ -1,0 +1,14 @@
+enum Payment {
+    Card(lastDigits: String)
+    Cash(given: Int)
+    Unpaid
+}
+
+fun main() {
+    let p1 = Payment.Card("4242")
+    let p2 = Payment.Cash(50)
+    let p3 = Payment.Unpaid
+    print(p1)
+    print(p2)
+    print(p3)
+}

@@ -1,0 +1,4 @@
+[7, 7, 7]
+[ha, ha, ha, ha]
+[Dog(name=Rex), Dog(name=Rex)]
+[]

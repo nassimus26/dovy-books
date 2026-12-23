@@ -1,0 +1,18 @@
+import time.{Instant}
+
+fun download(name: String): String {
+    sleep(200ms)
+    return "$name downloaded"
+}
+
+fun main() {
+    let start = Instant.now()
+    let a = async { download("photos") }
+    let b = async { download("music") }
+    let c = async { download("videos") }
+    print(await a)
+    print(await b)
+    print(await c)
+    let took = Instant.now() - start
+    print("faster than 400 ms: ${took < 400ms}")
+}

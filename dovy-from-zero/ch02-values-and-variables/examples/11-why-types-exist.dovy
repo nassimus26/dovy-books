@@ -1,0 +1,6 @@
+fun main() {
+    var age = 30
+    age = "thirty"
+    print(age)
+}
+// This program does not compile on purpose: see the expected message.

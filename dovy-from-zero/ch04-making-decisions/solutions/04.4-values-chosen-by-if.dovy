@@ -1,0 +1,9 @@
+fun main() {
+    let language = "fr"
+    let greeting = if language == "fr" then "Bonjour" else "Hello"
+    print(greeting)
+
+    let order = 42
+    let shipping = if order > 50 then 0 else 5
+    print("Shipping: $shipping")
+}

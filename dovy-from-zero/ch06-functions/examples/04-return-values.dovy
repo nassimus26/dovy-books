@@ -1,0 +1,9 @@
+fun celsiusToFahrenheit(celsius: Float): Float {
+    return celsius * 9.0 / 5.0 + 32.0
+}
+
+fun main() {
+    let f = celsiusToFahrenheit(20.0)
+    print("20 C is $f F")
+    print("100 C is ${celsiusToFahrenheit(100.0)} F")
+}

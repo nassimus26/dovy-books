@@ -1,0 +1,16 @@
+value Dog(name: String)
+
+fun repeatItem<T>(item: T, times: Int): List<T> {
+    var items: List<T> = []
+    for i in 1..times {
+        items.add(item)
+    }
+    return items
+}
+
+fun main() {
+    print(repeatItem(7, 3))
+    print(repeatItem("ha", 4))
+    print(repeatItem(Dog("Rex"), 2))
+    print(repeatItem("never", 0))
+}

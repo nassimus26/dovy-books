@@ -1,0 +1,12 @@
+value Box<T>(item: T) {
+    pub fun map<U>(change: (T) -> U): Box<U> = Box(change(item))
+}
+
+fun main() {
+    let numberBox = Box(21)
+    let doubled = numberBox.map { it * 2 }
+    let text = doubled.map { "the answer is $it" }
+    print(numberBox)
+    print(doubled)
+    print(text)
+}

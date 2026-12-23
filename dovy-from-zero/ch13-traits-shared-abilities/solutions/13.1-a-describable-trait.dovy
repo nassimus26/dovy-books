@@ -1,0 +1,16 @@
+trait Describable {
+    fun describe(): String
+}
+
+value Planet(name: String, moons: Int) : Describable {
+    fun describe(): String = "$name is a planet with $moons moons"
+}
+
+value City(name: String, people: Int) : Describable {
+    fun describe(): String = "$name is a city of $people people"
+}
+
+fun main() {
+    print(Planet("Mars", 2).describe())
+    print(City("Lyon", 520000).describe())
+}

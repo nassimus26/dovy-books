@@ -1,0 +1,24 @@
+import fs
+import json
+
+@Derive(Json)
+value Contact(name: String, age: Int, email: String? = null)
+
+fun save(path: String, contacts: List<Contact>): Result<Unit> {
+    fs.writeText(path, json.encode(contacts, pretty = true))?
+    return Ok(())
+}
+
+fun load(path: String): Result<List<Contact>> {
+    let text = fs.readText(path)?
+    return Ok(json.decode<List<Contact>>(text)?)
+}
+
+fun main(): Result<Unit> {
+    save("contacts.json", [Contact("Ada", 36), Contact("Bob", 4, "bob@example.com")])?
+    let loaded = load("contacts.json")?
+    for c in loaded {
+        print("${c.name}, ${c.age}, ${c.email ?? "no email"}")
+    }
+    return Ok(())
+}

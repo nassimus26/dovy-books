@@ -1,0 +1,4 @@
+square: 2.25
+circle: 3.14159
+Ada's garden: 13
+all together: 18.39159

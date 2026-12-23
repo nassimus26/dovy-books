@@ -1,0 +1,17 @@
+fun fetchPrice(product: String): Int {
+    sleep(100ms)
+    return product.byteCount * 100
+}
+
+fun main() {
+    let products = ["pen", "lamp", "notebook", "desk"]
+    var tasks: List<Task<Int>> = []
+    for p in products {
+        tasks.add(async { fetchPrice(p) })
+    }
+    var total = 0
+    for t in tasks {
+        total += await t
+    }
+    print("total: $total")
+}

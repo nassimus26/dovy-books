@@ -1,0 +1,3 @@
+Ok(70)
+Err(only 70 left, cannot take 500)
+Ada has 70

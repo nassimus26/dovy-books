@@ -1,0 +1,14 @@
+$ dovy run
+listening on http://localhost:8080
+stopped
+
+$ curl http://localhost:8080/add/2/40
+$ curl -i http://localhost:8080/add/2/forty
+$ curl http://localhost:8080/add/-5/3
+42
+HTTP/1.1 400 Bad Request
+Content-Type: text/plain; charset=utf-8
+Content-Length: 13
+
+not a number
+-2

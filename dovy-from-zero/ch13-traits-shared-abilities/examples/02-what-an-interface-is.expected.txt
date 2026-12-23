@@ -1,0 +1,6 @@
+error: `Fish` does not implement the member `speak` that `Speaker` requires
+ --> src/main.dovy:5:28
+  |
+5 | value Fish(name: String) : Speaker
+  |                            ^^^^^^^
+error: could not compile `hello`: 1 error

@@ -1,0 +1,14 @@
+$ dovy test
+
+test result: ok. 4 passed, 0 failed; 0.23 s
+
+$ curl -X POST http://localhost:8080/notes -d '{"text": "buy milk"}'
+$ curl -i -X DELETE http://localhost:8080/notes/1
+$ curl http://localhost:8080/notes
+{"id":2,"text":"buy milk"}
+HTTP/1.1 204 No Content
+
+[{"id":2,"text":"buy milk"}]
+
+$ curl http://localhost:8080/notes
+[{"id":2,"text":"buy milk"}]

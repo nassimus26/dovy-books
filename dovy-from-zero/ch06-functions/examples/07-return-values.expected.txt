@@ -1,0 +1,11 @@
+error: expected `Unit`, found `Int`
+ --> src/main.dovy:2:12
+  |
+2 |     return a + b
+  |            ^^^^^
+error: a `Unit` cannot be shown as text
+ --> src/main.dovy:6:11
+  |
+6 |     print(total(1, 2))
+  |           ^^^^^^^^^^^
+error: could not compile `functions`: 2 errors

@@ -1,0 +1,4 @@
+fun main() {
+    let ready: Bool = true
+    print(ready)
+}

@@ -1,0 +1,23 @@
+fun parsePercent(text: String): Result<Int, String> {
+    let n = text.trim().toInt() ?? return Err("not a number: $text")
+    if n < 0 or n > 100 {
+        return Err("out of range: $n")
+    }
+    return Ok(n)
+}
+
+test "valid percents" {
+    assert parsePercent("42") == Ok(42)
+    assert parsePercent(" 7 ") == Ok(7)
+    assert parsePercent("0") == Ok(0)
+    assert parsePercent("100") == Ok(100)
+}
+
+test "invalid percents" {
+    assert parsePercent("abc") == Err("not a number: abc")
+    assert parsePercent("101") == Err("out of range: 101")
+    assert parsePercent("-1") == Err("out of range: -1")
+}
+
+fun main() {
+}

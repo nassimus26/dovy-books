@@ -1,0 +1,24 @@
+enum Strength {
+    Weak
+    Medium
+    Strong
+}
+
+test "short passwords are weak" {
+    assert strength("abc1") == Strength.Weak
+    assert strength("") == Strength.Weak
+}
+
+test "eight characters with a digit are medium" {
+    assert strength("sunshine7") == Strength.Medium
+    assert strength("sunshine") == Strength.Weak
+}
+
+test "long passwords with a digit and a capital are strong" {
+    assert strength("CorrectHorse42") == Strength.Strong
+    assert strength("correcthorse42") == Strength.Medium
+}
+
+fun main() {
+}
+// This program does not compile on purpose: see the expected message.

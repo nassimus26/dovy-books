@@ -1,0 +1,30 @@
+// Saving the tasks to a JSON file and loading them back.
+import fs
+import fs.{IoErrorKind}
+import json
+
+internal fun load(path: String): Result<List<Task>> {
+    let text = match fs.readText(path) {
+        Ok(t) -> t
+        Err(e) if e.kind == IoErrorKind.NotFound -> return Ok([])
+        Err(e) -> return Err(e)
+    }
+    return Ok(json.decode<List<Task>>(text)?)
+}
+
+internal fun save(path: String, tasks: List<Task>): Result<Unit> {
+    fs.writeText(path, json.encode(tasks, pretty = true))?
+    return Ok(())
+}
+
+test "saved tasks load back the same" {
+    let path = "target/test-tasks.json"
+    let tasks = [Task(1, "buy milk"), Task(2, "call Ada", done = true)]
+    save(path, tasks)?
+    assert load(path)? == tasks
+    fs.remove(path)?
+}
+
+test "a missing file is an empty list" {
+    assert load("target/no-such-file.json")? == []
+}

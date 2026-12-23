@@ -1,0 +1,20 @@
+fun parseAge(text: String): Result<Int, String> {
+    let n = text.trim().toInt() ?? return Err("'$text' is not a whole number")
+    if n < 0 or n > 150 {
+        return Err("$n is not a believable age")
+    }
+    return Ok(n)
+}
+
+fun main() {
+    for typed in ["36", "abc"] {
+        let result = parseAge(typed)
+        print("'$typed': isOk ${result.isOk()}, isErr ${result.isErr()}")
+        print("  ok() gives ${result.ok()}")
+        print("  ok() ?? 0 gives ${result.ok() ?? 0}")
+        print("  orElse(18) gives ${result.orElse(18)}")
+    }
+    let checked = parseAge("200").orFail("the age in the settings file is wrong")
+    print(checked)
+}
+// This program stops with a failure on purpose: see the expected output.

@@ -1,0 +1,11 @@
+fun printBanner() {
+    print("==================")
+    print("  DOVY CINEMA")
+    print("==================")
+}
+
+fun main() {
+    printBanner()
+    print("Today: The Compiler Strikes Back")
+    printBanner()
+}

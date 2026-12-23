@@ -1,0 +1,8 @@
+error: `pages` is declared with `let`, so it cannot be assigned
+ --> src/main.dovy:5:5
+  |
+5 |     pages = 250
+  |     ^^^^^
+  |
+help: declare it with `var pages`
+error: could not compile `values`: 1 error

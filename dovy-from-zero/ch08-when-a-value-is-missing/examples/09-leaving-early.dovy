@@ -1,0 +1,12 @@
+fun initials(fullName: String?): String {
+    let name = fullName ?? return "?"
+    let parts = name.split(" ")
+    let first = parts.first ?? return "?"
+    let last = parts.last ?? return "?"
+    return "${first.take(1)}${last.take(1)}"
+}
+
+fun main() {
+    print(initials("Ada Lovelace"))
+    print(initials(null))
+}

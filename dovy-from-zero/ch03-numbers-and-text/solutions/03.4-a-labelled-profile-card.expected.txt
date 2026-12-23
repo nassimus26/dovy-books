@@ -1,0 +1,6 @@
+Member: Sam Okafor
+Member since: 2019
+Captain: true
+Matches played: 2
+Goals: 3
+Goals per match: 1.50

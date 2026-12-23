@@ -1,0 +1,17 @@
+value TooYoung(age: Int) : Error {
+    get message: String = "you must be 18, you are $age"
+}
+
+fun checkAge(age: Int): Result<Int, TooYoung> {
+    if age < 18 {
+        return Err(TooYoung(age))
+    }
+    return Ok(age)
+}
+
+fun main() {
+    match checkAge(15) {
+        Ok(a) -> print("welcome, $a")
+        Err(e) -> print(e.message)
+    }
+}

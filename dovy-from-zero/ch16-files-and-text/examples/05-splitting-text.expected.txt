@@ -1,0 +1,4 @@
+[Ada Lovelace ,  1815 ,  London]
+[Ada Lovelace, 1815, London]
+Ada Lovelace | 1815 | London
+4 words: [the, quick, brown, fox]

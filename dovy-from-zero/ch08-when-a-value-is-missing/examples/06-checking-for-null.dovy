@@ -1,0 +1,9 @@
+fun main() {
+    let typed = "17"
+    let number = typed.toInt()
+    if number != null {
+        print("Twice that is ${number * 2}")
+    } else {
+        print("That is not a number.")
+    }
+}

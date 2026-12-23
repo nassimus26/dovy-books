@@ -1,0 +1,13 @@
+fun main() {
+    var prices = ["bread": 2.40, "milk": 1.10, "cheese": 6.50, "apples": 3.00]
+    for (name, price) in prices {
+        print("$name: ${price:.2}")
+    }
+    for (name, price) in prices {
+        prices[name] = price * 1.1
+    }
+    print(prices)
+    for (name, price) in prices {
+        print("$name: ${price:.2}")
+    }
+}

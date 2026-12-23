@@ -1,0 +1,18 @@
+value Pet(name: String, kind: String, age: Int)
+
+fun main() {
+    let pets = [
+        Pet("Tom", "cat", 3),
+        Pet("Rex", "dog", 5),
+        Pet("Nemo", "fish", 1),
+        Pet("Bella", "dog", 7),
+        Pet("Coco", "parrot", 5),
+    ]
+    let older = pets.filter { it.age > 3 }
+    for p in older {
+        print(p.name)
+    }
+    let total = pets.sumOf { it.age }
+    let average = Float(total) / Float(pets.count)
+    print("Average age: $average")
+}

@@ -1,0 +1,13 @@
+import fs
+
+fun main(): Result<Unit> {
+    fs.writeText("diary.txt", "Monday: rain\n")?
+    fs.appendText("diary.txt", "Tuesday: sun\n")?
+    fs.appendText("diary.txt", "Wednesday: wind\n")?
+    let lines = fs.readLines("diary.txt")?
+    print("${lines.count} entries")
+    for (i, line) in lines.indexed() {
+        print("${i + 1}. $line")
+    }
+    return Ok(())
+}

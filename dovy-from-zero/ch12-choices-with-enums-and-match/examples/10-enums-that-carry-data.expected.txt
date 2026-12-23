@@ -1,0 +1,4 @@
+Circle(radius=1) has an area of 3.14159
+Rectangle(width=2, height=3) has an area of 6
+Triangle(base=4, height=5) has an area of 10
+Total area: 19.14159

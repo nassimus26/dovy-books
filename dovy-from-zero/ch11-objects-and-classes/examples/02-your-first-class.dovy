@@ -1,0 +1,18 @@
+class ClickCounter {
+    var clicks = 0
+
+    pub fun click() {
+        clicks += 1
+    }
+
+    pub fun total(): Int = clicks
+}
+
+fun main() {
+    let frontDoor = ClickCounter()
+    let backDoor = ClickCounter()
+    frontDoor.click()
+    frontDoor.click()
+    backDoor.click()
+    print("Front: ${frontDoor.total()}, back: ${backDoor.total()}")
+}

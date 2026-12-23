@@ -1,0 +1,12 @@
+fun main() {
+    let player = "Mia"
+    var lives = 3
+    print(player)
+    print(lives)
+    // Mia falls into a hole.
+    lives = lives - 1
+    print(lives)
+    // Mia finds a heart.
+    lives = lives + 1
+    print(lives)
+}

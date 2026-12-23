@@ -1,0 +1,7 @@
+fun main() {
+    let people = 6
+    let grams = 300.0 * Float(people) / 4.0
+    print(grams)
+    let wholeGrams = Int(grams.round())
+    print(wholeGrams)
+}

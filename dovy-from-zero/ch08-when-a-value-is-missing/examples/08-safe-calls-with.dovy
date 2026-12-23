@@ -1,0 +1,11 @@
+fun main() {
+    let nickname: String? = "ace"
+    let missing: String? = null
+    print(nickname?.upper())
+    print(missing?.upper())
+    print(missing?.byteCount ?? 0)
+
+    let words = ["kiwi", "fig"]
+    let firstUpper = words.first?.upper() ?? "(empty)"
+    print(firstUpper)
+}

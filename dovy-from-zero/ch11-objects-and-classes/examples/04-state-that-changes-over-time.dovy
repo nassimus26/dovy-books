@@ -1,0 +1,25 @@
+class BankAccount(pub let owner: String) {
+    var balance = 0
+
+    pub fun deposit(amount: Int) {
+        balance += amount
+    }
+
+    pub fun withdraw(amount: Int): Result<Int, String> {
+        if amount > balance {
+            return Err("only $balance left, cannot take $amount")
+        }
+        balance -= amount
+        return Ok(balance)
+    }
+
+    pub fun currentBalance(): Int = balance
+}
+
+fun main() {
+    let account = BankAccount("Ada")
+    account.deposit(100)
+    print(account.withdraw(30))
+    print(account.withdraw(500))
+    print("${account.owner} has ${account.currentBalance()}")
+}

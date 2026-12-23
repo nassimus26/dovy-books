@@ -1,0 +1,4 @@
+boiled for 3 minutes
+boiled for 5 minutes
+boiled for 2 minutes
+close to the longest (500 ms): true

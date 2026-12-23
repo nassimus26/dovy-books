@@ -1,0 +1,13 @@
+Sending by email:
+  [email] to ada@example.com: Lunch at noon
+  [email] to ada@example.com: The meeting moved to Thursday afternoon
+Sending by sms:
+  [sms] to 555-0101: Lunch at noon
+  [sms] failed: too long for a text message
+Sending by email:
+  [email] failed: bad address nobody
+  [email] failed: bad address nobody
+Sending by pigeon:
+  [pigeon] Percy flies off with: Lunch at noon
+  [pigeon] Percy flies off with: The meeting moved to Thursday afternoon
+5 messages sent

@@ -1,0 +1,10 @@
+// Converting kitchen measures.
+
+pub fun cupsToMl(cups: Float): Float = round(cups * CUP_ML)
+
+pub fun gramsOfFlour(cups: Float): Int = Int(cups * 125.0)
+
+internal const CUP_ML: Float = 240.0
+
+// Rounds to the nearest 5 ml: kitchen jugs show no finer marks.
+fun round(x: Float): Float = (x / 5.0).round() * 5.0

@@ -1,0 +1,6 @@
+Averages:
+  Ada: 17.3 (A) from [18, 15, 19]
+  Linus: 11.7 (C) from [12, 9, 14]
+  Grace: 16.0 (A) from [16, 17, 15]
+  Bo: 10.7 (C) from [8, 11, 13]
+A mark below 10: [Linus, Bo]

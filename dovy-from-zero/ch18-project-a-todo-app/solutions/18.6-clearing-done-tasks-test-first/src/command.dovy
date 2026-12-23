@@ -1,0 +1,62 @@
+// Turning the words typed after the program's name into a command.
+
+internal enum Command {
+    Add(title: String)
+    Done(id: Int)
+    Remove(id: Int)
+    ShowPending
+    ShowAll
+    Clear
+    Help
+}
+
+internal fun parseCommand(args: List<String>): Result<Command, TodoError> {
+    if args.isEmpty {
+        return Ok(Command.ShowPending)
+    }
+    let rest = args.drop(1)
+    return match args[0] {
+        "add" -> Ok(Command.Add(rest.join(" ")))
+        "done" -> Ok(Command.Done(parseId(rest)?))
+        "remove" | "rm" -> Ok(Command.Remove(parseId(rest)?))
+        "list" -> Ok(Command.ShowPending)
+        "all" -> Ok(Command.ShowAll)
+        "clear" -> Ok(Command.Clear)
+        "help" -> Ok(Command.Help)
+        else -> Err(TodoError.BadCommand("unknown command '${args[0]}', try 'help'"))
+    }
+}
+
+fun parseId(words: List<String>): Result<Int, TodoError> {
+    if words.count != 1 {
+        return Err(TodoError.BadCommand("give one task number"))
+    }
+    return match words[0].toInt() {
+        null -> Err(TodoError.BadCommand("'${words[0]}' is not a task number"))
+        n -> Ok(n)
+    }
+}
+
+test "commands are recognised" {
+    let nothing: List<String> = []
+    let cases = [
+        (nothing, Command.ShowPending),
+        (["list"], Command.ShowPending),
+        (["all"], Command.ShowAll),
+        (["add", "buy", "milk"], Command.Add("buy milk")),
+        (["done", "2"], Command.Done(2)),
+        (["remove", "7"], Command.Remove(7)),
+        (["rm", "7"], Command.Remove(7)),
+        (["clear"], Command.Clear),
+        (["help"], Command.Help),
+    ]
+    for (args, expected) in cases {
+        assert parseCommand(args) == Ok(expected)
+    }
+}
+
+test "bad commands are explained" {
+    assert parseCommand(["fly"]) == Err(TodoError.BadCommand("unknown command 'fly', try 'help'"))
+    assert parseCommand(["done"]) == Err(TodoError.BadCommand("give one task number"))
+    assert parseCommand(["done", "two"]) == Err(TodoError.BadCommand("'two' is not a task number"))
+}

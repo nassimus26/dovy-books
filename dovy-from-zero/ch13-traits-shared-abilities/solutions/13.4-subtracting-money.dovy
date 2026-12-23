@@ -1,0 +1,12 @@
+value Money(cents: Int) : Add, Sub {
+    fun add(other: Money): Money = Money(cents + other.cents)
+
+    fun sub(other: Money): Money = Money(cents - other.cents)
+
+    pub fun show(): String = "${cents / 100}.${cents % 100:02} EUR"
+}
+
+fun main() {
+    print(Money(1000) - Money(250))
+    print(Money(1250) + Money(175))
+}

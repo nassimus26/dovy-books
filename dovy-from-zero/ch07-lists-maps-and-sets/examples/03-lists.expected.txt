@@ -1,0 +1,4 @@
+[wake up, shop, cook, clean]
+Done: wake up
+[shop, cook dinner, clean]
+3 left, empty: false

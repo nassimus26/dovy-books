@@ -1,0 +1,8 @@
+import fs
+
+fun main(): Result<Unit> {
+    let text = fs.readText("missing.txt")?
+    print(text)
+    return Ok(())
+}
+// This program ends with an error on purpose: see the expected output.

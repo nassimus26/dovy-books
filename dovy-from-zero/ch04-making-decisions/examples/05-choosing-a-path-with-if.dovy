@@ -1,0 +1,8 @@
+fun main() {
+    let password = "rose"
+    if password == "tulip" {
+        print("Welcome back!")
+    } else {
+        print("Wrong password.")
+    }
+}

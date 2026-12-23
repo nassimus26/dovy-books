@@ -1,0 +1,15 @@
+value PointValue(x: Int, y: Int)
+
+class Marker(pub var x: Int, pub var y: Int)
+
+fun main() {
+    var v1 = PointValue(0, 0)
+    var v2 = v1
+    v2.x = 5
+    print("values: v1.x = ${v1.x}, v2.x = ${v2.x}")
+
+    let m1 = Marker(0, 0)
+    let m2 = m1
+    m2.x = 5
+    print("objects: m1.x = ${m1.x}, m2.x = ${m2.x}")
+}

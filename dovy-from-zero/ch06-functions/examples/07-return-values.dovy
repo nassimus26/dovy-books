@@ -1,0 +1,8 @@
+fun total(a: Int, b: Int) {
+    return a + b
+}
+
+fun main() {
+    print(total(1, 2))
+}
+// This program does not compile on purpose: see the expected message.

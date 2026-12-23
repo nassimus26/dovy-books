@@ -1,0 +1,2 @@
+Ticket: child
+Price: 6

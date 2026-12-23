@@ -1,0 +1,22 @@
+fun parseAge(text: String): Result<Int, String> {
+    let n = text.trim().toInt() ?? return Err("'$text' is not a whole number")
+    return Ok(n)
+}
+
+fun checkDay(day: Int, month: Int): Result<Int, String> {
+    if month == 2 and day > 29 {
+        return Err("February has no day $day")
+    }
+    return Ok(day)
+}
+
+fun main() {
+    let empty: List<Int> = []
+    print("Missing value: ${empty.first}")
+    print("Error: ${parseAge("abc")}")
+    print("Error: ${checkDay(31, 2)}")
+    let three = [1, 2, 3]
+    print("Failure next:")
+    print(three[10])
+}
+// This program stops with a failure on purpose: see the expected output.

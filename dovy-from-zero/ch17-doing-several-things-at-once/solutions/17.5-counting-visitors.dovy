@@ -1,0 +1,21 @@
+shared class Visitors {
+    var names: List<String> = []
+
+    pub fun arrive(name: String) {
+        names.add(name)
+    }
+
+    pub get count: Int = names.count
+}
+
+fun main() {
+    let visitors = Visitors()
+    var tasks: List<Task<Unit>> = []
+    for i in 1..20 {
+        tasks.add(async { visitors.arrive("guest $i") })
+    }
+    for t in tasks {
+        await t
+    }
+    print("${visitors.count} visitors")
+}

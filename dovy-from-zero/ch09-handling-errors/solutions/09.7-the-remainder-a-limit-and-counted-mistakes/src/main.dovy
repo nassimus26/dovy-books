@@ -1,0 +1,61 @@
+import term
+
+fun readNumber(text: String): Result<Float, String> {
+    let n = text.replace(",", ".").toFloat() ?? return Err("'$text' is not a number")
+    return Ok(n)
+}
+
+fun compute(a: Float, op: String, b: Float): Result<Float, String> = match op {
+    "+" -> Ok(a + b)
+    "-" -> Ok(a - b)
+    "*" -> Ok(a * b)
+    "/" -> if b == 0.0 { Err("cannot divide by zero") } else { Ok(a / b) }
+    "%" -> if b == 0.0 { Err("cannot divide by zero") } else { Ok(a % b) }
+    else -> Err("'$op' is not one of + - * / %")
+}
+
+fun calculate(line: String): Result<Float, String> {
+    let parts = line.split(" ").filter { it != "" }
+    if parts.count != 3 {
+        return Err("write a number, an operator and a number, with spaces between them")
+    }
+    let a = readNumber(parts[0])?
+    let b = readNumber(parts[2])?
+    let result = compute(a, parts[1], b)?
+    if result > 1000000.0 {
+        return Err("the result is too large")
+    }
+    return Ok(result)
+}
+
+fun main() {
+    print("Type a calculation, such as 12 * 3. An empty line ends.")
+    var answered = 0
+    var badShape = 0
+    var badNumber = 0
+    var badOperator = 0
+    var byZero = 0
+    var tooLarge = 0
+    while true {
+        let line = term.prompt(">") ?? break
+        if line.trim() == "" then break
+        match calculate(line) {
+            Ok(result) -> {
+                print("  = $result")
+                answered += 1
+            }
+            Err(message) -> {
+                print("  Error: $message.")
+                match {
+                    message.startsWith("write") -> { badShape += 1 }
+                    message.endsWith("is not a number") -> { badNumber += 1 }
+                    message.contains("is not one of") -> { badOperator += 1 }
+                    message.contains("divide by zero") -> { byZero += 1 }
+                    else -> { tooLarge += 1 }
+                }
+            }
+        }
+    }
+    print("$answered answered.")
+    print("Refused: badly written $badShape, not a number $badNumber, unknown operator $badOperator, division by zero $byZero, too large $tooLarge.")
+}

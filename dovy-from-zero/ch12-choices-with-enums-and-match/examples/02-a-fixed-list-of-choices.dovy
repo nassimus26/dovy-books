@@ -1,0 +1,16 @@
+enum Day {
+    Monday
+    Tuesday
+    Wednesday
+    Thursday
+    Friday
+    Saturday
+    Sunday
+}
+
+fun main() {
+    for d in Day.all {
+        print(d)
+    }
+    print("A week has ${Day.all.count} days")
+}

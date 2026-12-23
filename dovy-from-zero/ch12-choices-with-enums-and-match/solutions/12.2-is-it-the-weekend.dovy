@@ -1,0 +1,20 @@
+enum Day {
+    Monday
+    Tuesday
+    Wednesday
+    Thursday
+    Friday
+    Saturday
+    Sunday
+}
+
+fun isWeekend(d: Day): Bool = match d {
+    Saturday | Sunday -> true
+    Monday | Tuesday | Wednesday | Thursday | Friday -> false
+}
+
+fun main() {
+    for d in Day.all {
+        print("$d: ${isWeekend(d)}")
+    }
+}

@@ -1,0 +1,19 @@
+fun largest<T: Ord>(items: List<T>): T? {
+    if items.isEmpty {
+        return null
+    }
+    var best = items[0]
+    for x in items {
+        if x > best {
+            best = x
+        }
+    }
+    return best
+}
+
+fun main() {
+    print(largest([3, 9, 4]) ?? 0)
+    print(largest(["pear", "apple", "zucchini"]) ?? "")
+    let empty: List<Int> = []
+    print(largest(empty) ?? -1)
+}

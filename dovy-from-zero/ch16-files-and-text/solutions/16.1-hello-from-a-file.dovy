@@ -1,0 +1,9 @@
+import fs
+
+fun main(): Result<Unit> {
+    let name = "Ada"
+    fs.writeText("name.txt", name)?
+    let back = fs.readText("name.txt")?
+    print("Hello, $back!")
+    return Ok(())
+}

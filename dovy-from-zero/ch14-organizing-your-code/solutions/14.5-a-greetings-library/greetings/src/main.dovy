@@ -1,0 +1,3 @@
+// A small library: no main, only public declarations.
+
+pub fun hello(name: String): String = "Hello, $name, dinner is ready!"

@@ -1,0 +1,6 @@
+fun main() {
+    let order = 30
+    let isMember = true
+    let freeDelivery = order > 50 or (isMember and order > 20)
+    print("Free delivery: $freeDelivery")
+}

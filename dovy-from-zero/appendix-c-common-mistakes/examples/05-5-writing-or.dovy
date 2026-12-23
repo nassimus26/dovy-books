@@ -1,0 +1,7 @@
+fun main() {
+    let warm = false
+    if !warm {
+        print("take a jacket")
+    }
+}
+// This program does not compile on purpose: see the expected message.

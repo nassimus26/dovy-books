@@ -1,0 +1,15 @@
+enum Light {
+    Red
+    Amber
+    Green
+}
+
+fun main() {
+    let light = Light.Amber
+    let action = match light {
+        Red -> "stop"
+        Green -> "go"
+    }
+    print(action)
+}
+// This program does not compile on purpose: see the expected message.

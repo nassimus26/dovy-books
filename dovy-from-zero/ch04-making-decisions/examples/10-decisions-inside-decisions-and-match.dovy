@@ -1,0 +1,13 @@
+fun main() {
+    let hasTicket = true
+    let age = 12
+    if hasTicket {
+        if age >= 13 {
+            print("Enjoy the film.")
+        } else {
+            print("Enjoy the film with an adult.")
+        }
+    } else {
+        print("Please buy a ticket first.")
+    }
+}

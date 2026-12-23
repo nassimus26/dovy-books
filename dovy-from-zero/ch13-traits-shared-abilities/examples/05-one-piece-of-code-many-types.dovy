@@ -1,0 +1,41 @@
+trait Shape {
+    fun area(): Float
+    fun label(): String
+}
+
+value Square(side: Float) : Shape {
+    fun area(): Float = side * side
+    fun label(): String = "square"
+}
+
+value Circle(radius: Float) : Shape {
+    fun area(): Float = 3.14159 * radius * radius
+    fun label(): String = "circle"
+}
+
+class Garden(pub let owner: String) : Shape {
+    var beds: List<Square> = []
+
+    pub fun plant(side: Float) {
+        beds.add(Square(side))
+    }
+
+    fun area(): Float = beds.map { it.area() }.sum()
+    fun label(): String = "$owner's garden"
+}
+
+fun report(shapes: List<any Shape>) {
+    var total = 0.0
+    for s in shapes {
+        print("${s.label()}: ${s.area()}")
+        total += s.area()
+    }
+    print("all together: $total")
+}
+
+fun main() {
+    let garden = Garden("Ada")
+    garden.plant(2.0)
+    garden.plant(3.0)
+    report([Square(1.5), Circle(1.0), garden])
+}

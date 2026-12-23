@@ -1,0 +1,25 @@
+class ClickCounter {
+    var clicks = 0
+
+    pub fun click() {
+        clicks += 1
+    }
+
+    pub fun reset() {
+        clicks = 0
+    }
+
+    pub fun total(): Int = clicks
+}
+
+fun main() {
+    let door = ClickCounter()
+    for i in 1..5 {
+        door.click()
+    }
+    print("After five clicks: ${door.total()}")
+    door.reset()
+    door.click()
+    door.click()
+    print("Total: ${door.total()}")
+}

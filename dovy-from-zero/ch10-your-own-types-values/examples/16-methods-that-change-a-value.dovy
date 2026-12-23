@@ -1,0 +1,13 @@
+value Counter(clicks: Int) {
+    pub mut fun click() {
+        clicks += 1
+    }
+}
+
+fun main() {
+    var c = Counter(0)
+    c.click()
+    c.click()
+    c.click()
+    print(c)
+}

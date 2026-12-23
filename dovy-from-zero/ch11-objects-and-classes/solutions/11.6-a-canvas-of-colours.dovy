@@ -1,0 +1,23 @@
+value Colour(red: Int, green: Int, blue: Int)
+
+class Canvas {
+    var used: List<Colour> = []
+
+    pub fun use(c: Colour) {
+        used.add(c)
+    }
+
+    pub get distinct: Int = used.toSet().count
+}
+
+fun main() {
+    let canvas = Canvas()
+    let red = Colour(255, 0, 0)
+    let sky = Colour(135, 206, 235)
+    canvas.use(red)
+    canvas.use(sky)
+    canvas.use(red)
+    canvas.use(Colour(255, 0, 0))
+    canvas.use(Colour(0, 0, 0))
+    print("Different colours: ${canvas.distinct}")
+}

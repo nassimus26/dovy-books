@@ -1,0 +1,5 @@
+fun main() {
+    let emails = ["ada": "ada@example.com"]
+    print(emails["ada"]?.upper() ?? "unknown")
+    print(emails["bob"]?.upper() ?? "unknown")
+}
