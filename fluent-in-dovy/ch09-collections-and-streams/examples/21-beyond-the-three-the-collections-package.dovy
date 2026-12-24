@@ -1,0 +1,17 @@
+import collections.{BiMap, MultiMap}
+
+fun main() {
+    var byTeam = MultiMap<String, String>()
+    byTeam.put("web", "Ana")
+    byTeam.put("data", "Ben")
+    byTeam.put("web", "Cleo")
+    print(byTeam.get("web"))
+    print(byTeam.get("ops"))
+    print("${byTeam.count} people in ${byTeam.keyCount} teams")
+
+    var codes = BiMap<String, Int>()
+    codes["FR"] = 33
+    codes["DE"] = 49
+    print(codes["DE"])
+    print(codes.getKey(33))
+}

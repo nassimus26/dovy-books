@@ -6,7 +6,7 @@ The companion files come from the manuscript of *Fluent in Dovy*. The table reco
 
 | | Programs |
 |---|---:|
-| Run, and the output is the one the book prints | 138 |
+| Run, and the output is the one the book prints | 143 |
 | Does not compile on purpose, and the compiler's message is the one the book prints | 30 |
 | Stops with a failure, an error or a failing test on purpose, as the book prints | 17 |
 | Run, and the output is the one the book prints, apart from numbers that depend on the machine or the run (timings, dates, allocation counts, object identities) | 3 |
@@ -15,7 +15,7 @@ The companion files come from the manuscript of *Fluent in Dovy*. The table reco
 | A server, or a program that draws random numbers: checked with `dovy check`, and its tests run with `dovy test` | 2 |
 | Checked with `dovy check`, not run: the program needs something this check does not provide (named in its row) | 5 |
 | Included, not run: needs what its row names | 4 |
-| **Programs and projects** | **203** |
+| **Programs and projects** | **208** |
 
 24 listings in other languages are kept beside the programs as the originals the book prints. They are not run by this package.
 
@@ -181,7 +181,12 @@ The companion files come from the manuscript of *Fluent in Dovy*. The table reco
 | `examples/15-a-seq-is-a-recipe-not-a-collection` | dovy run | output matches |
 | `examples/16-iteration-idioms` | dovy run | output matches |
 | `examples/17-beyond-the-three-the-collections-package` | dovy run | output matches |
-| `examples/18-how-the-collection-traits-fit-together` | dovy run | output matches |
+| `examples/18-beyond-the-three-the-collections-package` | dovy run | output matches |
+| `examples/19-beyond-the-three-the-collections-package` | dovy run | output matches |
+| `examples/20-beyond-the-three-the-collections-package` | dovy run | output matches |
+| `examples/21-beyond-the-three-the-collections-package` | dovy run | output matches |
+| `examples/22-beyond-the-three-the-collections-package` | dovy run | output matches |
+| `examples/23-how-the-collection-traits-fit-together` | dovy run | output matches |
 
 ## ch10-enums-and-pattern-matching
 

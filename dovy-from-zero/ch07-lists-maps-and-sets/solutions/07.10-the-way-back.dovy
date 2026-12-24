@@ -1,0 +1,15 @@
+fun main() {
+    var history: List<String> = []
+    var current = "home"
+    for page in ["news", "sport", "weather"] {
+        history.add(current)
+        current = page
+    }
+    print("on $current, behind: $history")
+
+    for _ in 0..<2 {
+        current = history.removeLast() ?? current
+        print("back to $current")
+    }
+    print(history)
+}

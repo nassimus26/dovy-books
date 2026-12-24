@@ -1,0 +1,17 @@
+fun main() {
+    // A stack: add at the end, take from the end.
+    var edits: List<String> = []
+    edits.add("write the title")
+    edits.add("add a chart")
+    edits.add("delete a page")
+    let undone = edits.removeLast() ?? "nothing"
+    print("undo: $undone")
+    print(edits)
+
+    // A queue: add at the end, take from the front.
+    var line = ["Ana", "Ben", "Cleo"]
+    line.add("Dan")
+    let served = line.removeAt(0)
+    print("serving $served")
+    print(line)
+}

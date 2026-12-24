@@ -1,0 +1,8 @@
+home/
+  notes.txt (12)
+  photos/
+    beach.jpg (420)
+    cat.jpg (310)
+  empty/
+742
+730

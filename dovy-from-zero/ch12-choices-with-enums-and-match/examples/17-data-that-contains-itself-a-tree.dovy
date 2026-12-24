@@ -1,0 +1,35 @@
+enum Item {
+    File(name: String, size: Int)
+    Folder(name: String, items: List<Item>)
+}
+
+fun totalSize(item: Item): Int = match item {
+    File(_, size) -> size
+    Folder(_, items) -> {
+        var sum = 0
+        for child in items {
+            sum += totalSize(child)
+        }
+        sum
+    }
+}
+
+fun show(item: Item, indent: String) {
+    match item {
+        File(name, size) -> print("$indent$name ($size)")
+        Folder(name, items) -> {
+            print("$indent$name/")
+            for child in items {
+                show(child, indent + "  ")
+            }
+        }
+    }
+}
+
+fun main() {
+    let photos = Item.Folder("photos", [Item.File("beach.jpg", 420), Item.File("cat.jpg", 310)])
+    let home = Item.Folder("home", [Item.File("notes.txt", 12), photos, Item.Folder("empty", [])])
+    show(home, "")
+    print(totalSize(home))
+    print(totalSize(photos))
+}

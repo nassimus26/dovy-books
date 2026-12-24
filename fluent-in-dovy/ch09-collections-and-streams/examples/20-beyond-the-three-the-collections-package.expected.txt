@@ -1,0 +1,9 @@
+[apple, fig, kiwi, pear]
+apple
+kiwi
+(fig, 310)
+[fig]
+[apple]
+[10, 20, 30, 40]
+10
+30

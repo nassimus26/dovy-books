@@ -1,0 +1,18 @@
+import collections.{Deque}
+
+fun main() {
+    var jobs = Deque<String>()
+    jobs.addLast("resize")
+    jobs.addLast("upload")
+    jobs.addFirst("urgent: invoice")
+    print(jobs)
+    print(jobs.removeFirst())
+    print(jobs.removeLast())
+    print("${jobs.count} left, next is ${jobs.first}")
+
+    var undo = Deque<String>()
+    undo.push("type a")
+    undo.push("type b")
+    print(undo.pop())
+    print(undo.peek())
+}

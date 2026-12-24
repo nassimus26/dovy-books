@@ -1,0 +1,23 @@
+import collections.{SortedMap, SortedSet}
+
+fun main() {
+    var prices = SortedMap<String, Int>()
+    prices["pear"] = 140
+    prices["apple"] = 120
+    prices["fig"] = 310
+    prices["kiwi"] = 95
+    print(prices.keys)
+    print(prices.firstKey)
+    print(prices.ceilingKey("grape"))
+    print(prices.floor("grape"))
+    print(prices.range("b", "k").keys)
+    print(prices.headMap("fig").keys)
+
+    var seen = SortedSet<Int>()
+    for n in [40, 10, 30, 10, 20] {
+        seen.add(n)
+    }
+    print(seen)
+    print(seen.first)
+    print(seen.ceiling(25))
+}

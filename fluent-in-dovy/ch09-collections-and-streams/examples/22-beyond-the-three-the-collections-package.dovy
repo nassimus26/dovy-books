@@ -1,0 +1,15 @@
+import collections.{LinkedList}
+
+fun main() {
+    var playlist = LinkedList<String>()
+    let intro = playlist.linkLast("Intro")
+    let verse = playlist.linkLast("Verse")
+    playlist.addLast("Outro")
+    playlist.insertAfter(verse, "Chorus")
+    print(playlist)
+    playlist.moveToBack(intro)
+    print(playlist)
+    print(playlist.remove(verse))
+    print(playlist.isLive(verse))
+    print(playlist)
+}

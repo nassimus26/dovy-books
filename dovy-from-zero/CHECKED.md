@@ -6,12 +6,12 @@ The companion files come from the manuscript of *Dovy from Zero*. The table reco
 
 | | Programs |
 |---|---:|
-| Run, and the output is the one the book prints | 337 |
+| Run, and the output is the one the book prints | 341 |
 | Run with the keyboard input the book shows, and the output is the one the book prints | 9 |
 | Does not compile on purpose, and the compiler's message is the one the book prints | 56 |
 | Stops with a failure, an error or a failing test on purpose, as the book prints | 22 |
 | A server, or a program that draws random numbers: checked with `dovy check`, and its tests run with `dovy test` | 8 |
-| **Programs and projects** | **432** |
+| **Programs and projects** | **436** |
 
 ## Remarks
 
@@ -189,6 +189,7 @@ Solutions whose code differs from the older print, taken from the manuscript: 5.
 | `examples/24-choosing-a-collection-and-what-it-costs` | dovy run | output matches |
 | `examples/25-text-as-characters` | dovy run | output matches |
 | `examples/26-text-as-characters` | dovy run | output matches |
+| `examples/27-two-more-shapes-the-stack-and-the-queue` | dovy run | output matches |
 | `project-collections` | dovy run | output matches |
 
 ## ch08-when-a-value-is-missing
@@ -293,6 +294,7 @@ Solutions whose code differs from the older print, taken from the manuscript: 5.
 | `examples/14-two-enums-you-already-know` | dovy run | output matches |
 | `examples/15-two-enums-you-already-know` | dovy run | output matches |
 | `examples/16-a-bigger-example-a-vending-machine` | dovy run | output matches |
+| `examples/17-data-that-contains-itself-a-tree` | dovy run | output matches |
 
 ## ch13-traits-shared-abilities
 
@@ -511,6 +513,7 @@ Solutions whose code differs from the older print, taken from the manuscript: 5.
 | `solutions/07.7-two-clubs` | dovy run | output matches |
 | `solutions/07.8-palindromes-and-letter-counts` | dovy run | output matches |
 | `solutions/07.9-letters-and-low-marks` | dovy run | output matches |
+| `solutions/07.10-the-way-back` | dovy run | output matches |
 
 ## ch08-when-a-value-is-missing
 
@@ -578,6 +581,7 @@ Solutions whose code differs from the older print, taken from the manuscript: 5.
 | `solutions/12.6-a-new-way-to-pay/part-2` | dovy run | output matches |
 | `solutions/12.7-a-safe-division` | dovy run | output matches |
 | `solutions/12.8-restocking-the-machine` | dovy run | output matches |
+| `solutions/12.9-counting-files` | dovy run | output matches |
 
 ## ch13-traits-shared-abilities
 

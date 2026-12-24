@@ -1,0 +1,37 @@
+enum Item {
+    File(name: String, size: Int)
+    Folder(name: String, items: List<Item>)
+}
+
+fun countFiles(item: Item): Int = match item {
+    File(_, _) -> 1
+    Folder(_, items) -> {
+        var count = 0
+        for child in items {
+            count += countFiles(child)
+        }
+        count
+    }
+}
+
+fun largest(item: Item): Int = match item {
+    File(_, size) -> size
+    Folder(_, items) -> {
+        var best = 0
+        for child in items {
+            let size = largest(child)
+            if size > best {
+                best = size
+            }
+        }
+        best
+    }
+}
+
+fun main() {
+    let photos = Item.Folder("photos", [Item.File("beach.jpg", 420), Item.File("cat.jpg", 310)])
+    let home = Item.Folder("home", [Item.File("notes.txt", 12), photos, Item.Folder("empty", [])])
+    print(countFiles(home))
+    print(largest(home))
+    print(countFiles(Item.Folder("empty", [])))
+}

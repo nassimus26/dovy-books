@@ -1,0 +1,5 @@
+2
+4
+1 checkout is down
+2 slow search
+3 typo on the home page
