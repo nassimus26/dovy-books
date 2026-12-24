@@ -6,18 +6,18 @@ The companion files come from the manuscript of *Fluent in Dovy*. The table reco
 
 | | Programs |
 |---|---:|
-| Run, and the output is the one the book prints | 145 |
+| Run, and the output is the one the book prints | 147 |
 | Does not compile on purpose, and the compiler's message is the one the book prints | 30 |
 | Stops with a failure, an error or a failing test on purpose, as the book prints | 17 |
-| Run, and the output is the one the book prints, apart from numbers that depend on the machine or the run (timings, dates, allocation counts, object identities) | 2 |
+| Run, and the output is the one the book prints, apart from numbers that depend on the machine or the run (timings, dates, allocation counts, object identities) | 3 |
 | Run to its end; the book prints no output for it | 3 |
 | A library without `main`: checked with `dovy check` | 1 |
 | A server, or a program that draws random numbers: checked with `dovy check`, and its tests run with `dovy test` | 4 |
 | Checked with `dovy check`, not run: the program needs something this check does not provide (named in its row) | 5 |
 | Included, not run: needs what its row names | 4 |
-| **Programs and projects** | **211** |
+| **Programs and projects** | **214** |
 
-24 listings in other languages are kept beside the programs as the originals the book prints. They are not run by this package.
+25 listings in other languages are kept beside the programs as the originals the book prints. They are not run by this package.
 
 ## Remarks
 
@@ -80,7 +80,8 @@ The companion files come from the manuscript of *Fluent in Dovy*. The table reco
 | `examples/13-durations` | dovy run | output matches |
 | `examples/14-dates-times-and-time-zones` | dovy run | output matches |
 | `examples/15-zones-and-daylight-saving` | dovy run | output matches |
-| `examples/16-tuples-and-type-aliases` | dovy run | output matches |
+| `examples/16-dates-in-the-reader-s-language` | dovy run | output matches |
+| `examples/17-tuples-and-type-aliases` | dovy run | output matches |
 
 ## ch04-null-safety
 
@@ -256,7 +257,8 @@ The companion files come from the manuscript of *Fluent in Dovy*. The table reco
 | `examples/03-names-unknown-fields-enums-and-untyped-json` | dovy run | output matches |
 | `examples/04-calling-other-services` | dovy check (server) | checks |
 | `examples/05-other-formats` | dovy run | output matches |
-| `examples/06-ignoring-and-renaming-a-field` | dovy run | output matches |
+| `examples/06-text-formats-csv-toml-yaml-and-xml` | dovy run | output matches |
+| `examples/07-ignoring-and-renaming-a-field` | dovy run | output matches |
 | `project-contacts` | dovy check, dovy test (server) | checks: ok. 3 passed, 0 failed |
 | `project-rates` | dovy check, dovy test (server) | checks: ok. 2 passed, 0 failed |
 | `project-shop` | dovy run | output matches |
@@ -279,6 +281,7 @@ The companion files come from the manuscript of *Fluent in Dovy*. The table reco
 | `examples/11-no-data-races` | dovy run | output matches |
 | `examples/12-parameterised-sql` | dovy run | output matches |
 | `examples/13-secrets` | dovy run | output matches |
+| `examples/14-identifiers-fingerprints-and-passwords` | dovy run | output matches |
 | `site` |  | not run: needs the page server (`dovy serve`) and a database |
 
 ## ch16-data-and-databases
@@ -312,7 +315,7 @@ The companion files come from the manuscript of *Fluent in Dovy*. The table reco
 | `examples/02-memory-without-a-garbage-collector` | dovy run | output matches |
 | `examples/03-checks-that-stay-on-and-what-the-optimizer-did` | dovy run | failure matches |
 | `examples/04-checks-that-stay-on-and-what-the-optimizer-did` | dovy run | runs to its end |
-| `examples/05-measure-the-right-thing` | dovy run | output matches |
+| `examples/05-measure-the-right-thing` | dovy run | output matches, machine-dependent numbers aside |
 
 ## ch19-porting-a-real-application
 

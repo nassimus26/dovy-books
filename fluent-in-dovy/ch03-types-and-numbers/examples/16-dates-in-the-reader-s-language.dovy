@@ -1,0 +1,14 @@
+import i18n.{Locale}
+import time.{Date}
+
+fun main() {
+    let due = Date(2026, 3, 14)
+    for tag in ["en", "fr", "de", "es"] {
+        let locale = Locale(tag)
+        print("$tag: ${due.format("EEEE d MMMM yyyy", locale = locale)}")
+    }
+    print(due.format("dd MMM yyyy", locale = Locale("fr-CA")))
+    print(Locale("it").monthName(3))
+    print(Locale("xx").monthName(3))
+    print(Date.parse("14 mars 2026", "d MMMM yyyy", locale = Locale("fr")))
+}

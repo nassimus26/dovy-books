@@ -1,0 +1,16 @@
+name,price,stock
+"apple, red",1.5,3
+"say ""hi""",2,
+
+true
+Ok([Item(name=pear, price=0.5, stock=null)])
+Err(line 2, `price`: `cheap` is not a number)
+Ok(Settings(name=shop, port=9000, pool=Pool(maxSize=50)))
+true
+Err($.port: expected a whole number, found a string)
+<item>
+  <name>ink &amp; pen</name>
+  <price>2</price>
+</item>
+
+Ok(Item(name=ink, price=2, stock=null))

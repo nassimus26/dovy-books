@@ -1,0 +1,31 @@
+import csv
+import toml
+import xml
+import yaml
+
+value Item(pub name: String, pub price: f64, pub stock: Int? = null)
+
+value Pool(pub maxSize: Int = 20)
+
+value Settings(pub name: String, pub port: Int, pub pool: Pool = Pool())
+
+fun main() {
+    // CSV: a table, one value per line.
+    let items = [Item("apple, red", 1.5, 3), Item("say \"hi\"", 2.0)]
+    let table = csv.encode(items)
+    print(table.replace("\r", ""))
+    print(csv.decode<Item>(table) == Ok(items))
+    print(csv.decode<Item>("name;price\npear;0.5", separator = ';'))
+    print(csv.decode<Item>("name,price\npear,cheap"))
+
+    // TOML and YAML: the same settings, written two ways.
+    let fromToml = toml.decode<Settings>("name = \"shop\"\nport = 9000\n\n[pool]\nmaxSize = 50\n")
+    let fromYaml = yaml.decode<Settings>("name: shop\nport: 9000\npool:\n  maxSize: 50\n")
+    print(fromToml)
+    print(fromToml == fromYaml)
+    print(toml.decode<Settings>("name = \"shop\"\nport = \"nine\"\n"))
+
+    // XML: for the systems that speak it.
+    print(xml.encode(Item("ink & pen", 2.0), root = "item", pretty = true))
+    print(xml.decode<Item>("<item><name>ink</name><price>2</price></item>"))
+}
