@@ -1,0 +1,19 @@
+fun main() {
+    let note = "Call Ana on 2026-03-14 or Ben on 2026-04-02. Budget: 1200 euros."
+
+    let date = Regex(r"\d{4}-\d{2}-\d{2}")
+    print(date.find(note)?.value ?? "no date")
+    print(date.findAll(note).map { it.value })
+    print(date.replace(note, "(a date)"))
+
+    let amount = Regex(r"(\d+) euros")
+    let m = amount.find(note)
+    if m != null {
+        print("amount: ${m.group(1) ?? "?"}")
+    }
+
+    let code = Regex(r"[A-Z]{2}-\d{3}")
+    for text in ["AB-123", "ab-123", "AB-1234"] {
+        print("$text: ${code.matches(text)}")
+    }
+}

@@ -1,0 +1,7 @@
+2026-03-14
+[2026-03-14, 2026-04-02]
+Call Ana on (a date) or Ben on (a date). Budget: 1200 euros.
+amount: 1200
+AB-123: true
+ab-123: false
+AB-1234: false

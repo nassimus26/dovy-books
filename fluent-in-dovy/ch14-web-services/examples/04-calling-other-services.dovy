@@ -1,0 +1,50 @@
+import http
+import http.{HttpError, Response, Router, Server}
+import json
+
+@Derive(Json)
+value Rate(pub currency: String, pub perEuro: f64)
+
+fun rates(): Router = Router()
+    .get("/rates/{currency}") { req ->
+        match req.param("currency") {
+            "usd" -> Response.json(Rate("usd", 1.08))
+            "slow" -> {
+                sleep(300ms)
+                Response.text("late")
+            }
+            else -> Response.notFound("no such currency")
+        }
+    }
+    .post("/echo") { req -> Response.text("got ${req.bodyText().ok() ?? ""}") }
+
+fun main(): Result<Unit, HttpError> {
+    let server = Server(host = "127.0.0.1", port = 0, workers = 2).bind()?
+    let serving = async { server.serve(rates(), connections = 5) }
+    let base = "http://127.0.0.1:${server.port}"
+
+    // 1. A GET, and the body decoded into a value.
+    let reply = http.get("$base/rates/usd")?
+    print("${reply.status} ${reply.header("content-type") ?? "-"}")
+    print(json.decode<Rate>(reply.bodyText().ok() ?? ""))
+
+    // 2. A status that is not a success is still a response, not an error.
+    let missing = http.get("$base/rates/xyz")?
+    print("${missing.status} ${missing.bodyText().ok() ?? ""}")
+
+    // 3. A POST with a body.
+    let echo = http.postText("$base/echo", "hello")?
+    print(echo.bodyText().ok() ?? "")
+
+    // 4. Every outgoing call gets a limit.
+    let late = timeout(100ms) { http.get("$base/rates/slow") }
+    print(if late == null then "gave up after 100 ms" else "answered")
+
+    // 5. Nobody listening: the error is a value.
+    match http.get("http://127.0.0.1:1/") {
+        Ok(r) -> print(r.status)
+        Err(e) -> print("no connection")
+    }
+    server.close()
+    return Ok(())
+}

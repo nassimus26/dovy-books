@@ -1,0 +1,2 @@
+$ dovy test
+test result: ok. 2 passed, 0 failed; 0.36 s

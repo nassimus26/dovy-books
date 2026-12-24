@@ -1,0 +1,34 @@
+import web
+
+@Derive(Json)
+value Rate(pub currency: String, pub perEuro: f64)
+
+// The calls this program makes, as a trait. The compiler writes `RatesClient`.
+@HttpClient
+trait Rates {
+    @Get("/rates/{currency}")
+    fun rate(currency: String): Result<Rate?>
+}
+
+fun inDollars(rates: any Rates, euros: f64): Result<f64> {
+    let rate = rates.rate("usd")? ?? return Ok(0.0)
+    return Ok(euros * rate.perEuro)
+}
+
+fun main() {
+    print("run `dovy test`")
+}
+
+test "euros become dollars at the provider's rate" {
+    test.http.on("GET", "https://rates.example.com/rates/usd")
+        .returns(200, "{\"currency\": \"usd\", \"perEuro\": 1.5}")
+    let rates: any Rates = RatesClient("https://rates.example.com")
+    assert inDollars(rates, 10.0)? == 15.0
+    assert test.http.requests.count == 1
+}
+
+test "an unknown currency is not an error" {
+    test.http.on("GET", "https://rates.example.com/rates/usd").returns(404, "")
+    let rates: any Rates = RatesClient("https://rates.example.com")
+    assert inDollars(rates, 10.0)? == 0.0
+}

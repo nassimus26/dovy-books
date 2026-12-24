@@ -1,0 +1,6 @@
+200 application/json
+Ok(Rate(currency=usd, perEuro=1.08))
+404 no such currency
+got hello
+gave up after 100 ms
+no connection

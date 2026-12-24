@@ -1,0 +1,8 @@
+fun main() {
+    let text = "Order A-1042 shipped. Order B-77 waits. Order C-9 is late."
+    let order = Regex(r"[A-Z]-\d+")
+    let all = order.findAll(text).map { it.value }
+    print(all)
+    print("${all.count} orders")
+    print(order.replace(text, "#"))
+}

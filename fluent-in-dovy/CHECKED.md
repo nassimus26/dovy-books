@@ -6,16 +6,16 @@ The companion files come from the manuscript of *Fluent in Dovy*. The table reco
 
 | | Programs |
 |---|---:|
-| Run, and the output is the one the book prints | 143 |
+| Run, and the output is the one the book prints | 145 |
 | Does not compile on purpose, and the compiler's message is the one the book prints | 30 |
 | Stops with a failure, an error or a failing test on purpose, as the book prints | 17 |
-| Run, and the output is the one the book prints, apart from numbers that depend on the machine or the run (timings, dates, allocation counts, object identities) | 3 |
+| Run, and the output is the one the book prints, apart from numbers that depend on the machine or the run (timings, dates, allocation counts, object identities) | 2 |
 | Run to its end; the book prints no output for it | 3 |
 | A library without `main`: checked with `dovy check` | 1 |
-| A server, or a program that draws random numbers: checked with `dovy check`, and its tests run with `dovy test` | 2 |
+| A server, or a program that draws random numbers: checked with `dovy check`, and its tests run with `dovy test` | 4 |
 | Checked with `dovy check`, not run: the program needs something this check does not provide (named in its row) | 5 |
 | Included, not run: needs what its row names | 4 |
-| **Programs and projects** | **208** |
+| **Programs and projects** | **211** |
 
 24 listings in other languages are kept beside the programs as the originals the book prints. They are not run by this package.
 
@@ -56,8 +56,9 @@ The companion files come from the manuscript of *Fluent in Dovy*. The table reco
 | `examples/06-functions-and-calls` | dovy run | output matches |
 | `examples/07-and-or-not` | dovy run | output matches |
 | `examples/08-if-is-an-expression-there-is-no-ternary` | dovy run | output matches |
-| `examples/09-what-runs-first-and-what-has-a-value` | dovy run | output matches |
-| `examples/10-string-templates` | dovy run | output matches |
+| `examples/09-loops` | dovy run | output matches |
+| `examples/10-what-runs-first-and-what-has-a-value` | dovy run | output matches |
+| `examples/11-string-templates` | dovy run | output matches |
 | `project-shop` | dovy run | compiler message matches: the book prints the start of the message |
 
 ## ch03-types-and-numbers
@@ -253,9 +254,11 @@ The companion files come from the manuscript of *Fluent in Dovy*. The table reco
 | `examples/01-a-router-and-a-server` | dovy check (server) | checks |
 | `examples/02-json-bodies` | dovy run | output matches |
 | `examples/03-names-unknown-fields-enums-and-untyped-json` | dovy run | output matches |
-| `examples/04-other-formats` | dovy run | output matches |
-| `examples/05-ignoring-and-renaming-a-field` | dovy run | output matches |
+| `examples/04-calling-other-services` | dovy check (server) | checks |
+| `examples/05-other-formats` | dovy run | output matches |
+| `examples/06-ignoring-and-renaming-a-field` | dovy run | output matches |
 | `project-contacts` | dovy check, dovy test (server) | checks: ok. 3 passed, 0 failed |
+| `project-rates` | dovy check, dovy test (server) | checks: ok. 2 passed, 0 failed |
 | `project-shop` | dovy run | output matches |
 
 ## ch15-scripts-plugins-and-the-web
@@ -309,7 +312,7 @@ The companion files come from the manuscript of *Fluent in Dovy*. The table reco
 | `examples/02-memory-without-a-garbage-collector` | dovy run | output matches |
 | `examples/03-checks-that-stay-on-and-what-the-optimizer-did` | dovy run | failure matches |
 | `examples/04-checks-that-stay-on-and-what-the-optimizer-did` | dovy run | runs to its end |
-| `examples/05-measure-the-right-thing` | dovy run | output matches, machine-dependent numbers aside |
+| `examples/05-measure-the-right-thing` | dovy run | output matches |
 
 ## ch19-porting-a-real-application
 

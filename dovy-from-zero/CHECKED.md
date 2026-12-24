@@ -6,12 +6,12 @@ The companion files come from the manuscript of *Dovy from Zero*. The table reco
 
 | | Programs |
 |---|---:|
-| Run, and the output is the one the book prints | 341 |
+| Run, and the output is the one the book prints | 343 |
 | Run with the keyboard input the book shows, and the output is the one the book prints | 9 |
 | Does not compile on purpose, and the compiler's message is the one the book prints | 56 |
 | Stops with a failure, an error or a failing test on purpose, as the book prints | 22 |
 | A server, or a program that draws random numbers: checked with `dovy check`, and its tests run with `dovy test` | 8 |
-| **Programs and projects** | **436** |
+| **Programs and projects** | **438** |
 
 ## Remarks
 
@@ -355,6 +355,7 @@ Solutions whose code differs from the older print, taken from the manuscript: 5.
 | `examples/13-json` | dovy run | output matches |
 | `examples/14-choosing-what-to-do-with-an-error` | dovy run | output matches |
 | `examples/15-running-dovy-scripts-from-a-program` | dovy run | output matches |
+| `examples/16-finding-a-pattern-in-text` | dovy run | output matches |
 
 ## ch17-doing-several-things-at-once
 
@@ -631,6 +632,7 @@ Solutions whose code differs from the older print, taken from the manuscript: 5.
 | `solutions/16.6-tags-on-contacts` | dovy run | output matches |
 | `solutions/16.7-load-or-start-empty` | dovy run | output matches |
 | `solutions/16.8-a-script-with-a-typo` | dovy run | output matches |
+| `solutions/16.9-order-numbers` | dovy run | output matches |
 
 ## ch17-doing-several-things-at-once
 
