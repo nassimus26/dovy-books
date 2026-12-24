@@ -1,0 +1,22 @@
+import math.{Random, PI}
+
+fun main() {
+    let x = 2.0
+    print("${x.sqrt()} ${(-3.5).abs()} ${x.pow(10.0)} ${(3.0).hypot(4.0)}")
+    print("${(1.0).exp()} ${(100.0).log10()} ${(8.0).log2()} ${(PI / 2.0).sin()} ${(0.0).cos()}")
+    print("${(2.5).floor()} ${(2.5).ceil()} ${(-2.7).trunc()}")
+    print("${min(3, 8)} ${max(3, 8)} ${clamp(12, 0, 10)} ${[4, 1, 7].max()}")
+    let nan = 0.0 / 0.0
+    print("${nan.isNaN} ${nan == nan}")
+
+    let flags = 0b1100
+    print("${flags & 0b1010} ${flags | 0b0011} ${flags ^ 0b1010} ${~flags}")
+    print("${1 << 10} ${1024 >> 3} ${-16 >> 2}")
+    let high: u8 = 0xF0
+    print("${high >> 4} ${~high}")
+
+    let rng = Random(seed = 7)
+    print("${rng.below(6)} ${rng.between(10, 20)} ${rng.bool()} ${rng.double():.4}")
+    print(rng.pick(["red", "green", "blue"]))
+    print(rng.shuffled([1, 2, 3, 4, 5]))
+}

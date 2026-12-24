@@ -17,4 +17,3 @@ fun main() {
     }
     print(math.factorial(25))
 }
-// This program ends with an error on purpose: see the expected output.

@@ -9,7 +9,6 @@ $ dovy run -- done 1
 $ dovy run -- done 3
 $ dovy run -- clear
 $ dovy run -- all
-$ dovy run -- help
 added: [ ] 1. buy milk
 added: [ ] 2. call Ada
 added: [ ] 3. water the plants
@@ -18,10 +17,3 @@ well done: [x] 3. water the plants
 cleared 2 done tasks
 [ ] 2. call Ada
 1 left to do
-todo                 show the tasks still to do
-todo all             show every task
-todo add TITLE       add a task
-todo done NUMBER     mark a task as done
-todo remove NUMBER   delete a task
-todo clear           delete every task that is done
-todo help            show this help

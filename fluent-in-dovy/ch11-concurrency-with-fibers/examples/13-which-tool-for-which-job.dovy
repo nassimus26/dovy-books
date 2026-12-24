@@ -1,0 +1,47 @@
+import sync.{Atomic, Counter}
+
+enum Message {
+    Deposit(amount: Int)
+    Balance(reply: Channel<Int>)
+}
+
+fun account(mailbox: Channel<Message>) {
+    var balance = 0
+    for message in mailbox {
+        match message {
+            Deposit(amount) -> {
+                balance += amount
+            }
+            Balance(reply) -> reply.send(balance)
+        }
+    }
+}
+
+fun main() {
+    let hits = Counter()
+    let highest = Atomic<Int>(0)
+    let mailbox = Channel<Message>(capacity = 8)
+    let owner = async { account(mailbox) }
+
+    let squares = [1, 2, 3, 4].parMap(limit = 2) { n ->
+        hits.increment()
+        mailbox.send(Message.Deposit(n))
+        n * n
+    }
+    highest.store(squares.max() ?? 0)
+
+    let reply = Channel<Int>(capacity = 1)
+    mailbox.send(Message.Balance(reply))
+    print("squares $squares, hits ${hits.sum()}, highest ${highest.load()}, balance ${reply.receive()}")
+    mailbox.close()
+    await owner
+
+    let background = TaskScope()
+    background.spawn {
+        sleep(10ms)
+        hits.increment()
+    }
+    background.join()
+    background.close()
+    print("hits ${hits.sum()}")
+}

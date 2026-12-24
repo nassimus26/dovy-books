@@ -1,0 +1,16 @@
+import fs
+import fs.{File}
+
+fun firstLine(path: String): Result<String> {
+    use file = File.open(path)?
+    let line = file.readLine()? ?? return Ok("(empty file)")
+    return Ok(line)
+}
+
+fun main(): Result<Unit> {
+    fs.writeText("diary.txt", "Monday: rain\nTuesday: sun\n")?
+    fs.writeText("empty.txt", "")?
+    print(firstLine("diary.txt")?)
+    print(firstLine("empty.txt")?)
+    return Ok(())
+}

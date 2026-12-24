@@ -1,0 +1,20 @@
+value Score(player: String, points: Int)
+
+value BadLine(number: Int, text: String) : Error {
+    get message: String = "line $number is not 'name points': $text"
+}
+
+fun parseLine(number: Int, line: String): Result<Score, BadLine> {
+    let parts = line.trim().split(" ")
+    if parts.count != 2 {
+        return Err(BadLine(number, line))
+    }
+    let points = parts[1].toInt() ?? return Err(BadLine(number, line))
+    return Ok(Score(parts[0], points))
+}
+
+fun main() {
+    print(parseLine(1, "ada 12"))
+    print(parseLine(2, "bob seven"))
+    print(parseLine(3, "just-a-name"))
+}

@@ -1,6 +1,6 @@
-error: cannot find `width`
- --> src/main.dovy:2:11
+error: cannot find `message`
+ --> src/main.dovy:7:11
   |
-2 |     print(width)
-  |           ^^^^^
+7 |     print(message)
+  |           ^^^^^^^
 error: could not compile `functions`: 1 error

@@ -1,0 +1,17 @@
+fun makeCounter(): () -> Int {
+    var count = 0
+    return {
+        count += 1
+        count
+    }
+}
+
+fun main() {
+    let next = makeCounter()
+    print(next())
+    print(next())
+    print(next())
+
+    let other = makeCounter()
+    print(other())
+}

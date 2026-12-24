@@ -1,0 +1,3 @@
+{"login":"ada","age":36}
+5 bytes
+Ok(User(name=ada, password=, age=36))

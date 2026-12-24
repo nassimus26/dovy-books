@@ -1,0 +1,12 @@
+value Score(player: String, points: Int)
+
+fun addBonus(s: Score) {
+    s.points += 10
+}
+
+fun main() {
+    var mine = Score("Ada", 50)
+    addBonus(mine)
+    print(mine)
+}
+// This program does not compile on purpose: see the expected message.

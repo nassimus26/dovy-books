@@ -1,0 +1,22 @@
+value Item(name: String, grams: Int)
+
+class Box(pub var grams: Int)
+
+fun refill(items: inout List<Item>) {
+    items.add(Item("rice", 500))
+}
+
+fun main() {
+    var items = [Item("flour", 1000), Item("sugar", 250)]
+    var itemsCopy = items
+    itemsCopy[0].grams = 0
+    print("items: ${items[0].grams}, copy: ${itemsCopy[0].grams}")
+
+    var boxes = [Box(1000), Box(250)]
+    var boxesCopy = boxes
+    boxesCopy[0].grams = 0
+    print("boxes: ${boxes[0].grams}, copy: ${boxesCopy[0].grams}")
+
+    refill(&items)
+    print(items.count)
+}

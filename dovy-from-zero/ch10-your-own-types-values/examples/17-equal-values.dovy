@@ -1,0 +1,11 @@
+value Point(x: Int, y: Int)
+
+fun main() {
+    let visited: Set<Point> = [Point(1, 2), Point(3, 4), Point(1, 2)]
+    print(visited.count)
+    print(visited.contains(Point(3, 4)))
+
+    let names: Map<Point, String> = [Point(0, 0): "origin", Point(1, 0): "east"]
+    print(names[Point(0, 0)] ?? "unnamed")
+    print(names[Point(9, 9)] ?? "unnamed")
+}

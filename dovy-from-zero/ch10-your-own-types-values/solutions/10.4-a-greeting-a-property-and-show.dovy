@@ -6,11 +6,16 @@ value Pet(name: String, kind: String, age: Int) {
     pub fun show(): String = "$name ($kind, $age years)"
 }
 
+fun Pet.isSenior(): Bool = age >= 10
+
 fun main() {
     let tom = Pet("Tom", "cat", 3)
     let nemo = Pet("Nemo", "fish", 1)
+    let rex = Pet("Rex", "dog", 12)
     print(tom.greeting())
     print("Is Tom young? ${tom.isYoung}")
     print("Is Nemo young? ${nemo.isYoung}")
     print(tom)
+    print("Is Rex senior? ${rex.isSenior()}")
+    print("Is Tom senior? ${tom.isSenior()}")
 }

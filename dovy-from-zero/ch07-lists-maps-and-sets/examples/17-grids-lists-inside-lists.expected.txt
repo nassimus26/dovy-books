@@ -1,0 +1,6 @@
+O
+. . O
+X X X
+. . .
+X wins on row 1
+5 free cells

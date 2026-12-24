@@ -1,0 +1,11 @@
+fun greet(name: String, greeting: String = "Hello", times: Int = 1) {
+    for i in 1..times {
+        print("$greeting, $name!")
+    }
+}
+
+fun main() {
+    greet("Ada")
+    greet("Ada", times = 2)
+    greet("Bo", greeting = "Welcome")
+}

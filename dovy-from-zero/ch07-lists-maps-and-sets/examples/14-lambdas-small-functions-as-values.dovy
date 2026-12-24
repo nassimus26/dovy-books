@@ -1,0 +1,14 @@
+fun main() {
+    let numbers = [1, 2, 3, 4, 5]
+
+    let even = numbers.filter { it % 2 == 0 }
+    let tens = even.map { it * 10 }
+    let total = tens.sum()
+    print(even)
+    print(tens)
+    print(total)
+
+    print(numbers.filter { it % 2 == 0 }.map { it * 10 }.sum())
+
+    print(numbers.fold(0) { result, n -> result + n * n })
+}

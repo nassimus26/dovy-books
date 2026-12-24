@@ -1,0 +1,5 @@
+Ada: 15
+failure: division by zero
+  at average  src/main.dovy:2
+  at report   src/main.dovy:6
+  at main     src/main.dovy:11

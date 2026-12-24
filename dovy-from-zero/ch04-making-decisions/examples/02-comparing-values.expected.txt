@@ -1,1 +1,3 @@
-Adult: true
+false
+0.30000000000000004
+true

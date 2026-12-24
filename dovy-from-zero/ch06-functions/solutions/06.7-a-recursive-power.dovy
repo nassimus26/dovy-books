@@ -1,0 +1,8 @@
+fun power(base: Int, exponent: Int): Int =
+    if exponent == 0 then 1 else base * power(base, exponent - 1)
+
+fun main() {
+    print(power(2, 10))
+    print(power(5, 3))
+    print(power(7, 0))
+}

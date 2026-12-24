@@ -1,0 +1,8 @@
+fun main() {
+    var cutoff = 2
+    let now = [1, 2, 3, 4].filter { it > cutoff }
+    let later = [1, 2, 3, 4].lazy().filter { it > cutoff }
+    cutoff = 3
+    print("${now.count} ${now.count}")
+    print("${later.toList()} ${later.toList()}")
+}

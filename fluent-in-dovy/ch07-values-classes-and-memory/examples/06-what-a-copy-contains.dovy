@@ -1,0 +1,9 @@
+@Data
+class Task(pub var title: String, pub var done: Bool = false)
+
+fun main() {
+    let tasks = [Task("write"), Task("test")]
+    let independent = tasks.map { it.copy() }
+    tasks[0].done = true
+    print("${tasks[0].done} ${independent[0].done} ${tasks[0] === independent[0]}")
+}

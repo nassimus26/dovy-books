@@ -1,0 +1,12 @@
+import time.{Date}
+
+fun main() {
+    for typed in ["2026-02-28", "2026-02-31", "next week"] {
+        let date = Date.parse(typed)
+        if date != null {
+            print("$typed is a ${date.dayOfWeek}")
+        } else {
+            print("$typed is not a date")
+        }
+    }
+}

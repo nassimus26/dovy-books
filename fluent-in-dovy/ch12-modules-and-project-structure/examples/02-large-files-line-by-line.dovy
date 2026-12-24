@@ -1,0 +1,34 @@
+import fs
+import fs.{File}
+import os
+
+fun writeLog(path: String, steps: Int): Result<Unit> {
+    use out = File.create(path)?
+    for i in 1..steps {
+        out.writeLine(if i % 3 == 0 then "ERROR step $i" else "INFO step $i")?
+    }
+    out.finish()?
+    return Ok(())
+}
+
+fun countErrors(path: String): Result<Int> {
+    use file = File.open(path)?
+    let n = file.lines().filter { it.startsWith("ERROR") }.countAll()?
+    return Ok(n)
+}
+
+fun firstError(path: String): Result<String?> {
+    use file = File.open(path)?
+    return Ok(file.lines().filter { it.startsWith("ERROR") }.first()?)
+}
+
+fun main(): Result<Unit> {
+    let dir = fs.join(os.tempDir(), "dovy-logs")
+    fs.createDir(dir)?
+    let path = fs.join(dir, "app.log")
+    writeLog(path, 10)?
+    print(countErrors(path)?)
+    print(firstError(path)?)
+    fs.removeAll(dir)?
+    return Ok(())
+}

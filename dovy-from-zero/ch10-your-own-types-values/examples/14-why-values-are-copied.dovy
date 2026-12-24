@@ -1,0 +1,14 @@
+value Score(player: String, points: Int)
+
+fun withBonus(s: Score): Score {
+    var copy = s
+    copy.points += 10
+    return copy
+}
+
+fun main() {
+    let mine = Score("Ada", 50)
+    let better = withBonus(mine)
+    print(mine)
+    print(better)
+}

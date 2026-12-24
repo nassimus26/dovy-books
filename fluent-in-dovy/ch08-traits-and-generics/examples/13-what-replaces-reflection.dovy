@@ -1,0 +1,15 @@
+value Customer(id: Int, name: String, city: String)
+class Sensor(pub room: String, pub var celsius: f64)
+
+fun fieldsOf<T>(x: T): Map<String, String> {
+    var out: Map<String, String> = [:]
+    comptime for f in T.fields {
+        out[f.name] = "${x.get(f)}"
+    }
+    return out
+}
+
+fun main() {
+    print(fieldsOf(Customer(7, "Ada", "Leeds")))
+    print(fieldsOf(Sensor("kitchen", 19.5)))
+}

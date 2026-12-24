@@ -1,0 +1,12 @@
+fun main() {
+    let prices = [5, 12, 8, 30]
+    var limit = 10
+    let expensive = { price: Int -> price > limit }
+    print(prices.filter(expensive))
+    limit = 20
+    print(prices.filter(expensive))
+
+    var total = 0
+    prices.forEach { total += it }
+    print(total)
+}

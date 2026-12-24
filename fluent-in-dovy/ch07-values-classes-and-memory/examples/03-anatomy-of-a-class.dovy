@@ -1,0 +1,46 @@
+fun trace(step: String, v: Int): Int {
+    print("  $step")
+    return v
+}
+
+class Thermostat(
+    pub room: String,                    // read-only field, public
+    pub var target: Int = 20,            // public, assignable
+    pub(read) var readings: Int = 0,     // readable everywhere, written only here
+    limit: Int = 30,                     // private: the default
+) {
+    var last: Int = trace("field default", 0)
+
+    init {
+        require(target <= limit, "target above the limit")
+        print("  init")
+    }
+
+    pub static const UNIT: String = "C"
+    pub static fun forKitchen(): Thermostat = Thermostat("kitchen", target = 18)
+
+    pub get label: String = "$room: $target$UNIT"
+
+    pub get offset: Int = target - 20
+    pub set offset(v) {
+        target = 20 + v
+    }
+
+    pub lazy let history: List<Int> = List.generate(trace("lazy history", 3)) { i -> i }
+
+    pub fun record(value: Int) {
+        last = value
+        readings += 1
+    }
+}
+
+fun main() {
+    print("constructing")
+    let t = Thermostat.forKitchen()
+    print("constructed")
+    t.record(19)
+    t.offset = 2
+    print("${t.label} readings=${t.readings}")
+    print(t.history)
+    print(t.history.count)
+}

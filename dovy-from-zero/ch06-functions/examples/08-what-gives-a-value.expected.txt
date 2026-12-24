@@ -1,0 +1,2 @@
+250 is big (2 hundreds)
+7 is small

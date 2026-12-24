@@ -1,0 +1,8 @@
+fun main() {
+    let price = 8
+    let count = 3
+    let isMember = false
+    print(price * count + 2 > 25 or isMember and count > 5)
+    print(not price > 10)
+    print((price + 2) * count)
+}

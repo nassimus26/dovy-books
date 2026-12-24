@@ -1,0 +1,51 @@
+import json
+import json.{JsonValue}
+
+@Derive(Json)
+enum Plan {
+    Free
+    Pro
+}
+
+@Derive(Json)
+enum Payment {
+    Card(last4: String)
+    Transfer(iban: String)
+    Cash
+}
+
+@Derive(Json)
+@Naming(NamingStyle.Snake)
+value Account(
+    id: Int,
+    @Name("display") fullName: String,
+    plan: Plan = Plan.Free,
+    createdAt: String = "",
+    payment: Payment = Payment.Cash,
+    @Skip cached: Int = 0,
+)
+
+@Derive(Json)
+@Strict
+value Login(user: String, password: String)
+
+fun main() {
+    let text = "{\"id\": 7, \"display\": \"Ada\", \"plan\": \"Pro\", \"created_at\": \"2026-01-05\", \"vip\": true}"
+    print(json.decode<Account>(text))
+    print(json.encode(Account(8, "Bob", Plan.Free, "2026-02-01", Payment.Card("4242"), 5)))
+    print(json.decode<Account>("{\"id\": 7, \"display\": \"Ada\", \"plan\": \"Gold\"}"))
+    print(json.decode<Login>("{\"user\": \"ada\", \"password\": \"x\", \"admin\": true}"))
+
+    match json.parse("{\"kind\": \"order\", \"lines\": [{\"sku\": \"pen\", \"qty\": 2}], \"total\": 3.5}") {
+        Ok(doc) -> {
+            print(doc.get("kind"))
+            print(doc.get("lines")?.at(0)?.get("qty"))
+            print(doc.get("missing"))
+            match doc.get("total") {
+                JsonValue.Number(n) -> print(n * 2.0)
+                else -> print("no total")
+            }
+        }
+        Err(e) -> print(e)
+    }
+}

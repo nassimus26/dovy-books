@@ -1,17 +1,17 @@
 # What was checked
 
-Every program of this folder was built from the manuscript of *Dovy from Zero* and checked with `dovy 0.4.0`, one at a time, each as the book runs it: a single program as `src/main.dovy` of a project, a project in its own folder.
+The companion files come from the manuscript of *Dovy from Zero*. The table records the checks performed with `dovy 0.5.0` and identifies examples omitted from execution.
 
 ## Totals
 
 | | Programs |
 |---|---:|
-| Run, and the output is the one the book prints | 294 |
+| Run, and the output is the one the book prints | 337 |
 | Run with the keyboard input the book shows, and the output is the one the book prints | 9 |
-| Does not compile on purpose, and the compiler's message is the one the book prints | 54 |
-| Stops with a failure, an error or a failing test on purpose, as the book prints | 18 |
+| Does not compile on purpose, and the compiler's message is the one the book prints | 56 |
+| Stops with a failure, an error or a failing test on purpose, as the book prints | 22 |
 | A server, or a program that draws random numbers: checked with `dovy check`, and its tests run with `dovy test` | 8 |
-| **Programs and projects** | **383** |
+| **Programs and projects** | **432** |
 
 ## Remarks
 
@@ -20,9 +20,9 @@ Every program of this folder was built from the manuscript of *Dovy from Zero* a
 
 ## Solutions given whole
 
-The book prints only the changed part of these solutions. Here each is the whole program: 2.2, 4.6, 7.6, 9.3, 9.4, 9.6, 10.1, 11.4, 11.7, 12.6, 12.8, 13.2, 13.3, 13.6, 14.3, 15.5, 16.5, 16.6, 17.4, 17.9, 18.3, 18.5, 18.6, 19.2.
+The book prints only the changed part of these solutions. Here each is the whole program: 2.2, 4.6, 7.9, 9.3, 9.4, 9.6, 10.1, 11.4, 11.8, 12.6, 12.8, 13.2, 13.3, 13.6, 14.3, 15.5, 16.5, 16.6, 17.4, 17.9, 18.3, 19.2.
 
-Solutions whose code differs from the older print, taken from the manuscript: 0.1, 19.3.
+Solutions whose code differs from the older print, taken from the manuscript: 5.5, 10.4, 19.3, 19.5.
 
 
 ## ch00-preface
@@ -100,17 +100,20 @@ Solutions whose code differs from the older print, taken from the manuscript: 0.
 |---|---|---|
 | `examples/01-comparing-values` | dovy run | output matches |
 | `examples/02-comparing-values` | dovy run | output matches |
-| `examples/03-combining-conditions-and-or-not` | dovy run | output matches |
-| `examples/04-choosing-a-path-with-if` | dovy run | output matches |
-| `examples/05-choosing-a-path-with-if` | dovy run | output matches |
-| `examples/06-choosing-a-path-with-if` | dovy run | output matches |
-| `examples/07-if-gives-a-value` | dovy run | output matches |
-| `examples/08-if-gives-a-value` | dovy run | output matches |
-| `examples/09-if-gives-a-value` | dovy run | output matches |
-| `examples/10-decisions-inside-decisions-and-match` | dovy run | output matches |
-| `examples/11-decisions-inside-decisions-and-match` | dovy run | output matches |
-| `examples/12-decisions-inside-decisions-and-match` | dovy run | output matches |
-| `examples/13-putting-it-together-a-quiz` | dovy run | output matches, with the input typed |
+| `examples/03-comparing-values` | dovy run | output matches |
+| `examples/04-combining-conditions-and-or-not` | dovy run | output matches |
+| `examples/05-reading-a-longer-condition` | dovy run | output matches |
+| `examples/06-and-and-or-stop-as-soon-as-they-know` | dovy run | output matches |
+| `examples/07-choosing-a-path-with-if` | dovy run | output matches |
+| `examples/08-choosing-a-path-with-if` | dovy run | output matches |
+| `examples/09-choosing-a-path-with-if` | dovy run | output matches |
+| `examples/10-if-gives-a-value` | dovy run | output matches |
+| `examples/11-if-gives-a-value` | dovy run | output matches |
+| `examples/12-if-gives-a-value` | dovy run | output matches |
+| `examples/13-decisions-inside-decisions-and-match` | dovy run | output matches |
+| `examples/14-decisions-inside-decisions-and-match` | dovy run | output matches |
+| `examples/15-decisions-inside-decisions-and-match` | dovy run | output matches |
+| `examples/16-putting-it-together-a-quiz` | dovy run | output matches, with the input typed |
 | `project-decisions` | dovy run | output matches, with the input typed |
 
 ## ch05-repeating-things
@@ -130,6 +133,7 @@ Solutions whose code differs from the older print, taken from the manuscript: 0.
 | `examples/11-loops-inside-loops` | dovy run | output matches |
 | `examples/12-loops-inside-loops` | dovy run | output matches |
 | `examples/13-loops-inside-loops` | dovy run | output matches |
+| `examples/14-loops-inside-loops` | dovy run | output matches |
 | `project-loops` | dovy run | output matches, with the input typed |
 
 ## ch06-functions
@@ -143,12 +147,17 @@ Solutions whose code differs from the older print, taken from the manuscript: 0.
 | `examples/05-return-values` | dovy run | output matches |
 | `examples/06-return-values` | dovy run | output matches |
 | `examples/07-return-values` | dovy run | compiler message matches |
-| `examples/08-named-and-default-arguments` | dovy run | output matches |
+| `examples/08-what-gives-a-value` | dovy run | output matches |
 | `examples/09-named-and-default-arguments` | dovy run | output matches |
-| `examples/10-scope-where-a-variable-is-visible` | dovy run | compiler message matches |
+| `examples/10-named-and-default-arguments` | dovy run | output matches |
 | `examples/11-scope-where-a-variable-is-visible` | dovy run | compiler message matches |
-| `examples/12-small-functions-working-together` | dovy run | output matches |
-| `examples/13-small-functions-working-together` | dovy run | output matches |
+| `examples/12-scope-where-a-variable-is-visible` | dovy run | compiler message matches |
+| `examples/13-scope-where-a-variable-is-visible` | dovy run | output matches |
+| `examples/14-small-functions-working-together` | dovy run | output matches |
+| `examples/15-recursion-a-function-that-calls-itself` | dovy run | output matches |
+| `examples/16-recursion-a-function-that-calls-itself` | dovy run | output matches |
+| `examples/17-recursion-a-function-that-calls-itself` | dovy run | output matches |
+| `examples/18-recursion-a-function-that-calls-itself` | dovy run | failure matches |
 
 ## ch07-lists-maps-and-sets
 
@@ -157,17 +166,29 @@ Solutions whose code differs from the older print, taken from the manuscript: 0.
 | `examples/01-lists` | dovy run | output matches |
 | `examples/02-lists` | dovy run | failure matches |
 | `examples/03-lists` | dovy run | output matches |
-| `examples/04-lists` | dovy run | output matches |
-| `examples/05-looping-over-a-list` | dovy run | output matches |
+| `examples/04-lists` | dovy run | compiler message matches |
+| `examples/05-lists` | dovy run | output matches |
 | `examples/06-looping-over-a-list` | dovy run | output matches |
 | `examples/07-looping-over-a-list` | dovy run | output matches |
-| `examples/08-lambdas-small-functions-as-values` | dovy run | output matches |
-| `examples/09-lambdas-small-functions-as-values` | dovy run | output matches |
+| `examples/08-looping-over-a-list` | dovy run | output matches |
+| `examples/09-two-results-from-one-function` | dovy run | output matches |
 | `examples/10-lambdas-small-functions-as-values` | dovy run | output matches |
-| `examples/11-maps` | dovy run | output matches |
-| `examples/12-maps` | dovy run | output matches |
-| `examples/13-maps` | dovy run | output matches |
-| `examples/14-sets` | dovy run | output matches |
+| `examples/11-lambdas-small-functions-as-values` | dovy run | output matches |
+| `examples/12-lambdas-small-functions-as-values` | dovy run | output matches |
+| `examples/13-lambdas-small-functions-as-values` | dovy run | output matches |
+| `examples/14-lambdas-small-functions-as-values` | dovy run | output matches |
+| `examples/15-functions-as-values` | dovy run | output matches |
+| `examples/16-functions-as-values` | dovy run | output matches |
+| `examples/17-grids-lists-inside-lists` | dovy run | output matches |
+| `examples/18-maps` | dovy run | output matches |
+| `examples/19-maps` | dovy run | output matches |
+| `examples/20-maps` | dovy run | output matches |
+| `examples/21-maps` | dovy run | output matches |
+| `examples/22-sets` | dovy run | output matches |
+| `examples/23-choosing-a-collection-and-what-it-costs` | dovy run | output matches |
+| `examples/24-choosing-a-collection-and-what-it-costs` | dovy run | output matches |
+| `examples/25-text-as-characters` | dovy run | output matches |
+| `examples/26-text-as-characters` | dovy run | output matches |
 | `project-collections` | dovy run | output matches |
 
 ## ch08-when-a-value-is-missing
@@ -184,9 +205,10 @@ Solutions whose code differs from the older print, taken from the manuscript: 0.
 | `examples/08-safe-calls-with` | dovy run | output matches |
 | `examples/09-leaving-early` | dovy run | output matches |
 | `examples/10-leaving-early` | dovy run | output matches |
-| `examples/11-nothing-yet-nullable-variables` | dovy run | output matches |
+| `examples/11-reading-a-type-with-a-inside` | dovy run | output matches |
 | `examples/12-nothing-yet-nullable-variables` | dovy run | output matches |
-| `examples/13-nothing-yet-nullable-variables` | dovy run | compiler message matches |
+| `examples/13-nothing-yet-nullable-variables` | dovy run | output matches |
+| `examples/14-nothing-yet-nullable-variables` | dovy run | compiler message matches |
 | `project-missing` | dovy run | output matches, with the input typed |
 
 ## ch09-handling-errors
@@ -197,7 +219,10 @@ Solutions whose code differs from the older print, taken from the manuscript: 0.
 | `examples/02-handling-a-result-with-match` | dovy run | output matches |
 | `examples/03-passing-an-error-on-with` | dovy run | output matches |
 | `examples/04-passing-an-error-on-with` | dovy run | compiler message matches |
-| `examples/05-quick-ways-out-the-helpers` | dovy run | failure matches |
+| `examples/05-following-a-call-step-by-step` | dovy run | output matches |
+| `examples/06-quick-ways-out-the-helpers` | dovy run | failure matches |
+| `examples/07-what-should-a-function-return` | dovy run | output matches |
+| `examples/08-reading-a-failure-s-trace` | dovy run | failure matches |
 | `project-errors` | dovy run | output matches, with the input typed |
 
 ## ch10-your-own-types-values
@@ -214,14 +239,18 @@ Solutions whose code differs from the older print, taken from the manuscript: 0.
 | `examples/08-methods-functions-that-belong-to-a-type` | dovy run | compiler message matches |
 | `examples/09-properties` | dovy run | output matches |
 | `examples/10-a-special-method-show` | dovy run | output matches |
-| `examples/11-why-values-are-copied` | dovy run | compiler message matches |
-| `examples/12-why-values-are-copied` | dovy run | output matches |
+| `examples/11-methods-for-a-type-you-did-not-write` | dovy run | output matches |
+| `examples/12-why-values-are-copied` | dovy run | compiler message matches |
 | `examples/13-why-values-are-copied` | dovy run | output matches |
-| `examples/14-copy-a-changed-copy-in-one-step` | dovy run | output matches |
-| `examples/15-equal-values` | dovy run | output matches |
-| `examples/16-methods-that-change-a-value` | dovy run | output matches |
-| `examples/17-checking-a-value-when-it-is-made` | dovy run | failure matches |
-| `examples/18-putting-it-together-a-receipt` | dovy run | output matches |
+| `examples/14-why-values-are-copied` | dovy run | output matches |
+| `examples/15-copy-a-changed-copy-in-one-step` | dovy run | output matches |
+| `examples/16-equal-values` | dovy run | output matches |
+| `examples/17-equal-values` | dovy run | output matches |
+| `examples/18-methods-that-change-a-value` | dovy run | output matches |
+| `examples/19-checking-a-value-when-it-is-made` | dovy run | failure matches |
+| `examples/20-a-value-from-the-library-dates` | dovy run | output matches |
+| `examples/21-a-value-from-the-library-dates` | dovy run | output matches |
+| `examples/22-putting-it-together-a-receipt` | dovy run | output matches |
 
 ## ch11-objects-and-classes
 
@@ -237,8 +266,12 @@ Solutions whose code differs from the older print, taken from the manuscript: 0.
 | `examples/08-objects-are-shared-values-are-copied` | dovy run | output matches |
 | `examples/09-objects-are-shared-values-are-copied` | dovy run | output matches |
 | `examples/10-objects-are-shared-values-are-copied` | dovy run | output matches |
-| `examples/11-values-or-classes` | dovy run | output matches |
-| `examples/12-a-bigger-example-a-small-library` | dovy run | output matches |
+| `examples/11-changing-the-caller-s-data` | dovy run | compiler message matches |
+| `examples/12-changing-the-caller-s-data` | dovy run | output matches |
+| `examples/13-copies-that-contain-objects` | dovy run | output matches |
+| `examples/14-copies-that-contain-objects` | dovy run | output matches |
+| `examples/15-values-or-classes` | dovy run | output matches |
+| `examples/16-a-bigger-example-a-small-library` | dovy run | output matches |
 
 ## ch12-choices-with-enums-and-match
 
@@ -282,7 +315,7 @@ Solutions whose code differs from the older print, taken from the manuscript: 0.
 
 | Program | Checked with | Result |
 |---|---|---|
-| `project-recipes` | dovy run | output matches |
+| `project-recipes` | dovy test, dovy run | output matches |
 
 ## ch15-testing-your-code
 
@@ -309,16 +342,17 @@ Solutions whose code differs from the older print, taken from the manuscript: 0.
 | `examples/02-reading-and-writing-a-whole-file` | dovy run | failure matches |
 | `examples/03-lines` | dovy run | output matches |
 | `examples/04-lines` | dovy run | output matches |
-| `examples/05-splitting-text` | dovy run | output matches |
-| `examples/06-parsing-numbers` | dovy run | output matches |
+| `examples/05-keeping-a-file-open-use` | dovy run | output matches |
+| `examples/06-splitting-text` | dovy run | output matches |
 | `examples/07-parsing-numbers` | dovy run | output matches |
-| `examples/08-reading-a-data-file` | dovy run | output matches |
+| `examples/08-parsing-numbers` | dovy run | output matches |
 | `examples/09-reading-a-data-file` | dovy run | output matches |
-| `examples/10-json` | dovy run | output matches |
+| `examples/10-reading-a-data-file` | dovy run | output matches |
 | `examples/11-json` | dovy run | output matches |
 | `examples/12-json` | dovy run | output matches |
-| `examples/13-choosing-what-to-do-with-an-error` | dovy run | output matches |
-| `examples/14-running-dovy-scripts-from-a-program` | dovy run | output matches |
+| `examples/13-json` | dovy run | output matches |
+| `examples/14-choosing-what-to-do-with-an-error` | dovy run | output matches |
+| `examples/15-running-dovy-scripts-from-a-program` | dovy run | output matches |
 
 ## ch17-doing-several-things-at-once
 
@@ -369,6 +403,14 @@ Solutions whose code differs from the older print, taken from the manuscript: 0.
 | `examples/12-11-ignoring-a-result` | dovy run | output matches |
 | `examples/13-12-reading-past-the-end-of-a-list` | dovy run | failure matches |
 | `examples/14-12-reading-past-the-end-of-a-list` | dovy run | output matches |
+| `examples/15-13-one-turn-too-few` | dovy run | output matches |
+| `examples/16-14-a-division-that-loses-its-fraction` | dovy run | output matches |
+| `examples/17-15-a-result-that-is-thrown-away` | dovy run | output matches |
+| `examples/18-16-a-loop-that-never-ends` | dovy run | output matches |
+| `examples/19-17-a-function-that-calls-itself-forever` | dovy run | failure matches |
+| `examples/20-18-changing-a-copy-and-expecting-the-original-to` | dovy run | output matches |
+| `examples/21-19-comparing-decimal-numbers-with` | dovy run | output matches |
+| `examples/22-20-a-channel-that-is-never-closed` | dovy run | failure matches |
 
 ## ch00-preface
 
@@ -454,6 +496,7 @@ Solutions whose code differs from the older print, taken from the manuscript: 0.
 | `solutions/06.5-where-doubled-lives/part-1` | dovy run | compiler message matches |
 | `solutions/06.5-where-doubled-lives/part-2` | dovy run | output matches |
 | `solutions/06.6-shop-receipts` | dovy run | output matches |
+| `solutions/06.7-a-recursive-power` | dovy run | output matches |
 
 ## ch07-lists-maps-and-sets
 
@@ -462,9 +505,12 @@ Solutions whose code differs from the older print, taken from the manuscript: 0.
 | `solutions/07.1-changing-a-list-of-cities` | dovy run | output matches |
 | `solutions/07.2-a-week-of-temperatures` | dovy run | output matches |
 | `solutions/07.3-prices-with-lambdas` | dovy run | output matches |
-| `solutions/07.4-a-price-list` | dovy run | output matches |
-| `solutions/07.5-two-clubs` | dovy run | output matches |
-| `solutions/07.6-letters-and-low-marks` | dovy run | output matches |
+| `solutions/07.4-counting-with-a-test` | dovy run | output matches |
+| `solutions/07.5-seats-in-a-cinema` | dovy run | output matches |
+| `solutions/07.6-a-price-list` | dovy run | output matches |
+| `solutions/07.7-two-clubs` | dovy run | output matches |
+| `solutions/07.8-palindromes-and-letter-counts` | dovy run | output matches |
+| `solutions/07.9-letters-and-low-marks` | dovy run | output matches |
 
 ## ch08-when-a-value-is-missing
 
@@ -502,7 +548,8 @@ Solutions whose code differs from the older print, taken from the manuscript: 0.
 | `solutions/10.4-a-greeting-a-property-and-show` | dovy run | output matches |
 | `solutions/10.5-copies-of-a-pet` | dovy run | output matches |
 | `solutions/10.6-a-temperature-that-checks-itself` | dovy run | failure matches |
-| `solutions/10.7-a-discount-on-the-receipt` | dovy run | output matches |
+| `solutions/10.7-the-next-birthday` | dovy run | output matches |
+| `solutions/10.8-a-discount-on-the-receipt` | dovy run | output matches |
 
 ## ch11-objects-and-classes
 
@@ -514,8 +561,9 @@ Solutions whose code differs from the older print, taken from the manuscript: 0.
 | `solutions/11.4-a-thermostat-target-readable-from-outside/part-1` | dovy run | output matches |
 | `solutions/11.4-a-thermostat-target-readable-from-outside/part-2` | dovy run | compiler message matches |
 | `solutions/11.5-emptying-an-account-and-a-purse` | dovy run | output matches |
-| `solutions/11.6-a-canvas-of-colours` | dovy run | output matches |
-| `solutions/11.7-loans-of-a-reader` | dovy run | output matches |
+| `solutions/11.6-copied-lists-and-a-list-that-grows` | dovy run | output matches |
+| `solutions/11.7-a-canvas-of-colours` | dovy run | output matches |
+| `solutions/11.8-loans-of-a-reader` | dovy run | output matches |
 
 ## ch12-choices-with-enums-and-match
 
@@ -552,7 +600,8 @@ Solutions whose code differs from the older print, taken from the manuscript: 0.
 | `solutions/14.3-a-pantry-report` | dovy run | output matches |
 | `solutions/14.4-a-private-round/variant-1` | dovy run | output matches |
 | `solutions/14.4-a-private-round/variant-2` | dovy run | compiler message matches |
-| `solutions/14.5-a-greetings-library` | dovy run | output matches |
+| `solutions/14.5-a-documented-function-and-an-example-that-lies` | dovy test | output matches |
+| `solutions/14.6-a-greetings-library` | dovy run | output matches |
 
 ## ch15-testing-your-code
 
@@ -611,7 +660,7 @@ Solutions whose code differs from the older print, taken from the manuscript: 0.
 | `solutions/18.3-rm-for-remove` | dovy test | output matches |
 | `solutions/18.4-a-damaged-file` | dovy test | output matches |
 | `solutions/18.5-only-what-is-left-to-do` | dovy test, dovy run -- add buy milk, dovy run -- add call Ada, dovy run -- add water the plants, dovy run -- done 2, dovy run, dovy run -- all | output matches |
-| `solutions/18.6-clearing-done-tasks-test-first` | dovy test, dovy run -- add buy milk, dovy run -- add call Ada, dovy run -- add water the plants, dovy run -- done 1, dovy run -- done 3, dovy run -- clear, dovy run -- all, dovy run -- help | output matches |
+| `solutions/18.6-clearing-done-tasks-test-first` | dovy test, dovy run -- add buy milk, dovy run -- add call Ada, dovy run -- add water the plants, dovy run -- done 1, dovy run -- done 3, dovy run -- clear, dovy run -- all | output matches |
 
 ## ch19-project-a-small-web-service
 

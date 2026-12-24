@@ -1,0 +1,7 @@
+info 8080
+true
+0 true [hello from a child]
+[apple, fig, pear]
+3 false [hi] [oops]
+true
+NotFound: no-such-program: no such file or directory

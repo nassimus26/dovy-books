@@ -1,0 +1,20 @@
+fun total(xs: List<Int>): Int = xs.fold(0) { a, b -> a + b }
+
+fun names(): List<String> = []
+
+fun apply(n: Int, f: (Int) -> Int): Int = f(n)
+
+fun main() {
+    print(total([]))
+    print(names())
+    let verbose = false
+    let tags = if verbose then ["debug", "trace"] else []
+    print(tags)
+    print(apply(4) { it * it })
+    let square: (Int) -> Int = { it * it }
+    let cube = { n: Int -> n * n * n }
+    print("${square(5)} ${cube(2)}")
+    let seen = Set<String>()
+    let ages = Map<String, Int>()
+    print("${seen.count} ${ages.count}")
+}

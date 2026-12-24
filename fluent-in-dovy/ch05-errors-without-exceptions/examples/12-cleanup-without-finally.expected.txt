@@ -1,0 +1,16 @@
+  open source
+  open target
+  open buffer 1
+  close buffer 1
+  open buffer 2
+  close buffer 2
+  close target
+  close source
+Ok(1)
+  open source
+  open target
+  open buffer 1
+  close buffer 1
+  close target
+  close source
+Err(step refused)

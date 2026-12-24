@@ -1,0 +1,26 @@
+class Button(pub label: String) : Closeable {
+    pub var onClick: () -> Unit = { -> }
+    pub fun close() {
+        print("button $label freed")
+    }
+}
+
+fun plain() {
+    let b = Button("plain")
+    let text = b.label
+    b.onClick = { print("clicked $text") }
+    b.onClick()
+}
+
+fun capturing() {
+    let b = Button("capturing")
+    b.onClick = { print("clicked ${b.label}") }
+    b.onClick()
+}
+
+fun main() {
+    plain()
+    print("after plain")
+    capturing()
+    print("after capturing")
+}

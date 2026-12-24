@@ -9,14 +9,9 @@ Each folder holds the code of one book, with a README that says how to run it an
 | [dovy-from-zero](dovy-from-zero/) | *Dovy from Zero* | Dovy as a first programming language: the programs of every chapter, the projects, and the solution of every exercise. |
 | [fluent-in-dovy](fluent-in-dovy/) | *Fluent in Dovy* | Dovy for developers coming from Java, Python, C# and JavaScript: the programs of every chapter, the projects, and the listings they are ported from. |
 
-## Getting the code
+## Using the code
 
-```sh
-git clone https://github.com/nassimus26/dovy-books.git
-cd dovy-books
-```
-
-Then open the README of the book's folder.
+Download or clone https://github.com/nassimus26/dovy-books and open `README.md` in the folder for your book.
 
 ## Licence
 

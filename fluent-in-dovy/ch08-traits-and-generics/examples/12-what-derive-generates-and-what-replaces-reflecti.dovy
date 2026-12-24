@@ -1,0 +1,26 @@
+import json
+
+@Derive(Eq, Hash, Show, Ord)
+class Ticket(pub id: Int, pub var title: String)
+
+@Derive(Default, Json)
+value Settings(host: String, port: Int = 8080, tags: List<String>, verbose: Bool)
+
+@Derive(Ord)
+enum Level {
+    Low
+    High
+}
+
+fun main() {
+    let a = Ticket(1, "printer")
+    print(a)
+    print("${a == Ticket(1, "printer")} ${a < Ticket(2, "door")}")
+    var seen: Set<Ticket> = []
+    seen.add(a)
+    print(Ticket(1, "printer") in seen)
+    let s = Settings.default()
+    print(s)
+    print(json.encode(s))
+    print(Level.Low < Level.High)
+}

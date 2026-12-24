@@ -1,0 +1,11 @@
+fun main() {
+    var left = 10
+    while left != 0 {
+        print(left)
+        if left < 0 {
+            print("We passed zero.")
+            break
+        }
+        left -= 3
+    }
+}

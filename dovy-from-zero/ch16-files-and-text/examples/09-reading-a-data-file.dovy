@@ -2,10 +2,42 @@ import fs
 
 value Score(player: String, points: Int)
 
+value BadLine(number: Int, text: String) : Error {
+    get message: String = "line $number is not 'name points': $text"
+}
+
+fun parseLine(number: Int, line: String): Result<Score, BadLine> {
+    let parts = line.trim().split(" ")
+    if parts.count != 2 {
+        return Err(BadLine(number, line))
+    }
+    let points = parts[1].toInt() ?? return Err(BadLine(number, line))
+    return Ok(Score(parts[0], points))
+}
+
+fun loadScores(path: String): Result<List<Score>> {
+    let lines = fs.readLines(path)?
+    var scores: List<Score> = []
+    for (i, line) in lines.indexed() {
+        if line.trim().isEmpty {
+            continue
+        }
+        scores.add(parseLine(i + 1, line)?)
+    }
+    return Ok(scores)
+}
+
 fun main(): Result<Unit> {
-    let scores = [Score("ada", 12), Score("bob", 7), Score("zoe", 20)]
-    let lines = scores.sortedBy { -it.points }.map { "${it.player.padEnd(6)}${it.points}" }
-    fs.writeText("ranking.txt", lines.join("\n") + "\n")?
-    print(fs.readText("ranking.txt")?)
+    fs.writeText("good.txt", "ada 12\n\nbob 7\nzoe 20\n")?
+    fs.writeText("bad.txt", "ada 12\nbob seven\n")?
+    for path in ["good.txt", "bad.txt", "none.txt"] {
+        match loadScores(path) {
+            Ok(scores) -> {
+                let best = scores.sortedBy { -it.points }[0]
+                print("$path: ${scores.count} scores, best is ${best.player}")
+            }
+            Err(e) -> print("$path: ${e.message}")
+        }
+    }
     return Ok(())
 }

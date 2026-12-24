@@ -1,0 +1,5 @@
+port = 9000
+api-key = "${env:SHOP_API_KEY}"
+
+[pool]
+max-size = 30

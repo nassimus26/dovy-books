@@ -1,0 +1,18 @@
+import time.{Date}
+
+fun nextBirthday(birth: Date, today: Date): Date {
+    let thisYear = Date(today.year, birth.month, birth.day)
+    if thisYear < today {
+        return Date(today.year + 1, birth.month, birth.day)
+    }
+    return thisYear
+}
+
+fun main() {
+    let today = Date(2026, 12, 23)
+    let birth = Date(1990, 3, 14)
+    let next = nextBirthday(birth, today)
+    print("Next birthday: $next, a ${next.dayOfWeek}")
+    print("In ${today.daysUntil(next)} days")
+    print("You will be ${next.year - birth.year}")
+}

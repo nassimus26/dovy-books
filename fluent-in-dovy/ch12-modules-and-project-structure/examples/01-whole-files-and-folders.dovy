@@ -1,0 +1,37 @@
+import fs
+import os
+
+fun main(): Result<Unit> {
+    let dir = fs.join(os.tempDir(), "dovy-notes")
+    fs.createDir(fs.join(dir, "archive/2026"), parents = true)?
+    let notes = fs.join(dir, "notes.txt")
+
+    fs.writeText(notes, "tea\ncake\n")?
+    fs.appendText(notes, "scones\n")?
+    let text = fs.readText(notes)?
+    print("${text.byteCount} bytes: ${fs.readLines(notes)?}")
+    print("${fs.exists(notes)} ${fs.isDirectory(dir)} ${fs.size(notes)?}")
+
+    let logo = fs.join(dir, "logo.bin")
+    fs.writeBytes(logo, Bytes([0xCA, 0xFE, 0x01]))?
+    let bytes = fs.readBytes(logo)?
+    print("${bytes.count} bytes, first ${bytes[0]}")
+
+    fs.rename(notes, fs.join(dir, "archive/2026/notes.txt"))?
+    print(fs.list(dir)?)
+    for entry in fs.walk(dir) {
+        match entry {
+            Entry(path, kind, depth) -> print("$depth $kind ${path.replace(dir, ".")}")
+            Failed(path, error) -> printError("skipped $path: ${error.message}")
+        }
+    }
+
+    match fs.readText(fs.join(dir, "nope.txt")) {
+        Ok(found) -> print(found)
+        Err(e) -> print("${e.kind}: ${e.message.replace(dir, ".")}")
+    }
+    fs.remove(logo)?
+    fs.removeAll(dir)?
+    print(fs.exists(dir))
+    return Ok(())
+}

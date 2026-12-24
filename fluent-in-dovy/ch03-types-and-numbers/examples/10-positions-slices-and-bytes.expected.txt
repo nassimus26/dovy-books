@@ -1,0 +1,7 @@
+ada
+example.org
+café|crème|crème|café
+007|ab   |
+true
+12 bytes, the fourth is 195
+café crème

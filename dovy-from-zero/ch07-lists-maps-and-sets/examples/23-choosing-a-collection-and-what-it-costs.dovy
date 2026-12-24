@@ -1,0 +1,19 @@
+fun stepsToFind(numbers: List<Int>, wanted: Int): Int {
+    var steps = 0
+    for n in numbers {
+        steps += 1
+        if n == wanted then break
+    }
+    return steps
+}
+
+fun main() {
+    let small = (1..10).toList()
+    let large = (1..10_000).toList()
+    print(stepsToFind(small, 10))
+    print(stepsToFind(large, 10_000))
+    print(stepsToFind(large, 1))
+
+    let numbers = large.toSet()
+    print(numbers.contains(10_000))
+}

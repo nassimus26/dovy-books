@@ -1,0 +1,8 @@
+true false
+2026-03-14: year 2026, at byte 8
+null
+[2026-03-14, 2026-04-02]
+shipped 14/03/2026, paid 02/04/2026
+retries -> 3
+[a, b, c, d]
+Err(RegexError(pattern=(unclosed, reason=a group that is not closed at byte 9))

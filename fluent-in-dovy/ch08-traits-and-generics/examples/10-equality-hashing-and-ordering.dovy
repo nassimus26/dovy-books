@@ -1,0 +1,33 @@
+value Employee(name: String, grade: Int) : Ord {
+    override fun compare(other: Employee): Int {
+        if grade != other.grade {
+            return grade.compare(other.grade)
+        }
+        return name.compare(other.name)
+    }
+}
+
+@Derive(Eq, Hash)
+class Customer(@Key pub id: Int, pub var name: String)
+
+@Derive(Eq, Hash)
+class Tag(pub var text: String)
+
+fun main() {
+    let staff = [Employee("Cy", 2), Employee("Ada", 3), Employee("Bob", 2)]
+    print(staff.sorted().map { it.name })
+    print(Employee("Ada", 3) > Employee("Cy", 2))
+    print(staff.sortedBy { it.grade }.map { it.name })
+
+    var visits: Map<Customer, Int> = [:]
+    let ada = Customer(7, "Ada")
+    visits[ada] = 1
+    ada.name = "Ada King"
+    print(visits[ada])
+
+    var colours: Map<Tag, Int> = [:]
+    let tag = Tag("red")
+    colours[tag] = 1
+    tag.text = "blue"
+    print("${colours[tag]} ${colours[Tag("red")]} ${colours.count}")
+}

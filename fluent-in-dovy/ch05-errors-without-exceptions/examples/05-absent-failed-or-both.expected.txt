@@ -1,0 +1,5 @@
+found ada
+nobody
+failed: database db1 is down
+Ok(ada) Err(no user 2) Err(database db1 is down)
+ada guest guest

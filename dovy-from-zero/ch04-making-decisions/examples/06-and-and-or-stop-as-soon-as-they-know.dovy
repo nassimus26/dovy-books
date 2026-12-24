@@ -1,0 +1,6 @@
+fun main() {
+    let people = 0
+    let cakes = 12
+    print(people != 0 and cakes / people >= 2)
+    print(people == 0 or cakes / people >= 2)
+}

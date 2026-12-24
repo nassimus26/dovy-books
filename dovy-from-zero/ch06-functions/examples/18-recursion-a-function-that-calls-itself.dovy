@@ -1,0 +1,6 @@
+fun factorial(n: Int): Int = n * factorial(n - 1)
+
+fun main() {
+    print(factorial(4))
+}
+// This program stops with a failure on purpose: see the expected output.

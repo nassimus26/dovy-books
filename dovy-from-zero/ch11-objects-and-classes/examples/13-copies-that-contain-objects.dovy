@@ -1,0 +1,20 @@
+value Point(x: Int, y: Int)
+
+class Marker(pub var x: Int, pub var y: Int)
+
+fun main() {
+    var points = [Point(1, 1), Point(2, 2)]
+    var copy = points
+    copy[0].x = 100
+    copy.add(Point(3, 3))
+    print("points: ${points.count} elements, the first has x = ${points[0].x}")
+    print("copy:   ${copy.count} elements, the first has x = ${copy[0].x}")
+
+    var markers = [Marker(1, 1), Marker(2, 2)]
+    var again = markers
+    again[0].x = 100
+    again.add(Marker(3, 3))
+    print("markers: ${markers.count} elements, the first has x = ${markers[0].x}")
+    print("again:   ${again.count} elements, the first has x = ${again[0].x}")
+    print(markers[0] === again[0])
+}

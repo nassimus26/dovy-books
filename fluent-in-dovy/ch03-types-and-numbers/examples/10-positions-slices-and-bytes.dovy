@@ -1,0 +1,15 @@
+fun main() {
+    let mail = "ada@example.org"
+    let at = mail.indexOf("@")
+    if at != null {
+        print(mail.slice(mail.startIndex, at))
+        print(mail.slice(at).drop(1))
+    }
+    let word = "café crème"
+    print("${word.take(4)}|${word.drop(5)}|${word.takeLast(5)}|${word.dropLast(6)}")
+    print("7".padStart(3, '0') + "|" + "ab".padEnd(5) + "|")
+    print("Straße".equalsIgnoringCase("STRASSE"))
+    let bytes = word.bytes()
+    print("${bytes.count} bytes, the fourth is ${bytes[3]}")
+    print(bytes.decodeUtf8())
+}

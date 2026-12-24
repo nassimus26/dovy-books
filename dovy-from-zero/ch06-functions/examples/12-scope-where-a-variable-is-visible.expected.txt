@@ -1,0 +1,6 @@
+error: cannot find `width`
+ --> src/main.dovy:2:11
+  |
+2 |     print(width)
+  |           ^^^^^
+error: could not compile `functions`: 1 error

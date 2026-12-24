@@ -1,0 +1,20 @@
+value Line(sku: String, qty: Int)
+value Order(id: Int, lines: List<Line>)
+
+fun main() {
+    var lines = [Line("pen", 2), Line("ink", 1)]
+    let linesCopy = lines
+    lines[0].qty = 99
+    print("${lines[0].qty} ${linesCopy[0].qty}")
+
+    var grid = [[1, 2], [3, 4]]
+    let gridCopy = grid
+    grid[0][0] = 99
+    grid[1].add(5)
+    print("$grid $gridCopy")
+
+    var order = Order(7, linesCopy)
+    let sent = order
+    order.lines.add(Line("pad", 4))
+    print("${order.lines.count} ${sent.lines.count}")
+}

@@ -1,0 +1,10 @@
+fun main() {
+    let nan = 0.0 / 0.0
+    print("${nan == nan} ${nan < 1.0} ${nan > 1.0} ${nan.isNaN}")
+    print([3.0, nan, 1.0].sorted())
+    var byTotal: Map<f64, String> = [:]
+    byTotal[0.1 + 0.2] = "sum"
+    print(byTotal[0.3])
+    byTotal[nan] = "lost"
+}
+// This program stops with a failure on purpose: see the expected output.

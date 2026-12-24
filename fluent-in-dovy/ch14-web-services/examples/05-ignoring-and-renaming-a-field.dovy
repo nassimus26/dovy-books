@@ -1,0 +1,14 @@
+import json
+import avro
+
+@Derive(Json)
+value User(@Name("login") name: String, @Skip password: String = "", age: Int)
+
+fun main() {
+    let user = User("ada", "s3cret", 36)
+    print(json.encode(user))
+
+    let record = avro.encode(user)
+    print("${record.count} bytes")
+    print(avro.decode<User>(record))
+}

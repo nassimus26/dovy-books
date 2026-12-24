@@ -1,0 +1,4 @@
+true
+true
+false
+[m: 1, i: 4, s: 4, p: 2]

@@ -36,7 +36,6 @@ internal class TodoList(start: List<Task> = []) {
         tasks = tasks.filter { not it.done }
         return before - tasks.count
     }
-
     pub get pending: Int = tasks.filter { not it.done }.count
 }
 

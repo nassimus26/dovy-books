@@ -11,7 +11,7 @@ $ dovy run -- nope.log
 error: nope.log: no such file or directory
   at answer     <std>/fs/fs.dovy:114
   at readLines  <std>/fs/fs.dovy:466
-  at main       src/main.dovy:72
+  at main       src/main.dovy:80
 
 $ dovy test
 test result: ok. 4 passed, 0 failed; 0.22 s

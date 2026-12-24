@@ -1,0 +1,17 @@
+class Counter {
+    pub(read) var clicks = 0
+
+    pub fun click() {
+        clicks += 1
+    }
+}
+
+value Door(name: String, counter: Counter)
+
+fun main() {
+    let front = Door("front", Counter())
+    let renamed = front.copy(name = "main entrance")
+    renamed.counter.click()
+    print("${front.name}: ${front.counter.clicks}")
+    print("${renamed.name}: ${renamed.counter.clicks}")
+}

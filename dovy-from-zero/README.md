@@ -2,13 +2,13 @@
 
 This folder accompanies the book *Dovy from Zero*. It holds every complete program the book prints, the projects its chapters build, and the solution of every exercise, as files you can open and run.
 
-Every file is the program as the book prints it. The programs were checked with `dovy 0.4.0`; [CHECKED.md](CHECKED.md) says how each one was checked.
+[CHECKED.md](CHECKED.md) records the results for `dovy 0.5.0` and lists any additional tools or services needed to run individual examples.
 
 Every command example below starts from the folder that holds this README.
 
 ## Running a file
 
-A `.dovy` file that is not inside a project folder is a whole program on its own. Go to its folder and run it by name:
+Start with this standalone program. Go to its folder and run it by name:
 
 ```sh
 cd ch01-what-is-a-program/examples
@@ -20,7 +20,7 @@ Beside a program, `name.expected.txt` holds what the book shows it prints.
 
 ```sh
 cd ch04-making-decisions/examples
-dovy run 13-putting-it-together-a-quiz.dovy < 13-putting-it-together-a-quiz.stdin.txt
+dovy run 16-putting-it-together-a-quiz.dovy < 16-putting-it-together-a-quiz.stdin.txt
 ```
 
 Typed this way, the answers do not show on the screen, so the output has the questions without them.

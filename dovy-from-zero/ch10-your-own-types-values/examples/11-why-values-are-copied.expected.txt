@@ -1,8 +1,0 @@
-error: `p` is declared with `let`, so its fields cannot change
- --> src/main.dovy:5:5
-  |
-5 |     p.x = 5
-  |     ^^^
-  |
-help: declare it with `var p`
-error: could not compile `hello`: 1 error

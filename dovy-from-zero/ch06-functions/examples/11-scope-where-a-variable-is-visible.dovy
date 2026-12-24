@@ -1,9 +1,9 @@
-fun showWidth() {
-    print(width)
-}
-
 fun main() {
-    let width = 3
-    showWidth()
+    let total = 10
+    if total > 5 {
+        let message = "big"
+        print("$message: $total")
+    }
+    print(message)
 }
 // This program does not compile on purpose: see the expected message.

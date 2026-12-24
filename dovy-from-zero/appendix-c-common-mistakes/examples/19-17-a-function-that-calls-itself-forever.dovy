@@ -1,0 +1,8 @@
+fun sumTo(n: Int): Int {
+    return n + sumTo(n - 1)
+}
+
+fun main() {
+    print(sumTo(3))
+}
+// This program stops with a failure on purpose: see the expected output.

@@ -1,7 +1,4 @@
-true
-4
--1
-28
-1
-9
-5
+Total: 19.75
+1. Ada
+2. Grace
+3. Linus

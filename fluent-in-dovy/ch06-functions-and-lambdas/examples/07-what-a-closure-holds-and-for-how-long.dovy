@@ -1,0 +1,43 @@
+value Price(amount: Int)
+
+class Cart(pub var items: Int = 0)
+
+class Button(pub label: String) {
+    var onClick: () -> Unit = { -> }
+
+    pub fun whenClicked(action: () -> Unit) {
+        onClick = action
+    }
+
+    pub fun click() {
+        onClick()
+    }
+}
+
+fun wire(button: Button) {
+    var clicks = 0
+    let cart = Cart()
+    button.whenClicked { ->
+        clicks += 1
+        cart.items += 2
+        print("${button.label}: click $clicks, ${cart.items} items")
+    }
+}
+
+fun main() {
+    var rate = 10
+    var price = Price(100)
+    var basket = [1, 2]
+    let frozen = price
+    let show = { -> "rate $rate, price ${price.amount}, frozen ${frozen.amount}, basket $basket" }
+    print(show())
+    rate = 25
+    price = Price(250)
+    basket.add(3)
+    print(show())
+
+    let button = Button("Buy")
+    wire(button)
+    button.click()
+    button.click()
+}

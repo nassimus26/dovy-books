@@ -4,13 +4,13 @@ This folder accompanies the book *Fluent in Dovy*. It holds every complete progr
 
 The book teaches by porting: beside a Dovy program, the listing in Java, Python or another language that the book prints before it is kept as a reference file.
 
-Every file is the program as the book prints it. The programs were checked with `dovy 0.4.0`; [CHECKED.md](CHECKED.md) says how each one was checked.
+[CHECKED.md](CHECKED.md) records the results for `dovy 0.5.0` and lists any additional tools or services needed to run individual examples.
 
 Every command example below starts from the folder that holds this README.
 
 ## Running a file
 
-A `.dovy` file that is not inside a project folder is a whole program on its own. Go to its folder and run it by name:
+Start with this standalone program. Go to its folder and run it by name:
 
 ```sh
 cd ch02-a-syntax-tour/examples
@@ -24,8 +24,8 @@ Beside a program, `name.expected.txt` holds what the book shows it prints.
 A folder with a `dovy.toml` is a project: the files under its `src/` belong together and make one program. They are not run one by one. Go into the project folder, then run it, or run its tests:
 
 ```sh
-cd ch19-porting-a-real-application/project-inventory
-dovy run
+cd ch19-porting-a-real-application/project-logsum
+dovy run -- access.log
 dovy test
 ```
 
@@ -49,6 +49,8 @@ The book shows some programs to explain a compiler message or a failure. They ar
 ```
 
 That comment is the only line added to the book's code, and it is the last line of the file, so every line number in a message is the one the book shows. The messages in the expected files are those of the book, which names the file its own way (`src/main.dovy` in a project, or a short name such as `app.dovy`). Run by name, a loose file shows its own name in those places; the rest of the message is the same.
+
+The Chapter 19 inventory project also demonstrates an error. Its last request deliberately uses the unknown SKU `Z-9`, so `dovy run` exits with status 1. Run `dovy test` separately to check all five tests.
 
 ## The originals
 

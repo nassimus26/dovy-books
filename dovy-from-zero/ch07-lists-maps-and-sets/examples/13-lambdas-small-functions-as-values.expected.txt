@@ -1,0 +1,8 @@
+2
+true
+true
+kiwi
+[fig, pear, kiwi, banana]
+17
+banana
+[PEAR, BANANA, KIWI]

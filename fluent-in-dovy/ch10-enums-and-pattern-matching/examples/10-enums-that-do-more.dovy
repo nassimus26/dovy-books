@@ -37,4 +37,3 @@ fun main() {
     print(label(Loaded.Ready("Ada")))
     print(label(Loaded.Failed("timeout")))
 }
-// This program ends with an error on purpose: see the expected output.

@@ -1,0 +1,7 @@
+fun perItem(total: Int, count: Int): Int = total / count
+
+fun main() {
+    print(perItem(10, 3))
+    print(perItem(10, 0))
+}
+// This program stops with a failure on purpose: see the expected output.

@@ -1,0 +1,26 @@
+import os
+
+fun main(): Result<Unit> {
+    let level = os.env("LOG_LEVEL") ?? "info"
+    let port = os.env("PORT")?.toInt() ?? 8080
+    print("$level $port")
+    print(os.cpuCount() > 0)
+
+    let echo = os.run("echo", ["hello from a child"])?
+    print("${echo.status} ${echo.success} [${echo.stdout.trim()}]")
+
+    let sorted = os.run("sort", stdin = "pear\napple\nfig\n")?
+    print(sorted.stdout.lines())
+
+    let child = os.run("sh", ["-c", "echo \$GREETING; echo oops >&2; exit 3"], env = ["GREETING": "hi"])?
+    print("${child.status} ${child.success} [${child.stdout.trim()}] [${child.stderr.trim()}]")
+
+    let slow = os.run("sleep", ["5"], timeout = 200ms)?
+    print(slow.timedOut)
+
+    match os.run("no-such-program") {
+        Ok(o) -> print(o.status)
+        Err(e) -> print("${e.kind}: ${e.message}")
+    }
+    return Ok(())
+}

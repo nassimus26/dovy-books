@@ -1,0 +1,32 @@
+value Score(player: String, points: Int)
+
+class Team(pub let name: String) {
+    pub(read) var points = 0
+
+    pub fun win() {
+        points += 3
+    }
+}
+
+fun withBonus(s: Score): Score = s.copy(points = s.points + 10)
+
+fun addBonus(s: inout Score) {
+    s.points += 10
+}
+
+fun recordWin(team: Team) {
+    team.win()
+}
+
+fun main() {
+    var mine = Score("Ada", 50)
+    mine = withBonus(mine)
+    print(mine)
+
+    addBonus(&mine)
+    print(mine)
+
+    let reds = Team("Reds")
+    recordWin(reds)
+    print("${reds.name}: ${reds.points}")
+}

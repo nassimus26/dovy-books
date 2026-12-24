@@ -1,0 +1,11 @@
+fun main() {
+    let words = ["pear", "fig", "banana", "kiwi"]
+    print(words.countWhere { it.charCount() == 4 })
+    print(words.any { it.startsWith("b") })
+    print(words.all { it.charCount() > 2 })
+    print(words.find { it.contains("w") } ?? "none")
+    print(words.sortedBy { it.charCount() })
+    print(words.sumOf { it.charCount() })
+    print(words.maxBy { it.charCount() })
+    print(words.map { it.upper() }.filter { it != "FIG" })
+}

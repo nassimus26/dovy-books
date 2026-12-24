@@ -1,7 +1,6 @@
 fun main() {
-    let first = [1, 2, 3]
-    var second = first
-    second.add(4)
-    print(first)
-    print(second)
+    var marks = []
+    marks.add(12)
+    print(marks)
 }
+// This program does not compile on purpose: see the expected message.

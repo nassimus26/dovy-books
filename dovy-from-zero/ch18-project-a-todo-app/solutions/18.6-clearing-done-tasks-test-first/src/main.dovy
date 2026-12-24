@@ -12,18 +12,21 @@ const HELP: String = """
 
 fun main(args: List<String>): Result<Unit> {
     let command = parseCommand(args)?
-    let list = TodoList(load(FILE)?)
+    let list = if command == Command.Help then TodoList() else TodoList(load(FILE)?)
     match command {
         Add(title) -> {
             let task = list.add(title)?
+            save(FILE, list.tasks)?
             print("added: ${task.show()}")
         }
         Done(id) -> {
             let task = list.complete(id)?
+            save(FILE, list.tasks)?
             print("well done: ${task.show()}")
         }
         Remove(id) -> {
             let task = list.remove(id)?
+            save(FILE, list.tasks)?
             print("removed: ${task.title}")
         }
         ShowPending -> {
@@ -47,10 +50,10 @@ fun main(args: List<String>): Result<Unit> {
         }
         Clear -> {
             let removed = list.clearDone()
+            save(FILE, list.tasks)?
             print("cleared $removed done tasks")
         }
         Help -> print(HELP)
     }
-    save(FILE, list.tasks)?
     return Ok(())
 }

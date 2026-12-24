@@ -1,2 +1,2 @@
-Score(player=Ada, points=50)
-Score(player=Ada, points=60)
+a = Point(x=1, y=2)
+b = Point(x=100, y=2)

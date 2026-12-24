@@ -1,8 +1,2 @@
-2
-true
-true
-kiwi
-[fig, pear, kiwi, banana]
-17
-banana
-[PEAR, BANANA, KIWI]
+[5, 8, 9]
+[10, 6, 16, 2, 18, 4]

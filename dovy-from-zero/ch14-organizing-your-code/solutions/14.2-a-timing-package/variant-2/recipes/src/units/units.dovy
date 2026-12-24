@@ -1,0 +1,13 @@
+// Converting kitchen measures.
+
+/// Converts a number of cups into millilitres.
+///
+/// ```dovy
+/// assert cupsToMl(2.0) == 480.0
+/// ```
+pub fun cupsToMl(cups: Float): Float = cups * CUP_ML
+
+/// The weight of flour, in grams, for a number of cups.
+pub fun gramsOfFlour(cups: Float): Int = Int(cups * 125.0)
+
+internal const CUP_ML: Float = 240.0

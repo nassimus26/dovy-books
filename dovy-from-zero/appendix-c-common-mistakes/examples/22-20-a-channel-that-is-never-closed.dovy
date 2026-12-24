@@ -1,0 +1,15 @@
+fun main() {
+    let numbers = Channel<Int>(capacity = 2)
+    let producer = async {
+        for n in 1..3 {
+            numbers.send(n)
+        }
+    }
+    var sum = 0
+    for n in numbers {
+        sum += n
+    }
+    await producer
+    print(sum)
+}
+// This program stops with a failure on purpose: see the expected output.

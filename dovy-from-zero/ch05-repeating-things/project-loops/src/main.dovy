@@ -8,7 +8,7 @@ fun main() {
     print("I am thinking of a number between 1 and 100.")
 
     while true {
-        let text = term.prompt("Your guess?") ?? ""
+        let text = term.prompt("Your guess?") ?? break
         let guess = text.toInt() ?? 0
         if guess < 1 or guess > 100 {
             print("Please type a number from 1 to 100.")

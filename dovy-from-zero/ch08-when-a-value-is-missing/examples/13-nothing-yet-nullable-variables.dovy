@@ -3,7 +3,8 @@ fun main() {
     let price: Int
     if age < 18 {
         price = 5
+    } else {
+        price = 9
     }
     print("Ticket: ${price} EUR")
 }
-// This program does not compile on purpose: see the expected message.

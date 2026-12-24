@@ -1,0 +1,17 @@
+import config
+
+value Pool(@Range(1..500) pub maxSize: Int = 20, pub idleTimeout: Duration = 5min)
+
+@Derive(Config)
+value Settings(
+    pub port: Int = 8080,
+    pub host: String = "127.0.0.1",
+    @Hidden pub apiKey: String = "",
+    pub pool: Pool = Pool(),
+)
+
+fun main(): Result<Unit> {
+    let settings = config.load<Settings>()?
+    print("${settings.host}:${settings.port}, pool of ${settings.pool.maxSize}, key set: ${not settings.apiKey.isEmpty}")
+    return Ok(())
+}

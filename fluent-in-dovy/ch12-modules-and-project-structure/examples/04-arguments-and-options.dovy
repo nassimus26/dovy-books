@@ -1,0 +1,37 @@
+import cli
+import cli.{CliErrorKind, Help, Positional, Short}
+import fs
+
+@Derive(Args)
+@Help("Counts the lines of text files.")
+value Options(
+    @Positional @Help("the files to read") files: List<String>,
+    @Short('v') @Help("print each file's count") verbose: Bool = false,
+    @Help("only lines that contain this text") matching: String? = null,
+    @Help("stop after this many files") limit: Int = 10,
+)
+
+fun main(args: List<String>): Result<Unit> {
+    let options = match cli.parse<Options>(args, program = "lc") {
+        Ok(o) -> o
+        Err(e) -> {
+            if e.kind == CliErrorKind.Help {
+                print(e.message)
+                return Ok(())
+            }
+            return Err(e)
+        }
+    }
+    var total = 0
+    for path in options.files.take(options.limit) {
+        let lines = fs.readLines(path)?
+        let wanted = options.matching
+        let n = if wanted == null then lines.count else lines.filter { it.contains(wanted) }.count
+        if options.verbose {
+            printError("$path: $n")
+        }
+        total += n
+    }
+    print(total)
+    return Ok(())
+}

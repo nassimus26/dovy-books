@@ -1,0 +1,26 @@
+fun arg(name: String, result: Int): Int {
+    print("  $name")
+    return result
+}
+
+fun test(name: String, result: Bool): Bool {
+    print("  $name")
+    return result
+}
+
+fun volume(w: Int, h: Int, d: Int): Int = w * h * d
+
+fun main() {
+    print(volume(arg("first", 2), arg("second", 3), arg("third", 4)))
+    print(arg("left", 10) - arg("right", 4))
+    print(test("a", false) and test("b", true))
+    print(test("c", true) or test("d", false))
+    let n = 7
+    let size = if n > 5 {
+        let half = n / 2
+        "big, half is $half"
+    } else {
+        "small"
+    }
+    print(size)
+}

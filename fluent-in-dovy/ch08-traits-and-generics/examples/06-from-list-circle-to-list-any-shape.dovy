@@ -1,0 +1,21 @@
+trait Shape {
+    fun area(): f64
+}
+
+value Circle(radius: f64) : Shape {
+    fun area(): f64 = 3.0 * radius * radius
+}
+
+fun total(shapes: List<any Shape>): f64 = shapes.fold(0.0) { sum, s -> sum + s.area() }
+
+fun totalOf<T: Shape>(shapes: List<T>): f64 = shapes.fold(0.0) { sum, s -> sum + s.area() }
+
+fun main() {
+    let circles = [Circle(1.0), Circle(2.0)]
+    print(totalOf(circles))
+    let one: any Shape = circles[0]
+    print(one.area())
+    let boxed: List<any Shape> = circles.map { it }
+    print(total(boxed))
+    print(total([Circle(1.0), Circle(2.0)]))
+}

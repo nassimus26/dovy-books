@@ -1,0 +1,9 @@
+factorial(4) starts
+factorial(3) starts
+factorial(2) starts
+factorial(1) starts
+factorial(1) returns 1
+factorial(2) returns 2
+factorial(3) returns 6
+factorial(4) returns 24
+24

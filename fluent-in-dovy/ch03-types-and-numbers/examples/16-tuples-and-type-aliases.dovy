@@ -1,0 +1,26 @@
+type Scores = Map<String, List<Int>>
+type Point = (Int, Int)
+
+fun minMax(xs: List<Int>): (Int, Int) {
+    var low = xs[0]
+    var high = xs[0]
+    for x in xs {
+        low = min(low, x)
+        high = max(high, x)
+    }
+    return (low, high)
+}
+
+fun shift(p: Point, dx: Int): Point = (p.0 + dx, p.1)
+
+fun main() {
+    let pair = ("Ada", 36)
+    print("$pair: ${pair.0} is ${pair.1}")
+    let (low, high) = minMax([4, 9, 2, 7])
+    print("$low..$high")
+    print(pair == ("Ada", 36))
+    print(shift((1, 2), 10))
+    var scores: Scores = [:]
+    scores["ada"] = [90, 85]
+    print(scores)
+}

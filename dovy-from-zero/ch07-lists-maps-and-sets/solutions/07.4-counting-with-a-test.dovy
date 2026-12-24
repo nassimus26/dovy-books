@@ -1,0 +1,22 @@
+fun isEven(n: Int): Bool = n % 2 == 0
+
+fun countIf(numbers: List<Int>, test: (Int) -> Bool): Int {
+    var count = 0
+    for n in numbers {
+        if test(n) {
+            count += 1
+        }
+    }
+    return count
+}
+
+fun main() {
+    let numbers = [4, 9, 12, 7, 20, 15]
+    print(countIf(numbers, isEven))
+
+    var limit = 10
+    let aboveLimit = { n: Int -> n > limit }
+    print(countIf(numbers, aboveLimit))
+    limit = 14
+    print(countIf(numbers, aboveLimit))
+}

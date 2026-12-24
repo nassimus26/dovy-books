@@ -26,7 +26,7 @@ $ dovy run -- fly
 removed: buy milk
 error: there is no task number 9
   at TodoList.complete  src/todolist.dovy:25
-  at main               src/main.dovy:20
+  at main               src/main.dovy:21
 error: unknown command 'fly', try 'help'
   at parseCommand  src/command.dovy:22
   at main          src/main.dovy:12

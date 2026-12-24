@@ -1,0 +1,5 @@
+fun main() {
+    let marks = [7, 8]
+    let average = marks.sum() / marks.count
+    print("Average: $average")
+}

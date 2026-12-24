@@ -1,0 +1,4 @@
+rate 10, price 100, frozen 100, basket [1, 2]
+rate 25, price 250, frozen 100, basket [1, 2, 3]
+Buy: click 1, 2 items
+Buy: click 2, 4 items

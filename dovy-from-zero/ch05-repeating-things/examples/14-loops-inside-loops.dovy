@@ -1,0 +1,11 @@
+fun main() {
+    search: for a in 2..9 {
+        for b in 2..9 {
+            if a * b == 42 {
+                print("$a x $b = 42")
+                break search
+            }
+        }
+    }
+    print("Search over.")
+}

@@ -1,0 +1,42 @@
+value Point(x: Int, y: Int) {
+    pub fun sum(): Int = x + y
+    pub mut fun shift(dx: Int) {
+        x += dx
+    }
+}
+
+class Counter(pub var n: Int = 0) {
+    pub fun bump() {
+        n += 1
+    }
+}
+
+fun resetPoint(p: inout Point) {
+    p = Point(0, 0)
+}
+
+fun resetCounter(c: inout Counter) {
+    c = Counter()
+}
+
+fun main() {
+    let fixed = Point(1, 2)
+    print(fixed.sum())
+
+    var p = Point(1, 2)
+    p = Point(3, 4)
+    p.x = 5
+    p.shift(1)
+    print(p)
+    resetPoint(&p)
+    print(p)
+
+    let c = Counter()
+    c.n = 5
+    c.bump()
+    print(c.n)
+
+    var d = c
+    resetCounter(&d)
+    print("${c.n} ${d.n} ${c === d}")
+}

@@ -1,0 +1,5 @@
+3
+Point(x=6, y=4)
+Point(x=0, y=0)
+6
+6 0 false

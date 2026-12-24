@@ -1,0 +1,27 @@
+import json
+import avro
+import encoding.binary
+
+@Derive(Json)
+value Line(sku: String, quantity: Int)
+
+@Derive(Json)
+value Order(id: String, lines: List<Line>, paid: Bool)
+
+fun main() {
+    let order = Order("F-12", [Line("tea", 3), Line("mug", 1)], true)
+
+    let text = json.encode(order)
+    let compact = binary.encode(order)
+    let record = avro.encode(order)
+    print("JSON   ${text.byteCount} bytes  $text")
+    print("binary ${compact.count} bytes  $compact")
+    print("Avro   ${record.count} bytes  $record")
+
+    print(binary.decode<Order>(compact) == Ok(order))
+    print(avro.decode<Order>(record) == Ok(order))
+    match binary.decode<Order>(compact.slice(0, 5)) {
+        Ok(o) -> print(o)
+        Err(e) -> print(e.message)
+    }
+}

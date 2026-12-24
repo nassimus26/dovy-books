@@ -1,0 +1,5 @@
+[Bob, Cy, Ada]
+true
+[Cy, Bob, Ada]
+1
+null null 1

@@ -1,0 +1,3 @@
+Score(player=Ada, points=60)
+Score(player=Ada, points=70)
+Reds: 3

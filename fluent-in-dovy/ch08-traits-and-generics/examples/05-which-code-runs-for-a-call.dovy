@@ -1,0 +1,33 @@
+trait Shape {
+    fun area(): f64
+    fun describe(): String = "a shape of area ${area()}"
+}
+
+value Circle(radius: f64) : Shape {
+    fun area(): f64 = 3.0 * radius * radius
+}
+
+value Square(side: f64) : Shape {
+    fun area(): f64 = side * side
+    override fun describe(): String = "a square of side $side"
+    pub fun kind(): String = "square, from its own method"
+}
+
+fun Circle.kind(): String = "circle, from the extension"
+
+fun viaBound<T: Shape>(s: T): String = s.describe()
+
+fun viaAny(s: any Shape): String = s.describe()
+
+fun main() {
+    print(Circle(1.0).kind())
+    print(Square(2.0).kind())
+    print(viaBound(Circle(1.0)))
+    print(viaBound(Square(2.0)))
+    print(viaAny(Circle(1.0)))
+    print(viaAny(Square(2.0)))
+
+    let circles = [Circle(1.0), Circle(2.0)]
+    let shapes: List<any Shape> = circles.map { it }
+    print(shapes.count)
+}

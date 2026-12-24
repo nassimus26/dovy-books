@@ -3,8 +3,15 @@ import json
 @Derive(Json)
 value Contact(name: String, age: Int, email: String? = null)
 
-fun main() {
-    print(json.decode<Contact>("{\"name\":\"Zoe\"}"))
-    print(json.decode<Contact>("{\"name\":\"Zoe\",\"age\":\"five\"}"))
-    print(json.decode<Contact>("not json"))
+fun main(): Result<Unit> {
+    let ada = Contact("Ada", 36, "ada@example.com")
+    let text = json.encode(ada)
+    print(text)
+
+    let people = [ada, Contact("Bob", 4)]
+    print(json.encode(people, pretty = true))
+
+    let back = json.decode<List<Contact>>("[{\"name\":\"Zoe\",\"age\":5}]")?
+    print(back)
+    return Ok(())
 }

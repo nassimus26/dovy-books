@@ -1,0 +1,14 @@
+fun describe(n: Int): String {
+    let size = if n > 100 {
+        let hundreds = n / 100
+        "big ($hundreds hundreds)"
+    } else {
+        "small"
+    }
+    return "$n is $size"
+}
+
+fun main() {
+    print(describe(250))
+    print(describe(7))
+}

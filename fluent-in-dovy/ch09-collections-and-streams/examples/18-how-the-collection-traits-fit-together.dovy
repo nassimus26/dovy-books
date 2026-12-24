@@ -1,0 +1,40 @@
+import collections.{Deque, SortedMap}
+
+fun total<C: Iterable<Int>>(xs: C): Int {
+    var sum = 0
+    for x in xs {
+        sum += x
+    }
+    return sum
+}
+
+fun describe(c: any Collection<Int>): String = "${c.count} items"
+
+fun ends<L: Indexed<String>>(xs: L): String = "${xs.first} .. ${xs.last}"
+
+fun restock<M: MutableKeyed<String, Int>>(stock: inout M, sku: String, n: Int) {
+    stock[sku] = (stock[sku] ?? 0) + n
+}
+
+fun main() {
+    let prices = [120, 90, 450]
+    let unique: Set<Int> = Set.of([120, 90, 450])
+    print(total(prices))
+    print(total(unique))
+
+    print(describe(prices))
+    print(describe(unique))
+
+    var queue = Deque<String>()
+    queue.addLast("pen")
+    queue.addLast("ink")
+    print(ends(["pen", "ink", "pad"]))
+    print(ends(queue))
+
+    var stock: Map<String, Int> = ["pen": 3]
+    restock(&stock, "pen", 2)
+    var sorted = SortedMap<String, Int>()
+    restock(&sorted, "ink", 5)
+    print(stock)
+    print(sorted)
+}

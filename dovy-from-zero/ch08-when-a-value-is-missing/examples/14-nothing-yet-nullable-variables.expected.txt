@@ -1,0 +1,8 @@
+error: `price` is read here, but it is not assigned on every path that leads here
+ --> src/main.dovy:7:22
+  |
+7 |     print("Ticket: ${price} EUR")
+  |                      ^^^^^
+  |
+help: assign it on each branch before this
+error: could not compile `missing`: 1 error

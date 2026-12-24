@@ -1,0 +1,5 @@
+points: 2 elements, the first has x = 1
+copy:   3 elements, the first has x = 100
+markers: 2 elements, the first has x = 100
+again:   3 elements, the first has x = 100
+true

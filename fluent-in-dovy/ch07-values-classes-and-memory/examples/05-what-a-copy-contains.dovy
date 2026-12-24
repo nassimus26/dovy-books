@@ -1,0 +1,24 @@
+class Task(pub var title: String, pub var done: Bool = false)
+value Slot(day: String, task: Task)
+class Board(pub var columns: List<String>)
+
+fun main() {
+    var tasks = [Task("write"), Task("test")]
+    let tasksCopy = tasks
+    tasks.add(Task("ship"))
+    tasks[0].done = true
+    print("${tasks.count} ${tasksCopy.count} ${tasksCopy[0].done} ${tasks[0] === tasksCopy[0]}")
+
+    let monday = Slot("Mon", Task("review"))
+    var tuesday = monday
+    tuesday.day = "Tue"
+    tuesday.task.title = "deploy"
+    print("${monday.day} ${monday.task.title}")
+
+    let board = Board(["todo", "done"])
+    var mine = board.columns
+    mine.add("later")
+    let same = board
+    same.columns.add("blocked")
+    print("${board.columns} $mine")
+}

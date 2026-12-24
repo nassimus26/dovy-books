@@ -1,0 +1,19 @@
+fun reverse(text: String): String {
+    var result = ""
+    for c in text.chars() {
+        result = "$c" + result
+    }
+    return result
+}
+
+fun main() {
+    print(reverse("Dovy"))
+    for word in ["level", "lever"] {
+        print("$word: ${word == reverse(word)}")
+    }
+
+    print("apple" < "banana")
+    print("apple" < "apricot")
+    print("Zoe" < "adam")
+    print("Zoe".lower() < "adam".lower())
+}

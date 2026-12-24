@@ -1,10 +1,17 @@
 fun main() {
-    let age = 15
-    let price: Int
-    if age < 18 {
-        price = 5
-    } else {
-        price = 9
+    let words = ["fig", "banana", "kiwi", "café", "cherry", "apricot", "plum"]
+    var longest: String? = null
+    for w in words {
+        if w.charCount() <= 4 then continue
+        let current = longest
+        if current == null or w.charCount() > current.charCount() {
+            longest = w
+        }
     }
-    print("Ticket: ${price} EUR")
+    print("Longest: ${longest ?? "none"}")
+
+    var nickname: String? = null
+    nickname ??= "Ace"
+    nickname ??= "Bolt"
+    print(nickname)
 }

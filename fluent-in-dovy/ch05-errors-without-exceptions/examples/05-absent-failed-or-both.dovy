@@ -1,0 +1,34 @@
+value DbDown(host: String) : Error {
+    get message = "database $host is down"
+}
+
+value NoUser(id: Int) : Error {
+    get message = "no user $id"
+}
+
+fun findUser(id: Int): Result<String?, DbDown> {
+    if id < 0 {
+        return Err(DbDown("db1"))
+    }
+    return Ok(if id == 1 then "ada" else null)
+}
+
+fun requireUser(id: Int): Result<String> {
+    let name = findUser(id)? ?? return Err(NoUser(id))
+    return Ok(name)
+}
+
+fun displayName(id: Int): String = findUser(id).orElse(null) ?? "guest"
+
+fun main() {
+    for id in [1, 2, -1] {
+        let line = match findUser(id) {
+            Ok(null) -> "nobody"
+            Ok(name) -> "found $name"
+            Err(e) -> "failed: ${e.message}"
+        }
+        print(line)
+    }
+    print("${requireUser(1)} ${requireUser(2)} ${requireUser(-1)}")
+    print("${displayName(1)} ${displayName(2)} ${displayName(-1)}")
+}

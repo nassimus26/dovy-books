@@ -1,0 +1,11 @@
+16 bytes: [tea, cake, scones]
+true true 16
+3 bytes, first 202
+[archive, logo.bin]
+0 Directory .
+1 Directory ./archive
+2 Directory ./archive/2026
+3 File ./archive/2026/notes.txt
+1 File ./logo.bin
+NotFound: ./nope.txt: no such file or directory
+false

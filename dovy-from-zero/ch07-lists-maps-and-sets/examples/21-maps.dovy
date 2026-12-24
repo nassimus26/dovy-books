@@ -1,0 +1,8 @@
+fun main() {
+    var marks = ["Bo": [8, 11]]
+    var bo = marks["Bo"] ?? []
+    bo.add(13)
+    print(marks)
+    marks["Bo"] = bo
+    print(marks)
+}

@@ -1,26 +1,28 @@
 # What was checked
 
-Every program of this folder was built from the manuscript of *Fluent in Dovy* and checked with `dovy 0.4.0`, one at a time, each as the book runs it: a single program as `src/main.dovy` of a project, a project in its own folder.
+The companion files come from the manuscript of *Fluent in Dovy*. The table records the checks performed with `dovy 0.5.0` and identifies examples omitted from execution.
 
 ## Totals
 
 | | Programs |
 |---|---:|
-| Run, and the output is the one the book prints | 102 |
+| Run, and the output is the one the book prints | 138 |
 | Does not compile on purpose, and the compiler's message is the one the book prints | 30 |
-| Stops with a failure, an error or a failing test on purpose, as the book prints | 18 |
-| Run, and the output is the one the book prints, apart from numbers that depend on the machine or the run (timings, dates, allocation counts, object identities) | 2 |
-| Run to its end; the book prints no output for it | 2 |
+| Stops with a failure, an error or a failing test on purpose, as the book prints | 17 |
+| Run, and the output is the one the book prints, apart from numbers that depend on the machine or the run (timings, dates, allocation counts, object identities) | 3 |
+| Run to its end; the book prints no output for it | 3 |
 | A library without `main`: checked with `dovy check` | 1 |
 | A server, or a program that draws random numbers: checked with `dovy check`, and its tests run with `dovy test` | 2 |
 | Checked with `dovy check`, not run: the program needs something this check does not provide (named in its row) | 5 |
 | Included, not run: needs what its row names | 4 |
-| **Programs and projects** | **166** |
+| **Programs and projects** | **203** |
 
-25 listings in other languages are kept beside the programs as the originals the book prints. They are not run by this package.
+24 listings in other languages are kept beside the programs as the originals the book prints. They are not run by this package.
 
 ## Remarks
 
+- For Chapter 12, use the sample files in the examples folder and run `dovy run 04-arguments-and-options.dovy -- -v --matching TODO a.txt b.txt`.
+- Chapter 14's configuration example uses the sample environment variable `SHOP_API_KEY=k1` with no other overrides.
 - Chapter 13 writes a test with a wrong expectation on purpose, shows its failure, then says to delete it. `project-billing-wrong-expectation` is the project at that point, with the failing test; `project-billing` is the project as the chapter leaves it, without that test.
 - `ch16-data-and-databases/project-crm` holds `migrations/0002_add_deal_owner.sql` with the lines the chapter shows `dovy db diff` writing.
 - The programs of chapter 17 call C, Python, Go, Rust and Java code. The C example uses the system's C library and was run; the others were checked with `dovy check` where the check needs no other toolchain.
@@ -54,7 +56,8 @@ Every program of this folder was built from the manuscript of *Fluent in Dovy* a
 | `examples/06-functions-and-calls` | dovy run | output matches |
 | `examples/07-and-or-not` | dovy run | output matches |
 | `examples/08-if-is-an-expression-there-is-no-ternary` | dovy run | output matches |
-| `examples/09-string-templates` | dovy run | output matches |
+| `examples/09-what-runs-first-and-what-has-a-value` | dovy run | output matches |
+| `examples/10-string-templates` | dovy run | output matches |
 | `project-shop` | dovy run | compiler message matches: the book prints the start of the message |
 
 ## ch03-types-and-numbers
@@ -62,14 +65,21 @@ Every program of this folder was built from the manuscript of *Fluent in Dovy* a
 | Program | Checked with | Result |
 |---|---|---|
 | `examples/01-type-inference` | dovy run | output matches |
-| `examples/02-no-implicit-conversions` | dovy run | compiler message matches: the book prints the start of the message |
-| `examples/03-conversions-that-would-lose-the-value-fail` | dovy run | failure matches |
-| `examples/04-overflow-is-a-bug` | dovy run | failure matches |
+| `examples/02-when-inference-needs-help` | dovy run | output matches |
+| `examples/03-no-implicit-conversions` | dovy run | compiler message matches: the book prints the start of the message |
+| `examples/04-conversions-that-would-lose-the-value-fail` | dovy run | failure matches |
 | `examples/05-overflow-is-a-bug` | dovy run | failure matches |
-| `examples/06-big-numbers-and-money` | dovy run | output matches |
-| `examples/07-strings-and-characters` | dovy run | output matches |
-| `examples/08-building-strings` | dovy run | output matches |
-| `examples/09-durations` | dovy run | output matches |
+| `examples/06-overflow-is-a-bug` | dovy run | failure matches |
+| `examples/07-big-numbers-and-money` | dovy run | output matches |
+| `examples/08-math-functions-bits-and-random-numbers` | dovy run | output matches |
+| `examples/09-strings-and-characters` | dovy run | output matches |
+| `examples/10-positions-slices-and-bytes` | dovy run | output matches |
+| `examples/11-building-strings` | dovy run | output matches |
+| `examples/12-regular-expressions` | dovy run | output matches |
+| `examples/13-durations` | dovy run | output matches |
+| `examples/14-dates-times-and-time-zones` | dovy run | output matches |
+| `examples/15-zones-and-daylight-saving` | dovy run | output matches |
+| `examples/16-tuples-and-type-aliases` | dovy run | output matches |
 
 ## ch04-null-safety
 
@@ -91,12 +101,15 @@ Every program of this folder was built from the manuscript of *Fluent in Dovy* a
 | `examples/02-handling-a-result` | dovy run | failure matches |
 | `examples/03-transforming-a-result` | dovy run | output matches |
 | `examples/04-transforming-a-result` | dovy run | output matches |
-| `examples/05-error-types` | dovy run | output matches |
-| `examples/06-precise-errors-or-any-error` | dovy run | output matches |
-| `examples/07-failures-bugs-stop-the-program` | dovy run | failure matches |
-| `examples/08-main-and-exit-codes` | dovy run | failure matches |
-| `examples/09-cleanup-without-finally` | dovy run | output matches |
-| `examples/10-porting-exception-heavy-code` | dovy run | output matches |
+| `examples/05-absent-failed-or-both` | dovy run | output matches |
+| `examples/06-error-types` | dovy run | output matches |
+| `examples/07-precise-errors-or-any-error` | dovy run | output matches |
+| `examples/08-failures-bugs-stop-the-program` | dovy run | failure matches |
+| `examples/09-catchfailure-is-for-boundaries` | dovy run | output matches |
+| `examples/10-main-and-exit-codes` | dovy run | failure matches |
+| `examples/11-cleanup-without-finally` | dovy run | output matches |
+| `examples/12-cleanup-without-finally` | dovy run | output matches |
+| `examples/13-porting-exception-heavy-code` | dovy run | output matches |
 
 ## ch06-functions-and-lambdas
 
@@ -108,8 +121,9 @@ Every program of this folder was built from the manuscript of *Fluent in Dovy* a
 | `examples/04-return-leaves-the-lambda` | dovy run | compiler message matches: the book prints the start of the message |
 | `examples/05-closures` | dovy run | output matches |
 | `examples/06-closures` | dovy run | output matches |
-| `examples/07-extension-functions` | dovy run | output matches |
-| `examples/08-higher-order-functions` | dovy run | output matches |
+| `examples/07-what-a-closure-holds-and-for-how-long` | dovy run | output matches |
+| `examples/08-extension-functions` | dovy run | output matches |
+| `examples/09-higher-order-functions` | dovy run | output matches |
 
 ## ch07-values-classes-and-memory
 
@@ -117,10 +131,16 @@ Every program of this folder was built from the manuscript of *Fluent in Dovy* a
 |---|---|---|
 | `examples/01-values-are-copied` | dovy run | output matches |
 | `examples/02-classes-are-shared` | dovy run | output matches |
-| `examples/03-passing-arguments-and-inout` | dovy run | output matches |
-| `examples/04-cycles-and-weak` | dovy run | output matches |
-| `examples/05-cycles-and-weak` | dovy run | output matches |
-| `examples/06-what-this-means-for-performance-and-design` | dovy run | output matches |
+| `examples/03-anatomy-of-a-class` | dovy run | output matches |
+| `examples/04-what-a-copy-contains` | dovy run | output matches |
+| `examples/05-what-a-copy-contains` | dovy run | output matches |
+| `examples/06-what-a-copy-contains` | dovy run | output matches |
+| `examples/07-passing-arguments-and-inout` | dovy run | output matches |
+| `examples/08-who-may-change-what` | dovy run | output matches |
+| `examples/09-cycles-and-weak` | dovy run | output matches |
+| `examples/10-cycles-and-weak` | dovy run | output matches |
+| `examples/11-cycles-and-weak` | dovy run | output matches |
+| `examples/12-what-this-means-for-performance-and-design` | dovy run | output matches |
 
 ## ch08-traits-and-generics
 
@@ -130,9 +150,15 @@ Every program of this folder was built from the manuscript of *Fluent in Dovy* a
 | `examples/02-retrofitting-extend-and-delegation` | dovy run | output matches |
 | `examples/03-class-inheritance` | dovy run | output matches, machine-dependent numbers aside |
 | `examples/04-abstract-classes-and-traits-with-state` | dovy run | output matches |
-| `examples/05-generics` | dovy run | output matches |
-| `examples/06-no-erasure` | dovy run | output matches |
-| `examples/07-operators-are-traits` | dovy run | output matches |
+| `examples/05-which-code-runs-for-a-call` | dovy run | output matches |
+| `examples/06-from-list-circle-to-list-any-shape` | dovy run | output matches |
+| `examples/07-generics` | dovy run | output matches |
+| `examples/08-no-erasure` | dovy run | output matches |
+| `examples/09-operators-are-traits` | dovy run | output matches |
+| `examples/10-equality-hashing-and-ordering` | dovy run | output matches |
+| `examples/11-equality-hashing-and-ordering` | dovy run | failure matches |
+| `examples/12-what-derive-generates-and-what-replaces-reflecti` | dovy run | output matches |
+| `examples/13-what-replaces-reflection` | dovy run | output matches |
 
 ## ch09-collections-and-streams
 
@@ -151,8 +177,11 @@ Every program of this folder was built from the manuscript of *Fluent in Dovy* a
 | `examples/11-laziness-seq` | dovy run | output matches |
 | `examples/12-laziness-seq` | dovy run | output matches |
 | `examples/13-laziness-seq` | dovy run | output matches |
-| `examples/14-iteration-idioms` | dovy run | output matches |
-| `examples/15-beyond-the-three-the-collections-package` | dovy run | output matches |
+| `examples/14-a-seq-is-a-recipe-not-a-collection` | dovy run | output matches |
+| `examples/15-a-seq-is-a-recipe-not-a-collection` | dovy run | output matches |
+| `examples/16-iteration-idioms` | dovy run | output matches |
+| `examples/17-beyond-the-three-the-collections-package` | dovy run | output matches |
+| `examples/18-how-the-collection-traits-fit-together` | dovy run | output matches |
 
 ## ch10-enums-and-pattern-matching
 
@@ -167,7 +196,7 @@ Every program of this folder was built from the manuscript of *Fluent in Dovy* a
 | `examples/07-patterns-and-destructuring` | dovy run | output matches |
 | `examples/08-case-decides-not-scope` | dovy run | output matches |
 | `examples/09-is-tests-match-takes-apart` | dovy run | output matches |
-| `examples/10-enums-that-do-more` | dovy run | failure matches |
+| `examples/10-enums-that-do-more` | dovy run | output matches |
 | `examples/11-enums-that-do-more` | dovy run | output matches |
 | `examples/12-recursive-enums-and-nested-patterns` | dovy run | output matches |
 | `examples/13-a-state-machine-in-one-match` | dovy run | output matches |
@@ -188,11 +217,17 @@ Every program of this folder was built from the manuscript of *Fluent in Dovy* a
 | `examples/10-channels-and-select` | dovy run | output matches |
 | `examples/11-channels-and-select` | dovy run | output matches |
 | `examples/12-context-values` | dovy run | output matches |
+| `examples/13-which-tool-for-which-job` | dovy run | output matches |
 
 ## ch12-modules-and-project-structure
 
 | Program | Checked with | Result |
 |---|---|---|
+| `examples/01-whole-files-and-folders` | dovy run | output matches |
+| `examples/02-large-files-line-by-line` | dovy run | output matches |
+| `examples/03-standard-input-output-and-error` | dovy run | runs to its end |
+| `examples/04-arguments-and-options` | dovy run | output matches |
+| `examples/05-the-environment-and-other-programs` | dovy run | output matches |
 | `project-shop` | dovy run | output matches |
 | `project-crm` | dovy run -p api | output matches |
 
@@ -212,7 +247,11 @@ Every program of this folder was built from the manuscript of *Fluent in Dovy* a
 |---|---|---|
 | `examples/01-a-router-and-a-server` | dovy check (server) | checks |
 | `examples/02-json-bodies` | dovy run | output matches |
+| `examples/03-names-unknown-fields-enums-and-untyped-json` | dovy run | output matches |
+| `examples/04-other-formats` | dovy run | output matches |
+| `examples/05-ignoring-and-renaming-a-field` | dovy run | output matches |
 | `project-contacts` | dovy check, dovy test (server) | checks: ok. 3 passed, 0 failed |
+| `project-shop` | dovy run | output matches |
 
 ## ch15-scripts-plugins-and-the-web
 
@@ -225,7 +264,7 @@ Every program of this folder was built from the manuscript of *Fluent in Dovy* a
 | `examples/04-the-sandbox` | dovy run | output matches |
 | `examples/05-plugins` | dovy run | output matches |
 | `examples/06-hot-reload` | dovy run | output matches |
-| `examples/07-memory-safety-and-no-undefined-behaviour` | dovy run | failure matches |
+| `examples/07-memory-safety-and-no-undefined-behaviour` | dovy run | output matches |
 | `examples/08-null-safety-and-checked-errors` | dovy run | compiler message matches |
 | `examples/09-null-safety-and-checked-errors` | dovy run | compiler message matches |
 | `examples/10-no-data-races` | dovy run | compiler message matches |
@@ -265,7 +304,7 @@ Every program of this folder was built from the manuscript of *Fluent in Dovy* a
 | `examples/02-memory-without-a-garbage-collector` | dovy run | output matches |
 | `examples/03-checks-that-stay-on-and-what-the-optimizer-did` | dovy run | failure matches |
 | `examples/04-checks-that-stay-on-and-what-the-optimizer-did` | dovy run | runs to its end |
-| `examples/05-measure-the-right-thing` | dovy run | output matches |
+| `examples/05-measure-the-right-thing` | dovy run | output matches, machine-dependent numbers aside |
 
 ## ch19-porting-a-real-application
 

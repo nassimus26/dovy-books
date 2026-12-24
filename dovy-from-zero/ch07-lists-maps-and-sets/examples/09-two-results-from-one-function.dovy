@@ -1,0 +1,19 @@
+fun lowestAndHighest(marks: List<Int>): (Int, Int) {
+    var low = marks[0]
+    var high = marks[0]
+    for mark in marks {
+        if mark < low { low = mark }
+        if mark > high { high = mark }
+    }
+    return (low, high)
+}
+
+fun main() {
+    let (low, high) = lowestAndHighest([12, 7, 19, 3])
+    print("From $low to $high")
+
+    let both = lowestAndHighest([5, 8])
+    print(both)
+    print(both.0)
+    print(both.1)
+}

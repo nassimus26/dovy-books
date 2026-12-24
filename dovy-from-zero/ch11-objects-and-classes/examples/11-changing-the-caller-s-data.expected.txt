@@ -1,0 +1,6 @@
+error: `s` is a parameter, and parameters cannot be assigned
+ --> src/main.dovy:4:5
+  |
+4 |     s.points += 10
+  |     ^^^^^^^^
+error: could not compile `hello`: 1 error

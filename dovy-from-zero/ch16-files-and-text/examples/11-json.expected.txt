@@ -1,3 +1,14 @@
-Err($.age: missing)
-Err($.age: expected a whole number, found a string)
-Err(line 1, column 1: expected `null`)
+{"name":"Ada","age":36,"email":"ada@example.com"}
+[
+  {
+    "name": "Ada",
+    "age": 36,
+    "email": "ada@example.com"
+  },
+  {
+    "name": "Bob",
+    "age": 4,
+    "email": null
+  }
+]
+[Contact(name=Zoe, age=5, email=null)]

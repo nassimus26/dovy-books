@@ -1,3 +1,5 @@
-Ok(Score(player=ada, points=12))
-Err(BadLine(number=2, text=bob seven))
-Err(BadLine(number=3, text=just-a-name))
+42
+42
+null
+3.75
+35

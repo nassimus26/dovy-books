@@ -1,0 +1,6 @@
+clicked plain
+button plain freed
+after plain
+clicked capturing
+after capturing
+button capturing freed

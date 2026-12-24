@@ -1,0 +1,8 @@
+660
+660
+3 items
+3 items
+pen .. pad
+pen .. ink
+[pen: 5]
+[ink: 5]

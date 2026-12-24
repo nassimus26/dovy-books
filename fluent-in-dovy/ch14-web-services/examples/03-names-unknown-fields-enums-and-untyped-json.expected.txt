@@ -1,0 +1,8 @@
+Ok(Account(id=7, fullName=Ada, plan=Pro, createdAt=2026-01-05, payment=Cash, cached=0))
+{"id":8,"display":"Bob","plan":"Free","created_at":"2026-02-01","payment":{"Card":{"last4":"4242"}}}
+Err($.plan: `Gold` is not a `Plan`)
+Err($.admin: `Login` has no such field)
+"order"
+2
+null
+7

@@ -1,0 +1,17 @@
+fun parse(text: String): Result<Int, String> {
+    let n = text.toInt() ?? return Err("not a number: $text")
+    return Ok(n)
+}
+
+fun numbers(): Seq<Int, String> = seq {
+    for text in ["1", "2", "x", "4"] {
+        yield(parse(text)?)
+    }
+}
+
+fun main() {
+    let all = numbers()
+    print("built without an error")
+    print(all.toList())
+    print(numbers().take(2).toList())
+}

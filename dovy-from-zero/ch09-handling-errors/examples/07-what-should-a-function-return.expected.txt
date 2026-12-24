@@ -1,0 +1,3 @@
+Ok(36)
+Ok(null)
+Err(the age of Bo, 'old', is not a number)

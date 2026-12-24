@@ -1,0 +1,14 @@
+fun average(marks: List<Int>): Int {
+    return marks.sum() / marks.count
+}
+
+fun report(name: String, marks: List<Int>): String {
+    return "$name: ${average(marks)}"
+}
+
+fun main() {
+    print(report("Ada", [12, 15, 18]))
+    print(report("Bo", []))
+    print(report("Cy", [9, 11]))
+}
+// This program stops with a failure on purpose: see the expected output.

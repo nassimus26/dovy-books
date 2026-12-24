@@ -1,0 +1,20 @@
+value Book(title: String, pages: Int) {
+    pub fun describe(): String = "$title, $pages pages"
+}
+
+fun String.shout(): String = upper() + "!"
+
+fun Int.isEven(): Bool = self % 2 == 0
+
+fun List<Int>.average(): Int = if isEmpty then 0 else sum() / count
+
+fun Book.isLong(): Bool = pages > 400
+
+fun main() {
+    print("well done".shout())
+    print(7.isEven())
+    print([12, 15, 18].average())
+    let emma = Book("Emma", 474)
+    print(emma.isLong())
+    print(emma.describe().shout())
+}

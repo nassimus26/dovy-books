@@ -1,0 +1,5 @@
+false false false true
+[3, NaN, 1]
+null
+failure: NaN cannot be a key of a Map or Set
+  at main  nan.dovy:8

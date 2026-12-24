@@ -1,4 +1,3 @@
-Hello, Ada!
-Hello, Ada!
-Hello, Ada!
-Welcome, Bo!
+Ada, seat 12, VIP
+Linus, seat 7, standard
+Grace, seat 3, VIP

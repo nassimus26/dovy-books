@@ -1,0 +1,5 @@
+fun main() {
+    let age = 20
+    let isAdult = age >= 18
+    print("Adult: $isAdult")
+}

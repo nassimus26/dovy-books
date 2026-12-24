@@ -1,10 +1,13 @@
 fun main() {
-    let numbers = [5, 3, 8, 1, 9, 2]
-    print(numbers.contains(8))
-    print(numbers.indexOf(9) ?? -1)
-    print(numbers.indexOf(42) ?? -1)
-    print(numbers.sum())
-    print(numbers.min() ?? 0)
-    print(numbers.max() ?? 0)
-    print(numbers.first ?? 0)
+    let prices = [4.5, 12.0, 3.25]
+    var total = 0.0
+    for price in prices {
+        total += price
+    }
+    print("Total: ${total:.2}")
+
+    let guests = ["Ada", "Grace", "Linus"]
+    for (i, name) in guests.indexed() {
+        print("${i + 1}. $name")
+    }
 }

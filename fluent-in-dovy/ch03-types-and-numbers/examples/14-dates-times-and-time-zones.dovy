@@ -1,0 +1,22 @@
+import time.{Date, Time, DateTime, Period}
+
+fun main() {
+    let due = Date(2026, 1, 31)
+    print("$due is a ${due.dayOfWeek}")
+    print(due + Period(months = 1))
+    print(due.plusDays(45))
+    print(due.daysUntil(Date(2026, 12, 25)))
+    print("${due < Date(2026, 2, 1)} ${Date(2026, 2, 30).isValid}")
+    print(Date.parse("2026-03-14"))
+    print(Date.parse("14/03/2026", "dd/MM/yyyy"))
+    print(Date.parse("tomorrow"))
+    print(due.format("EEEE d MMMM yyyy"))
+
+    let opening = Time(9, 30)
+    print(opening.plus(8h + 45min))
+    let meeting = due.atTime(opening)
+    print(meeting)
+    print(meeting + 36h)
+    print(meeting.plus(Period(months = 1)))
+    print(DateTime.parse("2026-01-31T09:30:00")?.format("dd/MM/yyyy HH:mm"))
+}

@@ -1,3 +1,0 @@
-good.txt: 3 scores, best is zoe
-bad.txt: line 2 is not 'name points': bob seven
-none.txt: none.txt: no such file or directory

@@ -1,0 +1,7 @@
+circle, from the extension
+square, from its own method
+a shape of area 3
+a square of side 2
+a shape of area 3
+a square of side 2
+2

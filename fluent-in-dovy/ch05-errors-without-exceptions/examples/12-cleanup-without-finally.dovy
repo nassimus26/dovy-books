@@ -1,0 +1,32 @@
+value Refused(what: String) : Error {
+    get message = "$what refused"
+}
+
+class Resource(pub name: String) : Closeable {
+    init {
+        print("  open $name")
+    }
+    pub fun close() {
+        print("  close $name")
+    }
+}
+
+fun step(ok: Bool): Result<Int, Refused> = if ok then Ok(1) else Err(Refused("step"))
+
+fun copy(ok: Bool): Result<Int> {
+    use source = Resource("source")
+    use target = Resource("target")
+    for attempt in 1..2 {
+        use buffer = Resource("buffer $attempt")
+        let n = step(ok)?
+        if attempt == 2 {
+            return Ok(n)
+        }
+    }
+    return Ok(0)
+}
+
+fun main() {
+    print(copy(true))
+    print(copy(false))
+}

@@ -1,11 +1,7 @@
 fun main() {
-    let words = ["pear", "fig", "banana", "kiwi"]
-    print(words.countWhere { it.byteCount == 4 })
-    print(words.any { it.startsWith("b") })
-    print(words.all { it.byteCount > 2 })
-    print(words.find { it.contains("w") } ?? "none")
-    print(words.sortedBy { it.byteCount })
-    print(words.sumOf { it.byteCount })
-    print(words.maxBy { it.byteCount })
-    print(words.map { it.upper() }.filter { it != "FIG" })
+    let numbers = [5, 3, 8, 1, 9, 2]
+    let big = numbers.filter { it > 4 }
+    let doubled = numbers.map { it * 2 }
+    print(big)
+    print(doubled)
 }

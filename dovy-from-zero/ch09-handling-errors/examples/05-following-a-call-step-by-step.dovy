@@ -1,0 +1,21 @@
+fun parseCents(text: String): Result<Int, String> {
+    let cents = text.toInt() ?? return Err("'$text' is not a price in cents")
+    return Ok(cents)
+}
+
+fun discounted(text: String, code: String): Result<Int, String> {
+    let discounts = ["SPRING": 10, "VIP": 25]
+    let cents = parseCents(text)?
+    let percent = discounts[code] ?? 0
+    return Ok(cents - cents * percent / 100)
+}
+
+fun main() {
+    for typed in ["2000 VIP", "2000 SUMMER", "20euros VIP"] {
+        let parts = typed.split(" ")
+        match discounted(parts[0], parts[1]) {
+            Ok(cents) -> print("$typed: pay $cents")
+            Err(message) -> print("$typed: refused, $message")
+        }
+    }
+}

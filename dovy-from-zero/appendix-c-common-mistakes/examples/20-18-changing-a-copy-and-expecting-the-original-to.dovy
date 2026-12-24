@@ -1,0 +1,6 @@
+fun main() {
+    var marks = ["Ada": [12, 15]]
+    var adas = marks["Ada"] ?? []
+    adas.add(18)
+    print(marks)
+}

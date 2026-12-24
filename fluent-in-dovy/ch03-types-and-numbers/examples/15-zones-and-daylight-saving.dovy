@@ -1,0 +1,23 @@
+import time.{Date, Time, DateTime, Period, TimeZone, Instant, Ambiguous}
+
+fun main() {
+    let meeting = DateTime(Date(2026, 1, 31), Time(9, 30)).atZone("Europe/Paris")
+    print(meeting)
+    print(meeting.withZone("America/New_York"))
+    print(meeting.toInstant())
+    print(meeting.format("d MMM yyyy HH:mm zzz"))
+    print(TimeZone.of("Mars/Olympus"))
+    let today = Instant.now().inZone(TimeZone.system()).date
+    print(today.year >= 2026)
+
+    let paris = TimeZone("Europe/Paris")
+    let skipped = DateTime(Date(2026, 3, 29), Time(2, 30))
+    print(skipped.inZone(paris))
+    let twice = DateTime(Date(2026, 10, 25), Time(2, 30))
+    print(twice.inZone(paris))
+    print(twice.inZone(paris, Ambiguous.Later))
+
+    let evening = DateTime(Date(2026, 3, 28), Time(22, 0)).inZone(paris)
+    print(evening + 24h)
+    print(evening.plus(Period(days = 1)))
+}

@@ -16,4 +16,3 @@ fun main() {
     let size = 300
     show(catchFailure { Int(u8(size)) })
 }
-// This program stops with a failure on purpose: see the expected output.

@@ -1,0 +1,12 @@
+fun findAge(ages: Map<String, String>, name: String): Result<Int?, String> {
+    let text = ages[name] ?? return Ok(null)
+    let age = text.toInt() ?? return Err("the age of $name, '$text', is not a number")
+    return Ok(age)
+}
+
+fun main() {
+    let ages = ["Ada": "36", "Bo": "old"]
+    print(findAge(ages, "Ada"))
+    print(findAge(ages, "Cy"))
+    print(findAge(ages, "Bo"))
+}

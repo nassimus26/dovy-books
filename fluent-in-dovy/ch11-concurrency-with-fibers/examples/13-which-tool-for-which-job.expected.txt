@@ -1,0 +1,2 @@
+squares [1, 4, 9, 16], hits 4, highest 16, balance 10
+hits 5

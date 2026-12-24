@@ -1,0 +1,6 @@
+JSON   89 bytes  {"id":"F-12","lines":[{"sku":"tea","quantity":3},{"sku":"mug","quantity":1}],"paid":true}
+binary 17 bytes  Bytes(04462d3132020374656106036d75670201)
+Avro   18 bytes  Bytes(08462d3132040674656106066d7567020001)
+true
+true
+cannot decode the value: the data ends inside a value

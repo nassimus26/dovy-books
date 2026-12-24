@@ -1,0 +1,10 @@
+fun factorial(n: Int): Int {
+    print("factorial($n) starts")
+    let result = if n <= 1 then 1 else n * factorial(n - 1)
+    print("factorial($n) returns $result")
+    return result
+}
+
+fun main() {
+    print(factorial(4))
+}

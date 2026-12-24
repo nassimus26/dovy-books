@@ -2,6 +2,7 @@ import fs.{disk}
 
 test "a good line parses, a broken one does not" {
     assert parseLine(" GET  /orders 200 35") == Hit("GET", "/orders", 200, 35)
+    assert parseLine("GET\t/orders  200\t35") == Hit("GET", "/orders", 200, 35)
     for bad in ["", "GET  /orders", "GET /orders ok 35", "GET /orders 200 35 extra"] {
         assert parseLine(bad) == null, "line: '$bad'"
     }
@@ -28,4 +29,6 @@ test "main reads the file it is given" {
     test.disk.write("today.log", "GET /x 200 5\n")
     main(["today.log"])?
     assertThat(main([])).isErr()
+    assertThat(main(["today.log", "many"])).isErr()
+    assertThat(main(["today.log", "-1"])).isErr()
 }

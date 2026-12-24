@@ -1,0 +1,24 @@
+enum Json {
+    Num(n: Int)
+    Arr(items: List<Json>)
+}
+
+fun depthOf(j: Json, level: Int = 1): Int {
+    require(level <= 100, "nested deeper than 100 levels")
+    return match j {
+        Num(_) -> level
+        Arr(items) -> items.map { depthOf(it, level + 1) }.max() ?? level
+    }
+}
+
+fun main() {
+    var j = Json.Num(1)
+    for i in 1..500 {
+        j = Json.Arr([j])
+    }
+    match catchFailure({ depthOf(j) }) {
+        Ok(d) -> print(d)
+        Err(f) -> print("refused: ${f.message}")
+    }
+    print("still running")
+}

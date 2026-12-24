@@ -1,10 +1,12 @@
 fun firstWordLength(text: String?): Int? {
     let t = text?
-    let word = t.split(" ").first?
-    return word.byteCount
+    let word = t.split(" ").find { not it.isEmpty }?
+    return word.charCount()
 }
 
 fun main() {
     print(firstWordLength("hello world"))
+    print(firstWordLength("  café noir"))
+    print(firstWordLength("   "))
     print(firstWordLength(null))
 }

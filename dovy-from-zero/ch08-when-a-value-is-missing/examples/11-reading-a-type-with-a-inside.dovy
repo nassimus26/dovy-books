@@ -1,0 +1,12 @@
+fun main() {
+    let answers: List<String?> = ["yes", null, "no"]
+    let missing: List<String>? = null
+    print(answers.count)
+    print(answers[1] ?? "(no answer)")
+    print(missing?.count ?? 0)
+
+    let marks: Map<String, List<Int>> = ["Ada": [12, 15], "Bo": []]
+    let adas = marks["Ada"] ?? []
+    print(adas.first ?? 0)
+    print(marks["Cy"]?.count ?? 0)
+}

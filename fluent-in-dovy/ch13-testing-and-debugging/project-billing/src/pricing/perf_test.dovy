@@ -1,5 +1,6 @@
 import perf.{measure, consume, assertNoAllocation}
 
+@Serial
 test "pricing a quote does not allocate" {
     let q = Quote(12, Tier.Pro)
     assertNoAllocation { monthlyCents(q) }

@@ -1,0 +1,33 @@
+fun main() {
+    var board = [
+        [".", ".", "."],
+        [".", ".", "."],
+        [".", ".", "."],
+    ]
+    board[0][2] = "O"
+    board[1][0] = "X"
+    board[1][1] = "X"
+    board[1][2] = "X"
+    print(board[0][2])
+
+    for row in board {
+        print(row.join(" "))
+    }
+
+    for (i, row) in board.indexed() {
+        let full = row.all { it == "X" }
+        if full {
+            print("X wins on row $i")
+        }
+    }
+
+    var free = 0
+    for row in board {
+        for cell in row {
+            if cell == "." {
+                free += 1
+            }
+        }
+    }
+    print("$free free cells")
+}

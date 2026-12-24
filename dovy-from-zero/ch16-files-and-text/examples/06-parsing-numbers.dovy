@@ -1,8 +1,0 @@
-fun main() {
-    print("42".toInt())
-    print(" 42 ".trim().toInt())
-    print("4x".toInt())
-    print("3.75".toFloat())
-    let total = ["10", "20", "oops", "5"].map { it.toInt() ?? 0 }.sum()
-    print(total)
-}

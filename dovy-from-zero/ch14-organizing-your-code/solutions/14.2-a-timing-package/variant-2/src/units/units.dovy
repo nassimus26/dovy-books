@@ -1,7 +1,0 @@
-// Converting kitchen measures.
-
-pub fun cupsToMl(cups: Float): Float = cups * CUP_ML
-
-pub fun gramsOfFlour(cups: Float): Int = Int(cups * 125.0)
-
-internal const CUP_ML: Float = 240.0

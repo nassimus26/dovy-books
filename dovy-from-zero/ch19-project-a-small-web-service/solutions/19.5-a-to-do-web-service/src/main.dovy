@@ -5,15 +5,22 @@ import http.{Server, Router, Request, Response, HttpError}
 value NewTask(title: String)
 
 shared class TaskStore {
-    let list = TodoList()
+    var tasks: List<Task> = []
 
-    pub fun all(): List<Task> = list.tasks
+    pub fun all(): List<Task> = tasks
 
-    pub fun add(title: String): Result<Task, TodoError> = list.add(title)
+    pub fun add(title: String): Result<Task, TodoError> = change { it.add(title) }
 
-    pub fun complete(id: Int): Result<Task, TodoError> = list.complete(id)
+    pub fun complete(id: Int): Result<Task, TodoError> = change { it.complete(id) }
 
-    pub fun remove(id: Int): Result<Task, TodoError> = list.remove(id)
+    pub fun remove(id: Int): Result<Task, TodoError> = change { it.remove(id) }
+
+    fun change(step: (TodoList) -> Result<Task, TodoError>): Result<Task, TodoError> {
+        let list = TodoList(tasks)
+        let result = step(list)
+        tasks = list.tasks
+        return result
+    }
 }
 
 fun errorResponse(e: TodoError): Response = match e {

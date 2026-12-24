@@ -1,0 +1,19 @@
+fun main() {
+    var seats = [
+        [false, false, false, false],
+        [false, false, false, false],
+        [false, false, false, false],
+    ]
+    seats[0][1] = true
+    seats[2][0] = true
+    seats[2][3] = true
+
+    for (i, row) in seats.indexed() {
+        var line = ""
+        for taken in row {
+            line += if taken then "#" else "."
+        }
+        let free = row.countWhere { not it }
+        print("Row $i: $line  $free free")
+    }
+}

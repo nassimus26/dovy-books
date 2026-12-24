@@ -1,0 +1,23 @@
+fun isPalindrome(text: String): Bool {
+    var forward = ""
+    var backward = ""
+    for c in text.lower().chars() {
+        if c.isLetter {
+            forward = forward + "$c"
+            backward = "$c" + backward
+        }
+    }
+    return forward == backward
+}
+
+fun main() {
+    print(isPalindrome("level"))
+    print(isPalindrome("Never odd or even"))
+    print(isPalindrome("Dovy"))
+
+    var counts = Map<Char, Int>()
+    for c in "mississippi".chars() {
+        counts[c] = (counts[c] ?? 0) + 1
+    }
+    print(counts)
+}

@@ -1,0 +1,16 @@
+import fs
+
+fun main(): Result<Unit> {
+    printError("reading names from standard input")
+    var count = 0
+    while true {
+        let line = readLine() ?? break
+        count += 1
+        print("$count: ${line.upper()}")
+    }
+    let out = fs.stdout()
+    out.write("no line end, ")?
+    out.write("then one\n")?
+    fs.stderr().writeLine("$count lines")?
+    return Ok(())
+}

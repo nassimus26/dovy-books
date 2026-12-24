@@ -1,0 +1,6 @@
+Ticket(id=1, title=printer)
+true true
+true
+Settings(host=, port=8080, tags=[], verbose=false)
+{"host":"","port":8080,"tags":[],"verbose":false}
+true

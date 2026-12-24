@@ -1,0 +1,5 @@
+// A small library: no main, only public declarations.
+
+pub fun celsiusToFahrenheit(c: Float): Float = c * 9.0 / 5.0 + 32.0
+
+pub fun minutes(hours: Int, minutes: Int): Int = hours * 60 + minutes

@@ -1,0 +1,11 @@
+fun main() {
+    var marks: List<Int> = []
+    var ages: Map<String, Int> = [:]
+    var seen: Set<String> = []
+    marks.add(12)
+    ages["Ada"] = 36
+    seen.add("Paris")
+    print(marks)
+    print(ages)
+    print(seen)
+}

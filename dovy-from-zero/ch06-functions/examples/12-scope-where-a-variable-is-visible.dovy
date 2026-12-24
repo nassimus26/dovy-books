@@ -1,0 +1,9 @@
+fun showWidth() {
+    print(width)
+}
+
+fun main() {
+    let width = 3
+    showWidth()
+}
+// This program does not compile on purpose: see the expected message.
