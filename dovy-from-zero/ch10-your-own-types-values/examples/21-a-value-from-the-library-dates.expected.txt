@@ -1,3 +1,7 @@
-2026-02-28 is a Saturday
-2026-02-31 is not a date
-next week is not a date
+2026-12-31
+Thursday
+8 days to go
+2027-01-02
+true
+true
+31/12/2026

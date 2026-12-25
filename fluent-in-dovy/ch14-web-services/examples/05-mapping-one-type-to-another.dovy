@@ -1,0 +1,13 @@
+value Contact(id: Int, name: String, email: String, city: String = "")
+value ContactForm(name: String, email: String)
+
+@Mapper
+trait ContactMapper {
+    fun applied(form: ContactForm, @Target contact: Contact): Contact
+}
+
+fun main() {
+    let ada = Contact(1, "Ada", "ada@old.example", "London")
+    let form = ContactForm("Ada Lovelace", "ada@new.example")
+    print(ContactMapperImpl().applied(form, ada))
+}

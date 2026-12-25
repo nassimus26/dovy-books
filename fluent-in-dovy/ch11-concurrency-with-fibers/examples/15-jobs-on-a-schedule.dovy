@@ -1,0 +1,12 @@
+import schedule.{CronExpression}
+import time.{Date, Time}
+
+fun main() {
+    let friday = Date(2026, 12, 25).atTime(Time(10, 0))
+    for text in ["0 9 * * 1-5", "*/15 * * * *", "0 3 1 * *", "0 25 * * *"] {
+        match CronExpression.parse(text) {
+            Ok(cron) -> print("$text -> ${cron.next(friday)}")
+            Err(e) -> print(e.message)
+        }
+    }
+}

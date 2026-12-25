@@ -1,0 +1,31 @@
+import json
+
+// What the program works with.
+value Address(street: String, city: String)
+value Line(product: String, quantity: Int)
+value Order(id: Int, customer: String, address: Address, lines: List<Line>, costCents: Int)
+
+// What a client of the API receives.
+@Derive(Json)
+value LineView(product: String, quantity: Int)
+
+@Derive(Json)
+value OrderView(id: Int, customer: String, city: String, lines: List<LineView>, pieces: Int)
+
+@Mapper(strict = true)
+trait OrderMapper {
+    @Map("city = address.city", "pieces = countPieces()")
+    @IgnoreSource("costCents")
+    fun view(o: Order): OrderView
+
+    fun line(l: Line): LineView
+
+    fun countPieces(o: Order): Int = o.lines.map { it.quantity }.sum()
+}
+
+fun main() {
+    let mapper = OrderMapperImpl()
+    let lines = [Line("mug", 2), Line("pen", 5)]
+    let order = Order(7, "Ada", Address("12 Mill Lane", "London"), lines, 610)
+    print(json.encode(mapper.view(order)))
+}

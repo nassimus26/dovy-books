@@ -1,0 +1,7 @@
+2026-12-25T06:53:13.231Z ERROR schedule: job failed job=import error="no file today"
+2026-12-25T06:53:13.332Z ERROR schedule: job failed job=import error="no file today"
+2026-12-25T06:53:13.432Z ERROR schedule: job failed job=import error="no file today"
+2026-12-25T06:53:13.486Z WARN  schedule: job overran its interval job=backup skipped=2
+2026-12-25T06:53:13.785Z WARN  schedule: job overran its interval job=backup skipped=2
+import: 3 runs, 3 failures, 0 skipped
+backup: 2 runs, 0 failures, 4 skipped

@@ -1,0 +1,14 @@
+import schedule.{Scheduler}
+
+fun main() {
+    var jobs = Scheduler()
+    jobs.every(100ms, name = "drink", times = 5) {
+        print("Drink some water")
+    }
+    jobs.after(250ms, name = "stretch") {
+        print("Stand up and stretch")
+    }
+    let reports = jobs.run()
+    let total = reports.map { it.runs }.sum()
+    print("$total reminders")
+}

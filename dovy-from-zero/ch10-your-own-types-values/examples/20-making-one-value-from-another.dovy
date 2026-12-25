@@ -1,0 +1,17 @@
+value Member(name: String, email: String, city: String, birthYear: Int)
+
+value Badge(name: String, city: String)
+
+fun badgeOf(member: Member): Badge = Badge(name = member.name, city = member.city)
+
+fun main() {
+    let members = [
+        Member("Ada", "ada@example.com", "London", 1990),
+        Member("Sam", "sam@example.com", "Paris", 2001),
+    ]
+    print(badgeOf(members[0]))
+    let badges = members.map { badgeOf(it) }
+    for badge in badges {
+        print("${badge.name} from ${badge.city}")
+    }
+}

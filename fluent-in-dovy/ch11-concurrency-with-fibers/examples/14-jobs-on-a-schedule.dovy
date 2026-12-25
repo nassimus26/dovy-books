@@ -1,0 +1,14 @@
+import schedule.{Scheduler}
+
+fun main() {
+    var jobs = Scheduler()
+    jobs.every(100ms, name = "import", times = 3) {
+        fail("no file today")
+    }
+    jobs.every(100ms, name = "backup", times = 2) {
+        sleep(250ms)
+    }
+    for r in jobs.run() {
+        print("${r.name}: ${r.runs} runs, ${r.failures} failures, ${r.skipped} skipped")
+    }
+}

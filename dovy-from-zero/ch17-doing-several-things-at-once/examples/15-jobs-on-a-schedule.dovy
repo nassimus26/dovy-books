@@ -1,0 +1,15 @@
+import schedule.{Cron, Every, scheduled}
+
+@Every(10min)
+fun saveNotes() {
+    print("Notes saved")
+}
+
+@Cron("30 8 * * MON-FRI", zone = "Europe/Paris")
+fun sayGoodMorning() {
+    print("Good morning! Time for school.")
+}
+
+fun main() {
+    scheduled().run()
+}

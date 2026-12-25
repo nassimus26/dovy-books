@@ -1,12 +1,13 @@
 import time.{Date}
 
 fun main() {
-    for typed in ["2026-02-28", "2026-02-31", "next week"] {
-        let date = Date.parse(typed)
-        if date != null {
-            print("$typed is a ${date.dayOfWeek}")
-        } else {
-            print("$typed is not a date")
-        }
-    }
+    let today = Date(2026, 12, 23)
+    let party = Date(2026, 12, 31)
+    print(party)
+    print(party.dayOfWeek)
+    print("${today.daysUntil(party)} days to go")
+    print(today.plusDays(10))
+    print(today < party)
+    print(party == Date(2026, 12, 31))
+    print("${party.day}/${party.month}/${party.year}")
 }

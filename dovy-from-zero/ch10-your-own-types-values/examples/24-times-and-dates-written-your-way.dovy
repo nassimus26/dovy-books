@@ -1,0 +1,7 @@
+import time.{Instant, TimeZone}
+
+fun main() {
+    let now = Instant.now().inZone(TimeZone.system())
+    print(now.date)
+    print(now.format("dd/MM/yyyy HH:mm"))
+}

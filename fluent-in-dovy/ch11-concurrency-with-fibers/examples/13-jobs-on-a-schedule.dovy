@@ -1,0 +1,15 @@
+import schedule.{Cron, Every, scheduled}
+
+@Every(5min)
+fun refreshPrices() {
+    print("prices refreshed")
+}
+
+@Cron("0 9 * * 1-5", zone = "Europe/Paris")
+fun sendReport() {
+    print("report sent")
+}
+
+fun main() {
+    scheduled().run()
+}

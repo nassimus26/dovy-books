@@ -1,0 +1,6 @@
+Checking the mailbox
+Time for a break!
+Checking the mailbox
+Checking the mailbox
+check: 3
+reminder: 1

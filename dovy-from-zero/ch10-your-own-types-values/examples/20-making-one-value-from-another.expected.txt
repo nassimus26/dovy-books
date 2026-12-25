@@ -1,0 +1,3 @@
+Badge(name=Ada, city=London)
+Ada from London
+Sam from Paris

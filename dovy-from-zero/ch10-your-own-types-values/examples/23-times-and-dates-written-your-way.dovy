@@ -1,0 +1,17 @@
+import time.{Date, Time}
+
+fun main() {
+    let party = Date(2026, 12, 31)
+    let doors = Time(19, 30)
+    print(doors)
+    print(doors.plus(45min))
+
+    let start = party.atTime(doors)
+    print(start)
+    print(start + 6h)
+
+    print(party.format("dd/MM/yyyy"))
+    print(party.format("EEEE d MMMM yyyy"))
+    print(start.format("d MMM yyyy, HH:mm"))
+    print(Date.parse("31/12/2026", "dd/MM/yyyy"))
+}

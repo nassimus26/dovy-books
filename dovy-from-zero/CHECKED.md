@@ -6,12 +6,13 @@ The companion files come from the manuscript of *Dovy from Zero*. The table reco
 
 | | Programs |
 |---|---:|
-| Run, and the output is the one the book prints | 343 |
+| Run, and the output is the one the book prints | 347 |
 | Run with the keyboard input the book shows, and the output is the one the book prints | 9 |
 | Does not compile on purpose, and the compiler's message is the one the book prints | 56 |
 | Stops with a failure, an error or a failing test on purpose, as the book prints | 22 |
-| A server, or a program that draws random numbers: checked with `dovy check`, and its tests run with `dovy test` | 8 |
-| **Programs and projects** | **438** |
+| Run, and the output is the one the book prints, apart from numbers that depend on the machine or the run (timings, dates, allocation counts, object identities) | 1 |
+| A server, a program that draws random numbers or one that runs until you stop it: checked with `dovy check`, and its tests run with `dovy test` | 9 |
+| **Programs and projects** | **444** |
 
 ## Remarks
 
@@ -249,9 +250,12 @@ Solutions whose code differs from the older print, taken from the manuscript: 5.
 | `examples/17-equal-values` | dovy run | output matches |
 | `examples/18-methods-that-change-a-value` | dovy run | output matches |
 | `examples/19-checking-a-value-when-it-is-made` | dovy run | failure matches |
-| `examples/20-a-value-from-the-library-dates` | dovy run | output matches |
+| `examples/20-making-one-value-from-another` | dovy run | output matches |
 | `examples/21-a-value-from-the-library-dates` | dovy run | output matches |
-| `examples/22-putting-it-together-a-receipt` | dovy run | output matches |
+| `examples/22-a-value-from-the-library-dates` | dovy run | output matches |
+| `examples/23-times-and-dates-written-your-way` | dovy run | output matches |
+| `examples/24-times-and-dates-written-your-way` | dovy run | output matches, machine-dependent numbers aside |
+| `examples/25-putting-it-together-a-receipt` | dovy run | output matches |
 
 ## ch11-objects-and-classes
 
@@ -374,6 +378,8 @@ Solutions whose code differs from the older print, taken from the manuscript: 5.
 | `examples/11-channels` | dovy run | output matches |
 | `examples/12-giving-up-after-a-while` | dovy run | output matches |
 | `examples/13-why-there-are-no-async-functions` | dovy run | output matches |
+| `examples/14-jobs-on-a-schedule` | dovy run | output matches |
+| `examples/15-jobs-on-a-schedule` | dovy check (runs until stopped) | checks |
 
 ## ch18-project-a-todo-app
 
@@ -656,6 +662,7 @@ Solutions whose code differs from the older print, taken from the manuscript: 5.
 | `solutions/17.9-every-mistake-in-the-table/part-7` | dovy run | failure matches |
 | `solutions/17.9-every-mistake-in-the-table/part-8` | dovy run | failure matches |
 | `solutions/17.9-every-mistake-in-the-table/part-9` | dovy run | failure matches |
+| `solutions/17.10-two-reminders` | dovy run | output matches |
 
 ## ch18-project-a-todo-app
 

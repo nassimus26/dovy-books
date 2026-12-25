@@ -1,0 +1,3 @@
+2026-02-28 is a Saturday
+2026-02-31 is not a date
+next week is not a date

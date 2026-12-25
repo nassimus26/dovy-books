@@ -1,0 +1,14 @@
+import schedule.{Scheduler}
+
+fun main() {
+    var jobs = Scheduler()
+    jobs.every(200ms, name = "check", times = 3) {
+        print("Checking the mailbox")
+    }
+    jobs.after(300ms, name = "reminder") {
+        print("Time for a break!")
+    }
+    for report in jobs.run() {
+        print("${report.name}: ${report.runs}")
+    }
+}
