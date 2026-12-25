@@ -1,6 +1,6 @@
 # What was checked
 
-The companion files come from the manuscript of *Fluent in Dovy*. The table records the checks performed with `dovy 0.5.1` and identifies examples omitted from execution.
+The companion files come from the manuscript of *Fluent in Dovy*. The table records the checks performed with `dovy 0.5.2` and identifies examples omitted from execution.
 
 ## Totals
 

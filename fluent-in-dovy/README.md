@@ -4,7 +4,7 @@ This folder accompanies the book *Fluent in Dovy*. It holds every complete progr
 
 The book teaches by porting: beside a Dovy program, the listing in Java, Python or another language that the book prints before it is kept as a reference file.
 
-[CHECKED.md](CHECKED.md) records the results for `dovy 0.5.1` and lists any additional tools or services needed to run individual examples.
+[CHECKED.md](CHECKED.md) records the results for `dovy 0.5.2` and lists any additional tools or services needed to run individual examples.
 
 Every command example below starts from the folder that holds this README.
 

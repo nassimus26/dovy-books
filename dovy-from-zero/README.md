@@ -2,7 +2,7 @@
 
 This folder accompanies the book *Dovy from Zero*. It holds every complete program the book prints, the projects its chapters build, and the solution of every exercise, as files you can open and run.
 
-[CHECKED.md](CHECKED.md) records the results for `dovy 0.5.1` and lists any additional tools or services needed to run individual examples.
+[CHECKED.md](CHECKED.md) records the results for `dovy 0.5.2` and lists any additional tools or services needed to run individual examples.
 
 Every command example below starts from the folder that holds this README.
 
