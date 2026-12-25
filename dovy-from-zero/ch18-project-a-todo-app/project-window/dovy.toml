@@ -1,0 +1,9 @@
+[package]
+name = "window"
+version = "0.1.0"
+edition = "2027"
+
+[dependencies]
+ui = "0.2"
+# macOS; on Windows `uishellwindows`, on Linux `uishelllinux`
+uishell = { version = "0.2", package = "uishellmac" }

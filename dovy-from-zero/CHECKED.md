@@ -11,8 +11,8 @@ The companion files come from the manuscript of *Dovy from Zero*. The table reco
 | Does not compile on purpose, and the compiler's message is the one the book prints | 56 |
 | Stops with a failure, an error or a failing test on purpose, as the book prints | 22 |
 | Run, and the output is the one the book prints, apart from numbers that depend on the machine or the run (timings, dates, allocation counts, object identities) | 1 |
-| A server, a program that draws random numbers or one that runs until you stop it: checked with `dovy check`, and its tests run with `dovy test` | 9 |
-| **Programs and projects** | **444** |
+| A server, a program that draws random numbers or one that runs until you stop it: checked with `dovy check`, and its tests run with `dovy test` | 11 |
+| **Programs and projects** | **446** |
 
 ## Remarks
 
@@ -386,12 +386,14 @@ Solutions whose code differs from the older print, taken from the manuscript: 5.
 | Program | Checked with | Result |
 |---|---|---|
 | `project-todo` | dovy test, dovy run, dovy run -- add buy milk, dovy run -- add call Ada, dovy run -- add water the plants, dovy run -- done 2, dovy run -- remove 1, dovy run -- done 9, dovy run -- fly | output matches |
+| `project-window` | dovy check (runs until stopped) | checks |
 
 ## ch19-project-a-small-web-service
 
 | Program | Checked with | Result |
 |---|---|---|
 | `project-helloweb` | dovy check (server) | checks |
+| `project-flower` | dovy check (server) | checks |
 | `project-notes` | dovy check, dovy test (server) | checks: ok. 2 passed, 0 failed |
 
 ## appendix-c-common-mistakes

@@ -1,0 +1,53 @@
+import http.{Server, Router, Request, Response, HttpError}
+
+const COLOURS = ["tomato", "orchid", "gold", "skyblue"]
+
+fun drawFlower(petals: Int, colour: String): String {
+    var shapes = ""
+    for i in 0..<petals {
+        let angle = 360 * i / petals
+        let petal = "<ellipse cx='150' cy='85' rx='22' ry='60' fill='$colour' stroke='white'"
+        shapes += "$petal transform='rotate($angle 150 150)'/>\n"
+    }
+    let centre = "<circle cx='150' cy='150' r='26' fill='saddlebrown'/>"
+    return "<svg width='300' height='300'>\n$shapes$centre\n</svg>"
+}
+
+fun page(petals: Int, colour: String): String {
+    var options = ""
+    for name in COLOURS {
+        let mark = if name == colour then " selected" else ""
+        options += "<option$mark>$name</option>"
+    }
+    return """
+        <!DOCTYPE html>
+        <title>Flower</title>
+        <h1>Draw a flower</h1>
+        <form action="/">
+          <label>Petals <input name="petals" type="number" value="$petals"></label>
+          <label>Colour <select name="colour">$options</select></label>
+          <button>Draw</button>
+        </form>
+        ${drawFlower(petals, colour)}
+        """
+}
+
+fun answer(req: Request): Response {
+    let petals = (req.queryParam("petals") ?? "8").toInt() ?? 8
+    let colour = req.queryParam("colour") ?? "tomato"
+    if petals < 1 or petals > 40 {
+        return Response.badRequest("choose 1 to 40 petals\n")
+    }
+    if not COLOURS.contains(colour) {
+        return Response.badRequest("choose a colour from the list\n")
+    }
+    return Response.html(page(petals, colour))
+}
+
+fun main(): Result<Unit, HttpError> {
+    let router = Router().get("/") { req -> answer(req) }
+    print("open http://127.0.0.1:8080")
+    Server(host = "127.0.0.1", port = 8080).serveUntilShutdown(router)?
+    print("stopped")
+    return Ok(())
+}

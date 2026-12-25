@@ -1,0 +1,27 @@
+import ui.*
+import uishell
+
+@View
+fun Greeter() {
+    let name = state("")
+    let city = state("")
+    let message = state("Fill in the boxes, then press the button.")
+    let sky = Color(205, 228, 250)
+
+    Column(modifier = Modifier.fill() + Modifier.background(sky) + Modifier.padding(28.dp)) {
+        Card(padding = 24.dp, gap = 16.dp, elevated = true, modifier = Modifier.fillWidth()) {
+            Text("Say hello", style = Type.Title)
+            TextField(name, label = "Your name", modifier = Modifier.fillWidth())
+            TextField(city, label = "Your city", modifier = Modifier.fillWidth())
+            Button("Greet me", enabled = name.value != "", role = ButtonRole.Default) {
+                message.value = "Hello, ${name.value} from ${city.value}!"
+            }
+            Text(message.value)
+        }
+    }
+}
+
+fun main(): Result<Unit> {
+    uishell.run("My first window", width = 440, height = 340) { Greeter() }?
+    return Ok(())
+}
