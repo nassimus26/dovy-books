@@ -5,7 +5,7 @@ enum Payment {
 }
 
 fun describe(p: Payment): String = match p {
-    Card(number, _) -> "card ending ${number.drop(number.byteCount - 4)}"
+    Card(number, _) -> "card ending ${number.takeLast(4)}"
     Transfer(iban) -> "transfer from $iban"
     Cash -> "cash"
 }

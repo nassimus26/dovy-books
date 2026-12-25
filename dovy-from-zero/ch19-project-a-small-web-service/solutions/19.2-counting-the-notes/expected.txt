@@ -1,13 +1,13 @@
-$ curl http://localhost:8080/notes/count
-$ curl -X POST http://localhost:8080/notes -d '{"text": "buy milk"}'
-$ curl http://localhost:8080/notes/count
-$ curl http://localhost:8080/notes/1
+$ curl http://127.0.0.1:8080/notes/count
+$ curl -X POST http://127.0.0.1:8080/notes -d '{"text": "buy milk"}'
+$ curl http://127.0.0.1:8080/notes/count
+$ curl http://127.0.0.1:8080/notes/1
 1
 {"id":2,"text":"buy milk"}
 2
 {"id":1,"text":"Welcome to the notes service"}
 
-$ curl -i http://localhost:8080/notes/count
+$ curl -i http://127.0.0.1:8080/notes/count
 HTTP/1.1 400 Bad Request
 Content-Type: text/plain; charset=utf-8
 Content-Length: 24

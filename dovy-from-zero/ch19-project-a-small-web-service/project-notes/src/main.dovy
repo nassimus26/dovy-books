@@ -52,15 +52,16 @@ fun makeRouter(store: NoteStore): Router = Router()
 fun main(): Result<Unit, HttpError> {
     let store = NoteStore()
     store.add("Welcome to the notes service")
-    print("listening on http://localhost:8080")
-    Server(port = 8080).serveUntilShutdown(makeRouter(store))?
+    print("listening on http://127.0.0.1:8080")
+    Server(host = "127.0.0.1", port = 8080).serveUntilShutdown(makeRouter(store))?
     print("stopped")
     return Ok(())
 }
 
 test "a new note can be read back" {
     let router = makeRouter(NoteStore())
-    let created = router.handle(Request("POST", "/notes", body = "{\"text\": \"buy milk\"}".bytes()))
+    let note = "{\"text\": \"buy milk\"}".bytes()
+    let created = router.handle(Request("POST", "/notes", body = note))
     assert created.status == 201
     assert created.bodyText()? == "{\"id\":1,\"text\":\"buy milk\"}"
     let read = router.handle(Request("GET", "/notes/1"))
@@ -72,6 +73,7 @@ test "bad requests are refused" {
     let router = makeRouter(NoteStore())
     assert router.handle(Request("GET", "/notes/abc")).status == 400
     assert router.handle(Request("GET", "/notes/7")).status == 404
-    assert router.handle(Request("POST", "/notes", body = "{\"text\": \"  \"}".bytes())).status == 400
+    let blank = "{\"text\": \"  \"}".bytes()
+    assert router.handle(Request("POST", "/notes", body = blank)).status == 400
     assert router.handle(Request("POST", "/notes", body = "nonsense".bytes())).status == 400
 }

@@ -7,7 +7,7 @@ fun main() {
     }
     print("on $current, behind: $history")
 
-    for _ in 0..<2 {
+    for step in 1..2 {
         current = history.removeLast() ?? current
         print("back to $current")
     }

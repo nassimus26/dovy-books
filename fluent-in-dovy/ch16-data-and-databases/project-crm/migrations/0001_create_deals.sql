@@ -1,6 +1,6 @@
 -- create_deals
 create table deals (
-    id integer primary key,
+    id serial primary key,
     customer text not null,
     amount integer not null,
     won boolean not null default false

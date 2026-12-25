@@ -1,10 +1,16 @@
 value Order(customer: String, total: Int, paid: Bool)
 
 fun main() {
-    let orders = [Order("ada", 120, true), Order("bob", 40, false), Order("ada", 75, true), Order("cy", 300, true)]
+    let orders = [
+        Order("ada", 120, true),
+        Order("bob", 40, false),
+        Order("ada", 75, true),
+        Order("cy", 300, true),
+    ]
     let (paid, unpaid) = orders.partition { it.paid }
     print("${paid.count} paid, ${unpaid.count} unpaid")
-    let byCustomer = paid.groupBy { it.customer }.mapValues { group -> group.sumOf { it.total } }
+    let byCustomer = paid.groupBy { it.customer }
+        .mapValues { group -> group.sumOf { it.total } }
     print(byCustomer)
 
     var totals: Map<String, Int> = [:]

@@ -4,7 +4,7 @@ value Score(player: String, points: Int)
 
 fun main(): Result<Unit> {
     let scores = [Score("ada", 12), Score("bob", 7), Score("zoe", 20)]
-    let lines = scores.sortedBy { -it.points }.map { "${it.player.padEnd(6)}${it.points}" }
+    let lines = scores.sortedBy { it.points }.reversed().map { "${it.player.padEnd(6)}${it.points}" }
     fs.writeText("ranking.txt", lines.join("\n") + "\n")?
     print(fs.readText("ranking.txt")?)
     return Ok(())

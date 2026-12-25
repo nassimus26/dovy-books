@@ -20,7 +20,7 @@ fun rates(): Router = Router()
 
 fun main(): Result<Unit, HttpError> {
     let server = Server(host = "127.0.0.1", port = 0, workers = 2).bind()?
-    let serving = async { server.serve(rates(), connections = 5) }
+    let serving = async { server.serve(rates()) }
     let base = "http://127.0.0.1:${server.port}"
 
     // 1. A GET, and the body decoded into a value.

@@ -30,7 +30,7 @@ test "short passwords are weak" {
 }
 
 test "eight characters with a digit are medium" {
-    assert strength("sunshine7") == Strength.Medium
+    assert strength("sunrise7") == Strength.Medium
     assert strength("sunshine") == Strength.Weak
 }
 

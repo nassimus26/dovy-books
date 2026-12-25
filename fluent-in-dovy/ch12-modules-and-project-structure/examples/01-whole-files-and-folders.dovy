@@ -3,6 +3,7 @@ import os
 
 fun main(): Result<Unit> {
     let dir = fs.join(os.tempDir(), "dovy-notes")
+    fs.createDir(dir)?
     fs.createDir(fs.join(dir, "archive/2026"), parents = true)?
     let notes = fs.join(dir, "notes.txt")
 

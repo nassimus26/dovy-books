@@ -11,7 +11,7 @@ Each folder holds the code of one book, with a README that says how to run it an
 
 ## Using the code
 
-Download or clone https://github.com/nassimus26/dovy-books and open `README.md` in the folder for your book.
+Download it from https://dovy.cc/books-code.html or from https://github.com/nassimus26/dovy-books, then open `README.md` in the folder for your book. The books print the code you need, so these files are an extra.
 
 ## Licence
 

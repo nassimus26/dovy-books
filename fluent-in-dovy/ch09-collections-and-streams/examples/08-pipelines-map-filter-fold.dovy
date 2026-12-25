@@ -9,7 +9,7 @@ fun main() {
         Order(5, "bob", 60, true),
     ]
     let paid = orders.filter { it.paid }.sumOf { it.total }
-    let top = orders.sortedBy { -it.total }.take(2).map { it.id }
+    let top = orders.sortedWith { a, b -> b.total.compare(a.total) }.take(2).map { it.id }
     print("$paid $top")
     print(orders.countWhere { not it.paid })
     print(orders.find { it.total > 100 }?.id)

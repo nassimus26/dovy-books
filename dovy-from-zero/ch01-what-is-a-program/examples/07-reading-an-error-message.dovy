@@ -1,4 +1,6 @@
 fun main() {
-    prnt("Hello")
+    print("Let us divide.")
+    print(10 / 0)
+    print("This line never runs.")
 }
-// This program does not compile on purpose: see the expected message.
+// This program stops with a failure on purpose: see the expected output.

@@ -1,6 +1,6 @@
 zero
 a single digit
 a round number
-something bigger
+another number
 starting
 unknown command: jump

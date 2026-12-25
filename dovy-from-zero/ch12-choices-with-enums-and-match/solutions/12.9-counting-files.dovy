@@ -29,8 +29,15 @@ fun largest(item: Item): Int = match item {
 }
 
 fun main() {
-    let photos = Item.Folder("photos", [Item.File("beach.jpg", 420), Item.File("cat.jpg", 310)])
-    let home = Item.Folder("home", [Item.File("notes.txt", 12), photos, Item.Folder("empty", [])])
+    let photos = Item.Folder("photos", [
+        Item.File("beach.jpg", 420),
+        Item.File("cat.jpg", 310),
+    ])
+    let home = Item.Folder("home", [
+        Item.File("notes.txt", 12),
+        photos,
+        Item.Folder("empty", []),
+    ])
     print(countFiles(home))
     print(largest(home))
     print(countFiles(Item.Folder("empty", [])))

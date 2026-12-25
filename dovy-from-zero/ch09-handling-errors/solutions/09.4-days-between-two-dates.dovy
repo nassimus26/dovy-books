@@ -13,6 +13,9 @@ fun parseDate(text: String): Result<Int, String> {
     }
     let day = parsePart(parts[0], "day", 31)?
     let month = parsePart(parts[1], "month", 12)?
+    if day == 0 or month == 0 {
+        return Err("day and month start at 1")
+    }
     return Ok((month - 1) * 31 + day)
 }
 
@@ -24,6 +27,8 @@ fun daysBetween(a: String, b: String): Result<Int, String> {
 
 fun main() {
     print(parseDate("14/07"))
+    print(parseDate("00/01"))
+    print(parseDate("01/00"))
     print(daysBetween("01/01", "14/07"))
     print(daysBetween("01/01", "14-07"))
     print(daysBetween("01/13", "14/07"))

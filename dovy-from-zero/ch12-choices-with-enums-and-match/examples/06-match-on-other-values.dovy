@@ -2,7 +2,7 @@ fun describe(n: Int): String = match n {
     0 -> "zero"
     1..9 -> "a single digit"
     10 | 20 | 30 -> "a round number"
-    _ -> "something bigger"
+    _ -> "another number"
 }
 
 fun command(word: String): String = match word {

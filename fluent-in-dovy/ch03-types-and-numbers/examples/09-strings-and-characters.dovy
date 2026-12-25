@@ -1,8 +1,8 @@
 fun main() {
     let word = "café"
     print("${word.byteCount} bytes, ${word.charCount()} chars")
-    let thumbs = "👍🏽"
-    print("${thumbs.byteCount} bytes, ${thumbs.charCount()} chars, ${thumbs.graphemeCount()} grapheme")
+    let hand = "👍🏽"
+    print("${hand.byteCount} bytes, ${hand.charCount()} chars, ${hand.graphemeCount()} grapheme")
     for c in word.chars() {
         print("$c ${c.isLetter} ${Int(c)}")
     }

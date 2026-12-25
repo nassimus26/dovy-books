@@ -57,8 +57,8 @@ fun makeRouter(store: TaskStore): Router = Router()
     }
 
 fun main(): Result<Unit, HttpError> {
-    print("listening on http://localhost:8080")
-    Server(port = 8080).serveUntilShutdown(makeRouter(TaskStore()))?
+    print("listening on http://127.0.0.1:8080")
+    Server(host = "127.0.0.1", port = 8080).serveUntilShutdown(makeRouter(TaskStore()))?
     print("stopped")
     return Ok(())
 }

@@ -1,7 +1,7 @@
 fun main() {
     let guests = ["Ada", "Bo", "Cy"]
     let i = 3
-    if i < guests.count {
+    if i >= 0 and i < guests.count {
         print(guests[i])
     } else {
         print("there are only ${guests.count} guests")

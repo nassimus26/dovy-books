@@ -4,6 +4,7 @@ fun readTemperature(sensor: String): Int {
 }
 
 fun average(sensors: List<String>): Int {
+    require(not sensors.isEmpty, "provide at least one sensor")
     let readings = sensors.parMap { readTemperature(it) }
     return readings.sum() / readings.count
 }

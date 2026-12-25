@@ -1,6 +1,6 @@
 # What was checked
 
-The companion files come from the manuscript of *Dovy from Zero*. The table records the checks performed with `dovy 0.5.0` and identifies examples omitted from execution.
+The companion files come from the manuscript of *Dovy from Zero*. The table records the checks performed with `dovy 0.5.1` and identifies examples omitted from execution.
 
 ## Totals
 
@@ -20,9 +20,9 @@ The companion files come from the manuscript of *Dovy from Zero*. The table reco
 
 ## Solutions given whole
 
-The book prints only the changed part of these solutions. Here each is the whole program: 2.2, 4.6, 7.9, 9.3, 9.4, 9.6, 10.1, 11.4, 11.8, 12.6, 12.8, 13.2, 13.3, 13.6, 14.3, 15.5, 16.5, 16.6, 17.4, 17.9, 18.3, 19.2.
+The book prints only the changed part of these solutions. Here each is the whole program: 2.2, 4.6, 7.9, 9.3, 9.6, 10.1, 11.4, 11.8, 12.6, 12.8, 13.2, 13.3, 13.6, 14.3, 15.5, 16.5, 16.6, 17.4, 17.9, 18.3, 19.2.
 
-Solutions whose code differs from the older print, taken from the manuscript: 5.5, 10.4, 19.3, 19.5.
+Solutions whose code differs from the older print, taken from the manuscript: 5.5, 9.4, 10.4, 11.5, 14.4, 14.6, 16.4, 19.3, 19.5.
 
 
 ## ch00-preface
@@ -45,11 +45,11 @@ Solutions whose code differs from the older print, taken from the manuscript: 5.
 | `examples/02-statements-run-in-order` | dovy run | output matches |
 | `examples/03-statements-run-in-order` | dovy run | output matches |
 | `examples/04-statements-run-in-order` | dovy run | output matches |
-| `examples/05-run-it-as-a-script` | dovy run | output matches |
-| `examples/06-a-script-you-start-like-a-command` | dovy run | output matches |
-| `examples/07-reading-an-error-message` | dovy run | compiler message matches |
-| `examples/08-reading-an-error-message` | dovy run | compiler message matches |
-| `examples/09-reading-an-error-message` | dovy run | failure matches |
+| `examples/greet` | dovy run | output matches |
+| `examples/hi` | dovy run | output matches |
+| `examples/05-reading-an-error-message` | dovy run | compiler message matches |
+| `examples/06-reading-an-error-message` | dovy run | compiler message matches |
+| `examples/07-reading-an-error-message` | dovy run | failure matches |
 
 ## ch02-values-and-variables
 
@@ -291,8 +291,8 @@ Solutions whose code differs from the older print, taken from the manuscript: 5.
 | `examples/11-methods-on-enums` | dovy run | output matches |
 | `examples/12-the-compiler-checks-every-case` | dovy run | compiler message matches |
 | `examples/13-the-compiler-checks-every-case` | dovy run | compiler message matches |
-| `examples/14-two-enums-you-already-know` | dovy run | output matches |
-| `examples/15-two-enums-you-already-know` | dovy run | output matches |
+| `examples/14-two-familiar-choices` | dovy run | output matches |
+| `examples/15-two-familiar-choices` | dovy run | output matches |
 | `examples/16-a-bigger-example-a-vending-machine` | dovy run | output matches |
 | `examples/17-data-that-contains-itself-a-tree` | dovy run | output matches |
 
@@ -392,28 +392,28 @@ Solutions whose code differs from the older print, taken from the manuscript: 5.
 
 | Program | Checked with | Result |
 |---|---|---|
-| `examples/01-1-a-misspelled-name` | dovy run | compiler message matches |
-| `examples/02-2-adding-a-number-to-text` | dovy run | compiler message matches |
-| `examples/03-3-changing-a-let` | dovy run | compiler message matches |
-| `examples/04-4-mixing-whole-and-decimal-numbers` | dovy run | compiler message matches |
-| `examples/05-5-writing-or` | dovy run | compiler message matches |
-| `examples/06-6-using-a-value-that-may-be-missing` | dovy run | compiler message matches |
-| `examples/07-7-an-empty-list-with-no-type` | dovy run | compiler message matches |
-| `examples/08-8-a-match-that-forgets-a-case` | dovy run | compiler message matches |
-| `examples/09-9-forgetting-pub` | dovy run | compiler message matches |
-| `examples/10-10-using-in-a-function-that-cannot-pass-an-error` | dovy run | compiler message matches |
-| `examples/11-11-ignoring-a-result` | dovy run | compiler message matches |
-| `examples/12-11-ignoring-a-result` | dovy run | output matches |
-| `examples/13-12-reading-past-the-end-of-a-list` | dovy run | failure matches |
-| `examples/14-12-reading-past-the-end-of-a-list` | dovy run | output matches |
-| `examples/15-13-one-turn-too-few` | dovy run | output matches |
-| `examples/16-14-a-division-that-loses-its-fraction` | dovy run | output matches |
-| `examples/17-15-a-result-that-is-thrown-away` | dovy run | output matches |
-| `examples/18-16-a-loop-that-never-ends` | dovy run | output matches |
-| `examples/19-17-a-function-that-calls-itself-forever` | dovy run | failure matches |
-| `examples/20-18-changing-a-copy-and-expecting-the-original-to` | dovy run | output matches |
-| `examples/21-19-comparing-decimal-numbers-with` | dovy run | output matches |
-| `examples/22-20-a-channel-that-is-never-closed` | dovy run | failure matches |
+| `examples/01-a-misspelled-name` | dovy run | compiler message matches |
+| `examples/02-adding-a-number-to-text` | dovy run | compiler message matches |
+| `examples/03-changing-a-let` | dovy run | compiler message matches |
+| `examples/04-mixing-whole-and-decimal-numbers` | dovy run | compiler message matches |
+| `examples/05-writing-or` | dovy run | compiler message matches |
+| `examples/06-using-a-value-that-may-be-missing` | dovy run | compiler message matches |
+| `examples/07-an-empty-list-with-no-type` | dovy run | compiler message matches |
+| `examples/08-a-match-that-forgets-a-case` | dovy run | compiler message matches |
+| `examples/09-forgetting-pub` | dovy run | compiler message matches |
+| `examples/10-using-in-a-function-that-cannot-pass-an-error-on` | dovy run | compiler message matches |
+| `examples/11-ignoring-a-result` | dovy run | compiler message matches |
+| `examples/12-ignoring-a-result` | dovy run | output matches |
+| `examples/13-reading-past-the-end-of-a-list` | dovy run | failure matches |
+| `examples/14-reading-past-the-end-of-a-list` | dovy run | output matches |
+| `examples/15-one-turn-too-few` | dovy run | output matches |
+| `examples/16-a-division-that-loses-its-fraction` | dovy run | output matches |
+| `examples/17-a-result-that-is-thrown-away` | dovy run | output matches |
+| `examples/18-a-loop-that-never-ends` | dovy run | output matches |
+| `examples/19-a-function-that-calls-itself-forever` | dovy run | failure matches |
+| `examples/20-changing-a-copy-and-expecting-the-original-to-ch` | dovy run | output matches |
+| `examples/21-comparing-decimal-numbers-with` | dovy run | output matches |
+| `examples/22-a-channel-that-is-never-closed` | dovy run | failure matches |
 
 ## ch00-preface
 

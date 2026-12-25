@@ -7,7 +7,7 @@
 /// ```
 pub fun cupsToMl(cups: Float): Float = cups * CUP_ML
 
-/// The weight of flour, in grams, for a number of cups.
-pub fun gramsOfFlour(cups: Float): Int = Int(cups * 125.0)
+/// The weight of flour to the nearest gram, assuming 125 grams per cup.
+pub fun gramsOfFlour(cups: Float): Int = Int((cups * 125.0).round())
 
 internal const CUP_ML: Float = 240.0

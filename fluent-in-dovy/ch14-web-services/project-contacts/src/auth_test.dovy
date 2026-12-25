@@ -2,6 +2,7 @@ import http.{Request, Headers}
 
 test "requests need the API key" {
     let router = withApiKey(ContactApi().router(), "s3cret")
+    assert withApiKey(ContactApi().router(), "").handle(Request("GET", "/contacts")).status == 401
     let refused = router.handle(Request("GET", "/contacts"))
     assert refused.status == 401
     let ok = router.handle(Request("GET", "/contacts", headers = Headers().with("X-Api-Key", "s3cret")))

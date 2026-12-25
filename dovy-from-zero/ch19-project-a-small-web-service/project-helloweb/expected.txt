@@ -1,15 +1,15 @@
 $ dovy run
-listening on http://localhost:8080
+listening on http://127.0.0.1:8080
 
-$ curl -i http://localhost:8080/
+$ curl -i http://127.0.0.1:8080/
 HTTP/1.1 200 OK
 Content-Type: text/plain; charset=utf-8
 Content-Length: 17
 
 Hello from Dovy!
 
-$ curl http://localhost:8080/hello/Ada
-$ curl -i http://localhost:8080/nope
+$ curl http://127.0.0.1:8080/hello/Ada
+$ curl -i http://127.0.0.1:8080/nope
 Hello, Ada!
 HTTP/1.1 404 Not Found
 Content-Type: text/plain; charset=utf-8

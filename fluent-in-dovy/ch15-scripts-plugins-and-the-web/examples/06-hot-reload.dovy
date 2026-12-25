@@ -7,7 +7,7 @@ fun feeOf(rules: ScriptFolder, total: Int): String {
 }
 
 fun main(): Result<Unit> {
-    _ = fs.createDir("rules", parents = true)
+    fs.createDir("rules")?
     fs.writeText("rules/fee.dovy", "fun fee(total: Int): Int = 5")?
     let host = ScriptHost()
     let rules = host.watch("rules").ok() ?? fail("cannot watch")
@@ -25,6 +25,7 @@ fun main(): Result<Unit> {
     fs.writeText("rules/fee.dovy", "fun fee(total: Int): Int = max(5, total / 100)")?
     let good = rules.refresh()
     print("reloaded ${good.loaded.count}: ${feeOf(rules, 900)} ${feeOf(rules, 2400)}")
-    _ = fs.removeAll("rules")
+    fs.remove("rules/fee.dovy")?
+    fs.removeDir("rules")?
     return Ok(())
 }

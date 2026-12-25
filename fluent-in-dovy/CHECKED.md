@@ -1,12 +1,12 @@
 # What was checked
 
-The companion files come from the manuscript of *Fluent in Dovy*. The table records the checks performed with `dovy 0.5.0` and identifies examples omitted from execution.
+The companion files come from the manuscript of *Fluent in Dovy*. The table records the checks performed with `dovy 0.5.1` and identifies examples omitted from execution.
 
 ## Totals
 
 | | Programs |
 |---|---:|
-| Run, and the output is the one the book prints | 147 |
+| Run, and the output is the one the book prints | 148 |
 | Does not compile on purpose, and the compiler's message is the one the book prints | 30 |
 | Stops with a failure, an error or a failing test on purpose, as the book prints | 17 |
 | Run, and the output is the one the book prints, apart from numbers that depend on the machine or the run (timings, dates, allocation counts, object identities) | 3 |
@@ -15,7 +15,7 @@ The companion files come from the manuscript of *Fluent in Dovy*. The table reco
 | A server, or a program that draws random numbers: checked with `dovy check`, and its tests run with `dovy test` | 4 |
 | Checked with `dovy check`, not run: the program needs something this check does not provide (named in its row) | 5 |
 | Included, not run: needs what its row names | 4 |
-| **Programs and projects** | **214** |
+| **Programs and projects** | **215** |
 
 25 listings in other languages are kept beside the programs as the originals the book prints. They are not run by this package.
 
@@ -68,7 +68,7 @@ The companion files come from the manuscript of *Fluent in Dovy*. The table reco
 | `examples/01-type-inference` | dovy run | output matches |
 | `examples/02-when-inference-needs-help` | dovy run | output matches |
 | `examples/03-no-implicit-conversions` | dovy run | compiler message matches: the book prints the start of the message |
-| `examples/04-conversions-that-would-lose-the-value-fail` | dovy run | failure matches |
+| `examples/04-integer-conversion-checks-and-floating-point-pre` | dovy run | failure matches |
 | `examples/05-overflow-is-a-bug` | dovy run | failure matches |
 | `examples/06-overflow-is-a-bug` | dovy run | failure matches |
 | `examples/07-big-numbers-and-money` | dovy run | output matches |
@@ -89,11 +89,12 @@ The companion files come from the manuscript of *Fluent in Dovy*. The table reco
 |---|---|---|
 | `examples/01-t-and-t` | dovy run | compiler message matches: the book prints the start of the message |
 | `examples/02-safe-calls-and` | dovy run | output matches |
-| `examples/03-binds-tighter-than-anything-else` | dovy run | output matches |
+| `examples/03-binds-more-tightly-than-arithmetic` | dovy run | output matches |
 | `examples/04-checks-and-narrowing` | dovy run | output matches |
 | `examples/05-what-narrows-and-what-does-not` | dovy run | compiler message matches: the book prints the start of the message |
 | `examples/06-leaving-early` | dovy run | failure matches |
 | `examples/07-nulls-in-collections` | dovy run | failure matches |
+| `examples/08-missing-key-or-stored-null` | dovy run | output matches |
 
 ## ch05-errors-without-exceptions
 
@@ -311,8 +312,8 @@ The companion files come from the manuscript of *Fluent in Dovy*. The table reco
 
 | Program | Checked with | Result |
 |---|---|---|
-| `examples/01-native-code-no-warm-up-no-vm` | dovy run | output matches |
-| `examples/02-memory-without-a-garbage-collector` | dovy run | output matches |
+| `examples/01-native-code-and-cold-starts` | dovy run | output matches |
+| `examples/02-reference-counting-and-cycles` | dovy run | output matches |
 | `examples/03-checks-that-stay-on-and-what-the-optimizer-did` | dovy run | failure matches |
 | `examples/04-checks-that-stay-on-and-what-the-optimizer-did` | dovy run | runs to its end |
 | `examples/05-measure-the-right-thing` | dovy run | output matches, machine-dependent numbers aside |

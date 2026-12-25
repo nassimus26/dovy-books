@@ -90,8 +90,8 @@ fun main(): Result<Unit> {
     if firstRun {
         store.add("Welcome to the notes service")?
     }
-    print("listening on http://localhost:8080 (notes: ${store.all().count})")
-    Server(port = 8080).serveUntilShutdown(makeRouter(store))?
+    print("listening on http://127.0.0.1:8080 (notes: ${store.all().count})")
+    Server(host = "127.0.0.1", port = 8080).serveUntilShutdown(makeRouter(store))?
     print("stopped")
     return Ok(())
 }

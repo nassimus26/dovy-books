@@ -3,8 +3,8 @@ pub trait Mailer {
 }
 
 pub fun welcome(mailer: any Mailer, email: String, q: Quote): Result<Unit> {
-    let euros = monthlyCents(q) / 100
-    mailer.send(email, "Welcome! Your plan costs $euros euros a month")?
+    let cents = monthlyCents(q)
+    mailer.send(email, "Welcome! Your plan costs $cents cents a month")?
     return Ok(())
 }
 
@@ -20,5 +20,5 @@ class FakeMailer : Mailer {
 test "welcome mail states the price" {
     let fake = FakeMailer()
     welcome(fake, "ada@example.com", Quote(3, Tier.Pro))?
-    assertThat(fake.sent).containsExactly("ada@example.com: Welcome! Your plan costs 75 euros a month")
+    assertThat(fake.sent).containsExactly("ada@example.com: Welcome! Your plan costs 7500 cents a month")
 }

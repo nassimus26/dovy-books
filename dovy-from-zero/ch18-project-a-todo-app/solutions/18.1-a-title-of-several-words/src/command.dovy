@@ -49,7 +49,10 @@ test "commands are recognised" {
 }
 
 test "bad commands are explained" {
-    assert parseCommand(["fly"]) == Err(TodoError.BadCommand("unknown command 'fly', try 'help'"))
-    assert parseCommand(["done"]) == Err(TodoError.BadCommand("give one task number"))
-    assert parseCommand(["done", "two"]) == Err(TodoError.BadCommand("'two' is not a task number"))
+    let unknown = TodoError.BadCommand("unknown command 'fly', try 'help'")
+    let missing = TodoError.BadCommand("give one task number")
+    let notNumber = TodoError.BadCommand("'two' is not a task number")
+    assert parseCommand(["fly"]) == Err(unknown)
+    assert parseCommand(["done"]) == Err(missing)
+    assert parseCommand(["done", "two"]) == Err(notNumber)
 }

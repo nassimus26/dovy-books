@@ -10,7 +10,7 @@ value Pool(pub maxSize: Int = 20)
 value Settings(pub name: String, pub port: Int, pub pool: Pool = Pool())
 
 fun main() {
-    // CSV: a table, one value per line.
+    // CSV: a table, one record per item.
     let items = [Item("apple, red", 1.5, 3), Item("say \"hi\"", 2.0)]
     let table = csv.encode(items)
     print(table.replace("\r", ""))

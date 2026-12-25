@@ -1,0 +1,9 @@
+fun main() {
+    var m: Map<String, Int?> = ["a": null]
+    print(m.containsKey("a"))
+    print(m["a"] ?? 2)
+    m["a"] ??= 3
+    print(m)
+    print(m["b"] ?? 2)
+    print((m["a"] ?? 2) ?? 4)
+}

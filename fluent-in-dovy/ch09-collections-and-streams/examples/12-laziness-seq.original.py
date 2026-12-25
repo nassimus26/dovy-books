@@ -1,3 +1,5 @@
+from itertools import takewhile
+
 def fib():
     a, b = 0, 1
     while True:

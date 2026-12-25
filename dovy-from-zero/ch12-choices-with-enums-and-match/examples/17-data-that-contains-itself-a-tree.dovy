@@ -27,8 +27,15 @@ fun show(item: Item, indent: String) {
 }
 
 fun main() {
-    let photos = Item.Folder("photos", [Item.File("beach.jpg", 420), Item.File("cat.jpg", 310)])
-    let home = Item.Folder("home", [Item.File("notes.txt", 12), photos, Item.Folder("empty", [])])
+    let photos = Item.Folder("photos", [
+        Item.File("beach.jpg", 420),
+        Item.File("cat.jpg", 310),
+    ])
+    let home = Item.Folder("home", [
+        Item.File("notes.txt", 12),
+        photos,
+        Item.Folder("empty", []),
+    ])
     show(home, "")
     print(totalSize(home))
     print(totalSize(photos))

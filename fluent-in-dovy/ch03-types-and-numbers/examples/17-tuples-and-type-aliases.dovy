@@ -2,6 +2,7 @@ type Scores = Map<String, List<Int>>
 type Point = (Int, Int)
 
 fun minMax(xs: List<Int>): (Int, Int) {
+    require(not xs.isEmpty, "minMax needs a value")
     var low = xs[0]
     var high = xs[0]
     for x in xs {

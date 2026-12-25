@@ -1,9 +1,11 @@
 fun httpClass(status: Int): String = match status {
-    200 | 201 | 204 -> "success"
+    100..<200 -> "informational"
+    200..<300 -> "success"
     300..<400 -> "redirect"
     404 -> "not found"
-    code if code >= 500 -> "server error $code"
-    else -> "client error"
+    400..<500 -> "client error"
+    code if code >= 500 and code < 600 -> "server error $code"
+    else -> "invalid status"
 }
 
 fun shipping(weightKg: f64, express: Bool): f64 = match {

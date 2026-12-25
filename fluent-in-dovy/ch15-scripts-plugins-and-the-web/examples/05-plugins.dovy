@@ -14,7 +14,7 @@ fun main() {
     let host = ScriptHost(api = api)
     let csv = """
         fun extension(): String = "csv"
-        fun export(invoice: Invoice): String = "\${invoice.number};\${invoice.totalCents / 100}"
+        fun export(invoice: Invoice): String = "\${invoice.number};\${invoice.totalCents}"
         """
     match host.compileAs<any Exporter>("csv.dovy", csv) {
         Ok(e) -> print("${e.extension()}: ${e.export(Invoice("F-001", 12900))}")

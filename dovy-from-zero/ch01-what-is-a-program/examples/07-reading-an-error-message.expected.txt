@@ -1,8 +1,3 @@
-error: cannot find `prnt`
- --> src/main.dovy:2:5
-  |
-2 |     prnt("Hello")
-  |     ^^^^
-  |
-help: did you mean `print`?
-error: could not compile `hello`: 1 error
+Let us divide.
+failure: division by zero
+  at main  src/main.dovy:3

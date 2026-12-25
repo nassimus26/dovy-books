@@ -1,3 +1,4 @@
 Ok(70)
+Err(cannot withdraw a negative amount)
 Err(only 70 left, cannot take 500)
 Ada has 70

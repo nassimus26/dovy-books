@@ -2,7 +2,7 @@
 
 This folder accompanies the book *Dovy from Zero*. It holds every complete program the book prints, the projects its chapters build, and the solution of every exercise, as files you can open and run.
 
-[CHECKED.md](CHECKED.md) records the results for `dovy 0.5.0` and lists any additional tools or services needed to run individual examples.
+[CHECKED.md](CHECKED.md) records the results for `dovy 0.5.1` and lists any additional tools or services needed to run individual examples.
 
 Every command example below starts from the folder that holds this README.
 
@@ -64,6 +64,7 @@ chNN-chapter-name/
         03-heading.dovy             a program
         03-heading.expected.txt     what it prints
         03-heading.stdin.txt        what is typed, when it asks
+        name.dovy                   a script the chapter names, read by other programs
     project-name/           a project the chapter builds, as the chapter leaves it
         dovy.toml
         .gitignore

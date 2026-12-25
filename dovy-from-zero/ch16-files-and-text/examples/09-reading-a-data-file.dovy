@@ -33,7 +33,11 @@ fun main(): Result<Unit> {
     for path in ["good.txt", "bad.txt", "none.txt"] {
         match loadScores(path) {
             Ok(scores) -> {
-                let best = scores.sortedBy { -it.points }[0]
+                if scores.isEmpty {
+                    print("$path: no scores")
+                    continue
+                }
+                let best = scores.sortedBy { it.points }[scores.count - 1]
                 print("$path: ${scores.count} scores, best is ${best.player}")
             }
             Err(e) -> print("$path: ${e.message}")

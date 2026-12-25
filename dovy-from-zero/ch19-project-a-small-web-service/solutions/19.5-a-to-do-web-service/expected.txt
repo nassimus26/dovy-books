@@ -3,17 +3,17 @@ $ dovy test
 test result: ok. 7 passed, 0 failed; 0.24 s
 
 $ dovy run
-listening on http://localhost:8080
+listening on http://127.0.0.1:8080
 stopped
 
-$ curl -i -X POST http://localhost:8080/tasks -d '{"title": "buy milk"}'
-$ curl -X POST http://localhost:8080/tasks -d '{"title": "call Ada"}'
-$ curl -X POST http://localhost:8080/tasks/2/done
-$ curl http://localhost:8080/tasks
-$ curl -i -X DELETE http://localhost:8080/tasks/1
-$ curl -i -X POST http://localhost:8080/tasks/9/done
-$ curl -X POST http://localhost:8080/tasks -d '{"title": ""}'
-$ curl http://localhost:8080/tasks
+$ curl -i -X POST http://127.0.0.1:8080/tasks -H 'Content-Type: application/json' -d '{"title": "buy milk"}'
+$ curl -X POST http://127.0.0.1:8080/tasks -H 'Content-Type: application/json' -d '{"title": "call Ada"}'
+$ curl -X POST http://127.0.0.1:8080/tasks/2/done
+$ curl http://127.0.0.1:8080/tasks
+$ curl -i -X DELETE http://127.0.0.1:8080/tasks/1
+$ curl -i -X POST http://127.0.0.1:8080/tasks/9/done
+$ curl -X POST http://127.0.0.1:8080/tasks -H 'Content-Type: application/json' -d '{"title": ""}'
+$ curl http://127.0.0.1:8080/tasks
 HTTP/1.1 201 Created
 Content-Type: application/json
 Content-Length: 40

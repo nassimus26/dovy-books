@@ -7,8 +7,8 @@ fun main(): Result<Unit, HttpError> {
             let name = req.param("name") ?? "stranger"
             Response.text("Hello, $name!\n")
         }
-    print("listening on http://localhost:8080")
-    Server(port = 8080).serveUntilShutdown(router)?
+    print("listening on http://127.0.0.1:8080")
+    Server(host = "127.0.0.1", port = 8080).serveUntilShutdown(router)?
     print("stopped")
     return Ok(())
 }

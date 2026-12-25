@@ -2,10 +2,14 @@ class BankAccount(pub let owner: String) {
     pub(read) var balance = 0
 
     pub fun deposit(amount: Int) {
+        require(amount >= 0, "negative deposit")
         balance += amount
     }
 
     pub fun withdraw(amount: Int): Result<Int, String> {
+        if amount < 0 {
+            return Err("cannot withdraw a negative amount")
+        }
         if amount > balance {
             return Err("only $balance left, cannot take $amount")
         }
@@ -17,7 +21,7 @@ class BankAccount(pub let owner: String) {
 value Purse(balance: Int)
 
 fun emptyAccount(a: BankAccount) {
-    print("Taking out: ${a.withdraw(a.balance)}")
+    print("Balance after withdrawal: ${a.withdraw(a.balance)}")
 }
 
 fun emptyPurse(p: Purse) {
